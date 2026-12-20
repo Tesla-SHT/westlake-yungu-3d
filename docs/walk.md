@@ -22,11 +22,17 @@
 
 可在地址末尾添加 `#gate`、`#water`、`#arcade`、`#hall`、`#beacon`、`#field` 或 `#overview`，从指定地点打开网页。
 
+## 走访第二版的几个地点
+
+- 在[东桥侧面](https://tesla-sht.github.io/westlake-yungu-3d/#east-bridge)观察桥面起拱。切到[西桥](https://tesla-sht.github.io/westlake-yungu-3d/#bridge)，向前走过桥顶。
+- 从[格构桥](https://tesla-sht.github.io/westlake-yungu-3d/#lattice)向前走，穿过白色拱架。到[图书中心北岸](https://tesla-sht.github.io/westlake-yungu-3d/#reading)可以沿台阶走到水边。
+- 从[体育馆](https://tesla-sht.github.io/westlake-yungu-3d/#stadium)沿外梯直行，经过四段台阶，到顶后从左侧栏杆开口进入露台，转身可俯瞰田径场。
+
 ## 把自己的运镜送到 Blender
 
 1. 先选好晴天、蓝调或落雪，确定步行、飞行或原地环视。结束自动航线后按 K，开始移动、转头或变焦。按 K 结束，或等 15 秒后自动结束。打开帮助和地图期间暂停计时。跳转地标、切换天气或步行与飞行模式、大幅改变窗口比例都会结束当前镜头。
 2. 在导出窗口保存 JSON 和 [Blender 导入脚本](../tools/import_camera.py)。轨迹存在本机，只含虚拟相机数据。横屏和竖屏都支持，保留录制时的窗口比例，长边取 1920 像素，短边取最接近的偶数。浏览器里保存 PNG 请按 P。
-3. 解压 [Yungu-Blender.zip](https://github.com/Tesla-SHT/westlake-yungu-3d/releases/download/v1.0.0/Yungu-Blender.zip)。晴天和蓝调用 `Yungu-Campus.blend`，落雪用 `winter/Yungu-Snow.blend`。打开工程，切到「脚本 / Scripting」，在文本编辑器打开并运行 `import_camera.py`，选择 JSON。脚本在新场景中创建相机，不自动保存。回到布局，按小键盘 0 检查相机视图，然后另存工程。
+3. 解压 [Yungu-Blender.zip](https://github.com/Tesla-SHT/westlake-yungu-3d/releases/download/v2.0.0/Yungu-Blender.zip)。晴天和蓝调用 `Yungu-Campus.blend`，落雪用 `winter/Yungu-Snow.blend`。打开工程，切到「脚本 / Scripting」，在文本编辑器打开并运行 `import_camera.py`，选择 JSON。脚本在新场景中创建相机，不自动保存。回到布局，按小键盘 0 检查相机视图，然后另存工程。
 4. 每条轨迹固定为 24 fps，最多 360 帧。新场景从原工程对应光照区间内开始，晴天从 121、蓝调从 1081、落雪从 169 起。按 F12 试渲一帧，满意后再输出动画。雪景会在新轨迹附近生成独立的预览雪粒，未逐一计算屋檐遮挡。建筑、树木、动态人物与网站预览有细节差异。
 
 也可以从命令行导入，输出必须用新文件名。

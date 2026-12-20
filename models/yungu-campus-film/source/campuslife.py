@@ -114,58 +114,121 @@ def activity_centre():
     b.emit('H5 · Dining | 学生活动中心餐厅',HUB,[1089412881,1089606312],code='H5')
 
 
+def south_grand_stair(b,deck):
+    # Four equal flights share the south parapet alignment. The last landing
+    # bridges the former gap to the concourse at the break in the handrail.
+    start,y=393.,-93.14
+    width=4.72
+    run=11.25
+    landing=2.
+    risers=22
+    height=(deck-.102)/(4*risers)
+    for flight in range(4):
+        x=start+flight*(run+landing)
+        z=.102+height*flight*risers
+        for i in range(risers):
+            tread=x+i*run/risers
+            top=z+(i+1)*height
+            b.block('granite',tread,y-width/2,tread+run/risers,y+width/2,.015,top)
+            if not WEB:
+                b.box('trim',tread+.031,y,top-.018,.078,width,.048)
+        high=z+risers*height
+        end=x+run
+        b.block('paving',end,y-width/2,end+landing,y+width/2,.015,high)
+        for side in (-1,1):
+            v=y+side*width/2
+            for u,h in ((x,z),(end,high),(end+landing,high)):
+                b.post('flashing',u,v,h,h+1.12,.045,7)
+            for level,radius in ((.31,.031),(1.114,.052)):
+                b.tube('flashing',(x,v,z+level),(end,v,high+level),radius,7)
+                b.tube('flashing',(end,v,high+level),(end+landing,v,high+level),radius,7)
+            if not WEB:
+                b.face('vision',[(x,v,z+.26),(end,v,high+.26),
+                                 (end,v,high+1.09),(x,v,z+1.09)])
+                for i in range(2,risers,3):
+                    u=x+i*run/risers
+                    b.post('flashing',u,v,z+i*height,z+i*height+1.13,.024,6)
+    b.block('paving',446.,y-width/2,451.,-90.56,deck-.72,deck)
+    for p,q in [((446.,-95.5),(451.,-95.5)),((451.,-95.5),(451.,-90.57))]:
+        Elevation(b,p,q).steel(deck,0.,1.29,1.12,glass=True)
+    for x in (446.47,450.54):
+        b.box('ivory',x,-91.55,deck/2,.58,.62,deck-.38)
+
+
 def sports_hall():
-    from surfaces import surface
     surface('bamboo','b76732',.56,.17)
     b=Batch()
-    cx,cy=425.34,-51.43
+    cx=425.34
+    deck=13.46
     lower=box(368.15,-87.22,482.44,-15.46)
-    b.slab('darkglass',lower,10.73,.076)
+    b.slab('darkglass',lower,deck-.35,.076)
     for j,e in enumerate(edges(b,lower)):
-        curtain(e,[5.36,10.7],"book",287+j,columns=2.31,recess=-.131)
-        e.strip("pearl",.079,8.12,.65,2.65)
-        e.steel(10.5,3.43,2,1,glass=True)
-    b.slab('paving',lower.buffer(3.36,join_style='mitre'),11.06,10.,'ivory')
-    for j,(yb,yt,minimum) in enumerate([(-90.55,-61.83,21.71),(-62.04,-12.35,25.18)]):
-        # Slightly dished butterfly roof surfaces, a timber soffit and continuous
-        # glazing. Both end rises are visible in the drone's stadium pass.
+        curtain(e,[6.51,deck-.4],"book",287+j,columns=2.31,recess=-.131)
+        e.strip("pearl",.079,10.97,.65,2.73)
+        if not WEB:
+            for z in np.arange(9.67,12.4,.215):
+                e.strip('flashing',.479,z,.23,.061)
+    podium=lower.buffer(3.36,join_style='mitre')
+    b.slab('paving',podium,deck,deck-1.06,'ivory')
+    for e in edges(b,podium):
+        if e.at(e.length/2,0,0)[1]<-90.5:
+            for left,right in ((364.79,445.98),(451.02,485.8)):
+                Elevation(b,(left,-90.58),(right,-90.58)).steel(deck,0.,1.54,1.12,glass=True)
+        else:
+            e.steel(deck,0.,1.54,1.12,glass=True)
+        e.strip('flashing',.025,deck-.164,.16,.117)
+    south_grand_stair(b,deck)
+
+    # The taller court has a clerestory above the lower court. The two
+    # eaves follow one parabolic profile, with a timber-lined overhang.
+    for j,(yb,yt,minimum) in enumerate([(-90.55,-61.92,23.91),(-61.92,-12.35,27.4)]):
         def level(x):
-            return minimum+3.47*((x-cx)/61.44)**2
-        ys=(yb,yt)
-        for sign,y in [(1,yb),(-1,yt)]:
-            for i in range(66):
-                x0=371.2+i*108.22/66
-                x1=371.2+(i+1)*108.22/66
-                y0=y+sign*5.32
-                h0,h1=level(x0)-.85,level(x1)-.85
-                b.face('glass3' if i%11 else 'glass4',[(x0,y0,11.),(x1,y0,11.),(x1,y0,h1),(x0,y0,h0)])
-                b.box('flashing',x0,y0,(11+h0)/2,.091,.263,h0-11.)
-            b.box('aluminium',cx,y+sign*5.32,16.84,108.43,.29,.157)
-        for x in [371.2,479.43]:
-            b.box('glass3',x,(yb+yt)/2,(level(x)+10.26)/2,.26,yt-yb-10.6,level(x)-11.8)
-            if not WEB:
-                for v in np.arange(yb+5.16,yt-4.9,1.67):
-                    b.box("flashing",x,v,(level(x)+10.2)/2,.41,.107,level(x)-11.68)
-        n=28 if WEB else 88
+            return minimum+4.12*((x-cx)/61.3)**2
+        y0=yb+5.32 if j==0 else yb
+        y1=yt-5.32 if j==1 else yt
+        ywall=y0 if j==0 else y1
+        for i in range(66):
+            x0=371.2+i*108.22/66
+            x1=371.2+(i+1)*108.22/66
+            h0,h1=level(x0)-1.,level(x1)-1.
+            pane=[(x0,ywall,deck),(x1,ywall,deck),(x1,ywall,h1),(x0,ywall,h0)]
+            b.face('glass3' if i%11 else 'glass4',pane[::-1] if j else pane)
+            b.box('flashing',x0,ywall,(deck+h0)/2,.091,.263,h0-deck)
+            if j:
+                b.face('glaze',[(x0,yb,h0-2.53),(x1,yb,h1-2.53),(x1,yb,h1),(x0,yb,h0)])
+                b.box('aluminium',x0,yb,h0-1.26,.094,.21,2.61)
+        for h in (deck+3.87,deck+7.51):
+            b.box('aluminium',cx,ywall,h,108.43,.29,.124)
+        for x in [371.2,479.42]:
+            high=level(x)-1.
+            b.box('glass3',x,(y0+y1)/2,(high+deck)/2,.26,y1-y0,high-deck)
+            for v in np.arange(y0,y1,1.67):
+                b.box('flashing',x,v,(high+deck)/2,.41,.107,high-deck)
+        n=36 if WEB else 96
         for i in range(n):
             x0=cx-61.3+122.6*i/n
             x1=cx-61.3+122.6*(i+1)/n
             z0,z1=level(x0),level(x1)
-            for dz,col in [(0,'pearl'),(-1.04,'bamboo')]:
-                b.face(col,[(x0,yb,z0+dz),(x1,yb,z1+dz),(x1,yt,z1+dz),(x0,yt,z0+dz)])
-            for v in ys:
-                b.face('ivory',[(x0,v,z0-1.04),(x1,v,z1-1.04),(x1,v,z1),(x0,v,z0)])
+            b.face('pearl',[(x0,yb,z0),(x1,yb,z1),(x1,yt,z1),(x0,yt,z0)])
+            b.face('bamboo',[(x0,yt,z0-1.04),(x1,yt,z1-1.04),(x1,yb,z1-1.04),(x0,yb,z0-1.04)])
+            for v in (yb,yt):
+                fascia=[(x0,v,z0-1.04),(x1,v,z1-1.04),(x1,v,z1),(x0,v,z0)]
+                b.face('ivory',fascia if v==yb else fascia[::-1])
+                b.tube('bamboo',(x0,v,z0-.946),(x1,v,z1-.946),.145,6)
             if not WEB:
                 b.box('fin',x0,(yb+yt)/2,z0+.012,.038,yt-yb,.067)
-                for v in (yb+.067,yt-.067):
-                    b.tube('bamboo',(x0,v,z0-.963),(x1,v,z1-.963),.122,5)
-                b.box('oak',x0,(yb+yt)/2,z0-1.059,.075,yt-yb-.14,.046)
-                b.box('bamboo',x0,(yb+yt)/2,z0-1.072,.064,yt-yb-.18,.057)
+                for k in range(4):
+                    u=x0+k*(x1-x0)/4
+                    b.box('oak',u,(yb+yt)/2,level(u)-1.073,.076,yt-yb-.14,.076)
         for x in [cx-61.3,cx+61.3]:
             b.box('ivory',x,(yb+yt)/2,level(x)-.531,.148,yt-yb,1.08)
-    b.box('darkglass',425,-41.67,25.841,20.76,13.46,.86)
-    for x in np.linspace(414.7,435.3,10):b.box('aluminium',x,-41.67,26.317,.103,13.38,.141)
-    stairs(b,(393.,-95.44),(444,-95.4),5.,.15,11.051)
+    # Raised translucent skylight with a continuous curb.
+    b.box('slate',cx,-41.67,27.52,21.12,13.82,.49)
+    b.box('skylight',cx,-41.67,27.85,20.76,13.46,.24)
+    for x in np.linspace(cx-10.38,cx+10.38,14):
+        b.box('aluminium',x,-41.67,28.014,.103,13.58,.15)
+    for y in np.linspace(-48.4,-34.94,8):
+        b.box('flashing',cx,y,28.014,20.89,.083,.106)
     b.emit('J1 · Recreation complex | 双曲屋盖体育馆',SPORT,[1084290001],code='J1')
 
 

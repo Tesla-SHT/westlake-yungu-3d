@@ -1,12 +1,18 @@
 # 西湖大学云谷校区 · 影视重建
 
-[五套可编辑的 Blender 场景](https://github.com/Tesla-SHT/westlake-yungu-3d/releases/download/v1.0.0/Yungu-Blender.zip) · [建模与配乐素材](https://github.com/Tesla-SHT/westlake-yungu-3d/releases/download/v1.0.0/Yungu-Assets.zip) · [校园 GLB](https://github.com/Tesla-SHT/westlake-yungu-3d/blob/main/assets/campus.glb) · [网页录制相机](https://github.com/Tesla-SHT/westlake-yungu-3d/blob/main/docs/walk.md)
+[五套可编辑的 Blender 场景](https://github.com/Tesla-SHT/westlake-yungu-3d/releases/download/v2.0.0/Yungu-Blender.zip) · [建模与配乐素材](https://github.com/Tesla-SHT/westlake-yungu-3d/releases/download/v2.0.0/Yungu-Assets.zip) · [校园 GLB](https://github.com/Tesla-SHT/westlake-yungu-3d/blob/main/assets/campus.glb) · [网页录制相机](https://github.com/Tesla-SHT/westlake-yungu-3d/blob/main/docs/walk.md)
 
 在 Blender 里改模型、换机位，只需下载第一个压缩包。打开 `Yungu-Campus.blend`，跳到第 121 帧，按小键盘 0 查看南门。场景已打包贴图，可直接离线渲染。网页版在仓库根目录的 `assets/campus.glb` 使用同一套建筑的轻量几何。
 
 这里保留了建模、相机、灯光、雪景、配乐和后期制作脚本。下表前五项是发布的场景，其余剪辑工程、完整影片及控制序列可在本地制作。后文「交付目录」指按流程生成的 `finished/`。用于生成该目录的[文档模板](templates/)按成片目录组织路径。
 
 ![云谷校区白天轻量模型](preview.webp)
+
+## 第二版模型修订
+
+南侧两座桥按各自路端重新放坡，桥面最高点相对路端的升幅分别为东桥 1.30 米、西桥 1.08 米。西侧格构桥增加交叉拉杆，调整了首道拱架的位置。九栋院楼更新基座、竖向采光带和遮阳构件。体育馆重建弧形屋盖与高窗，南侧外梯现在接入二层露台。
+
+其他修订包括行政楼与师生服务中心穹顶、学术交流中心屋顶、学术会堂入口、南侧滨水台阶和图书中心北岸坐阶。参考版本、许可与估算范围见[来源记录](SOURCES.md)。
 
 ## 场景划分
 

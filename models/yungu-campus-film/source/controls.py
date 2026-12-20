@@ -30,7 +30,7 @@ LABELS=[
 CATEGORIES={
     2:'frost vision transparent glaze shadowglass nightglass atrium darkglass hotelGlass skylight glass glowBand',
     3:'roof roofdark gravel solar panel condenser domeCap',
-    4:'turf meadow fieldA fieldB collegeGreen collegeSedum',
+    4:'turf meadow fieldA fieldB collegeGreen collegeSedum sedum',
     5:'bark willow whitewash twig',
     6:'bulrush creamPetal ear heart lilypad lily petal pinkPetal purpleFloret redFloret stem',
     7:'asphalt',

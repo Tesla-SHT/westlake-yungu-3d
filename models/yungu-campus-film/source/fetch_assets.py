@@ -21,7 +21,7 @@ import requests
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 MANIFEST = json.loads((ROOT/'references/assets.json').read_text(encoding='utf-8'))
-HEADERS = {'User-Agent': 'WestlakeYungu3D/1.0 (https://github.com/Tesla-SHT/westlake-yungu-3d)'}
+HEADERS = {'User-Agent': 'WestlakeYungu3D/2.0 (https://github.com/Tesla-SHT/westlake-yungu-3d)'}
 DEFAULT = Path(os.environ.get('YUNGU_ASSETS',ROOT/'assets'))
 
 

@@ -73,9 +73,22 @@ function wall(ax,az,ay,bx,bz,by,cx,cz,cy,bridge) {
   }
 }
 
+// The sports hall has a public terrace above an enclosed ground floor.
+// Only accept the horizontal stair treads and the concourse slab. Window
+// sills, handrails and the roof must never become a walking surface.
+const terraceHeight = 13.46;
+function isTerraceSurface(p, a, b, c) {
+  const h=p[a+1];
+  if (h!==p[b+1] || h!==p[c+1] || h<.20 || h>terraceHeight+.01) return false;
+  if (Math.abs(h-terraceHeight)<.01) return true;
+  return [a,b,c].every(i=>p[i]>=392.99 && p[i]<=446.01 &&
+                          p[i+2]>=90.77 && p[i+2]<=95.51);
+}
+
 function draw(node, obstacles) {
   const {vertices: p, indices: faces, layer, index} = node;
   const bridge = layer===21;
+  const sportsHall = node.name.startsWith("J1 ·");
   // 1 meadow, 2 stone, 3 road, 4 roof, 5 water, 6 track, 7 bridge, 8 canopy.
   let kind = 4;
   if ([10,32,122,177].includes(index)) kind = 1;
@@ -95,7 +108,10 @@ function draw(node, obstacles) {
     const bx=(p[b]-left)*cells-.5, bz=(p[b+2]-top)*cells-.5;
     const cx=(p[c]-left)*cells-.5, cz=(p[c+2]-top)*cells-.5;
     if (obstacles) wall(ax,az,ay,bx,bz,by,cx,cz,cy,bridge);
-    else triangle(ax,az,ay,bx,bz,by,cx,cz,cy,kind,cap);
+    else {
+      const ceiling = sportsHall && isTerraceSurface(p,a,b,c) ? terraceHeight+.01 : cap;
+      triangle(ax,az,ay,bx,bz,by,cx,cz,cy,kind,ceiling);
+    }
   }
 }
 
@@ -119,13 +135,26 @@ for (const node of nodes) {
   }
 }
 
+// The podium slab continues under the two enclosed courts. Cut out the
+// courts up to the external faces of the glazing.
+for (let row=Math.floor((17.46-top)*cells); row<(85.4-top)*cells; row++) {
+  const begin=row*width+Math.floor((371-left)*cells);
+  const end=row*width+Math.ceil((479.63-left)*cells);
+  blocked.fill(1,begin,end);
+}
+
+// YNG2 keeps the original 4 cm precision for paths, bridges and landings
+// up to 2.4 m. Above that, 12.5 cm steps fit the terrace in the same byte.
 const field = Buffer.alloc(24+count);
-field.write("YNG1");
+field.write("YNG2");
 [width,height,left,top,cells].forEach((v,i)=>field.writeInt32LE(v,4+4*i));
 let valid = 0;
 for (let i=0;i<count;i++) {
   if (!blocked[i] && ground[i]>-3.09) {
-    field[24+i] = 100+Math.round(ground[i]*25);
+    const h=ground[i];
+    const value=h<=2.4 ? 100+Math.round(h*25) : 160+Math.round((h-2.4)*8);
+    if (value>255) throw new RangeError("Walking surface exceeds the height field");
+    field[24+i]=value;
     valid++;
   }
 }

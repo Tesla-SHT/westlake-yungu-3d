@@ -32,8 +32,12 @@ const bundle=readFileSync("app.js","utf8").replace(/<\/script/gi,"<\\/script");
 const style=readFileSync("app.css","utf8");
 const original=readFileSync("index.html","utf8");
 const output=original
-  .replace('<link rel="stylesheet" href="app.css">',()=>"<style>"+style+"</style>")
-  .replace('<script src="app.js" defer></script>',()=>"<script>globalThis.walkArchive="+JSON.stringify(contents)+";</script>\n<script>"+bundle+"</script>");
+  .replace(/<link rel="stylesheet" href="app\.css(?:\?v=[\d.]+)?">/,()=>"<style>"+style+"</style>")
+  .replace(/<script src="app\.js(?:\?v=[\d.]+)?" defer><\/script>/,()=>"<script>globalThis.walkArchive="+JSON.stringify(contents)+";</script>\n<script>"+bundle+"</script>");
+if (output.includes('<script src="app.js') || output.includes('href="app.css') ||
+    !output.includes("globalThis.walkArchive=")) {
+  throw new Error("Offline export still requires external files");
+}
 mkdirSync(dirname(target),{recursive:true});
 writeFileSync(target,output,"utf8");
 console.log("Packed",Object.keys(contents).length,"files into",target);

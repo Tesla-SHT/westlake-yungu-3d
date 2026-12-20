@@ -63,12 +63,34 @@ def athletic():
             b.post('yellow',cx+sign*32,end,.173,1.887,.032,6)
             b.face('red',[(cx+sign*32,end,1.889),(cx+sign*32,end,1.52),(cx+sign*32+.56,end+.128,1.68)])
         b.box('white',cx,end,2.595,7.48,.136,.136)
+        # Rear frame and side nets of the goals, seen on the banked turn.
+        b.box('white',cx,end+side*1.97,.263,7.39,.075,.077)
+        for post in (cx-3.66,cx+3.66):
+            b.tube('white',(post,end,.26),(post,end+side*1.97,.26),.039,6)
+            if not WEB:
+                for i in range(1,12):
+                    v=i/12
+                    y=end+side*1.97*v
+                    top=2.558-2.33*v
+                    b.tube('paint',(post,y,.262),(post,y,top),.008,4,cap=False)
+                    b.tube('paint',(post,end,top),(post,y,top),.008,4,cap=False)
         if not WEB:
             for x in np.linspace(cx-3.66,cx+3.66,35):
                 b.tube('paint',(x,end,2.554),(x,end+side*1.97,.23),.0064,4,cap=False)
             for i in range(14):
                 t=i/14
                 b.box('paint',cx,end+side*1.97*t,2.56-t*2.33,7.31,.013,.013)
+    # Staggered relay marks and the inside drainage channel follow the bends.
+    for side in (-1,1):
+        centre=(cx,cy+side*46.27)
+        for lane in range(8):
+            r=34.063+lane*1.032
+            a=side*(.095+lane*.173)
+            b.box('paint',*polar(centre,r,a,.174),.951,.088,.018,a)
+            b.box('yellow',*polar(centre,r,a+side*.033,.175),.41,.069,.018,a)
+        if not WEB:
+            for a in np.linspace(.02,pi-.02,111):
+                b.box('edge',*polar(centre,33.44,side*a,.174),.108,.416,.026,side*a)
     if not WEB:
         for x in [cx-43.12,cx+43.12]:
             for y in [cy-61.22,cy,cy+61.22]:

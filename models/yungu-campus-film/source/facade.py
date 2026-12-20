@@ -71,6 +71,31 @@ def granite_panel(e,base,height,key='ivory',detail=True,step=4.35,start=-.02):
     e.strip("fin",start,base+height,.19,.12)
 
 
+def sun_screen(e,style,low,high,margin):
+    """Thin coloured fins, a silver leading edge and recessed wall brackets."""
+    # Use the three widely spaced rows in the iter20 science facade with
+    # storey-relative levels, retaining the local 7.2 / 5.2 m slab lines.
+    colour={'medical':'greenPanel','life':'copper','science':'rust','engineering':'bluePanel'}[style]
+    clear=e.length-2*margin
+    panels=max(1,round(clear/4.82))
+    pitch=clear/panels
+    for fraction in (.26,.59,.915):
+        z=low+(high-low)*fraction
+        e.strip(colour,.126,z,.497,.115,margin)
+        if not WEB:
+            e.strip('aluminium',.361,z-.063,.042,.033,margin)
+            for j in range(panels+1):
+                x=margin+j*pitch
+                e.bar('flashing',x,-.159,z-.069,.086,1.044,.132)
+                e.bar('gasket',x,.381,z,.021,.026,.123)
+    for j in range(panels+1):
+        e.bar('edge',margin+j*pitch,-.275,(low+high)/2,.102,.126,high-low)
+    if not WEB:
+        for j in range(panels):
+            x=margin+(j+.5)*pitch
+            e.bar('joint',x,-.143,high-.557,pitch-.06,.053,.028)
+
+
 def curtain(e,heights,style,seed,columns=1.8,slats=False,recess=.68,cap=True,ends=True,base=0):
     if e.length<.2:return
     rng=Random(seed)
@@ -132,19 +157,7 @@ def curtain(e,heights,style,seed,columns=1.8,slats=False,recess=.68,cap=True,end
                     for z in [2.91,3.11,4.47]:
                         e.strip('edge',-recess+.18,z,.48,.097)
             if slats:
-                palette = {'medical':['jade','greenPanel','yellowPanel','pearl','greenPanel'],
-                           'life':['copper','copper','peach','copper'],
-                           'science':['brick','oxide','oxide','brick','rust'],
-                           'engineering':['bluePanel','bluePanel','aluminium','jade']}.get(style,['jade'])
-                step=max(1,round(L/6.2))
-                for j in range(step):
-                    key=rng.choice(palette)
-                    z=top-1.49
-                    e.bar(key,(j+.5)*L/step,.05,z,L/step,.072,.19)
-                    if style in ('medical','science') and rng.random()<.82:
-                        e.bar(key,(j+.5)*L/step,-recess+.56,top-.83,L/step-.05,.08,rng.uniform(.39,.84))
-                    if not WEB:
-                        e.bar(key,(j+.5)*L/step,.055,bottom+.638,L/step-.022,.065,.152)
+                sun_screen(e,style,bottom,top,margin)
         bottom=top
     if ends:
         for x in [margin/2,L-margin/2]:

@@ -4,7 +4,8 @@ const FREE_SPACE = [[0,0], [1,0], [-1,0], [0,1], [0,-1], [.707,.707], [.707,-.70
 export class Floor {
   constructor(bytes) {
     const buf = new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
-    if (buf.getUint32(0)!==0x594e4731) throw new Error("无效的校园地形");
+    this.extended = buf.getUint32(0)===0x594e4732;
+    if (!this.extended && buf.getUint32(0)!==0x594e4731) throw new Error("无效的校园地形");
     this.width = buf.getInt32(4,true);
     this.height = buf.getInt32(8,true);
     this.left = buf.getInt32(12,true);
@@ -21,6 +22,7 @@ export class Floor {
     const j=Math.floor((z-this.top)*this.cells);
     if (i<1 || j<1 || i>=this.width-1 || j>=this.height-1) return null;
     const value=this.data[i+j*this.width];
+    if (this.extended && value>160) return 2.4+(value-160)/8;
     return value===0 ? null : (value-100)/25;
   }
 

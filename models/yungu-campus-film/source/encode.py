@@ -25,7 +25,9 @@ PROXIES = ('rgb','depth','normals','classes','edges')
 NAMES = {'main':'Yungu-Campus','flight':'Yungu-Flight'}
 CREDIT = ('© OpenStreetMap contributors · https://www.openstreetmap.org/copyright · ODbL 1.0. '
           'Contains modified Copernicus Sentinel data 2026. Terrain from Mapzen and Tilezen. '
-          'Original exterior reconstruction, not surveyed footage.')
+          'Yungu Campus Film · CC BY-SA 4.0. Bridge, bank and roof references: SH0526313 / '
+          'WestlakeHive iter20 (https://github.com/westlakehive/open-campus-3d/pull/1), '
+          'woxing2023/westlake-yungu. Independent 3D reconstruction with estimated dimensions.')
 RECIPE = '2026-12-19.2'
 
 

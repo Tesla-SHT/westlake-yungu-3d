@@ -65,6 +65,7 @@ export function campusMap(bytes,floor,walker,visit) {
   for (const spot of locations) {
     const button=document.createElement("button");
     button.className="map-pin";
+    button.dataset.spot=spot.id;
     button.textContent=spot.name;
     button.style.left=(sx(spot.pin?.[0]??spot.x)/chart.width*100)+"%";
     button.style.top=(sz(spot.pin?.[1]??spot.z)/chart.height*100)+"%";

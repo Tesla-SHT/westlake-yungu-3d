@@ -161,27 +161,53 @@ def arch_screen(e,inverted):
 def dome(b,c):
     # Segmented stepped elliptical-in-section lantern with projecting, ribbed
     # silver caps and a blue-grey glass ring recessed under each lip.
-    radii=[18.38,17.54,16.34,14.72,12.83,10.56,7.44,3.85,.04]
-    heights=[18.917,20.98,22.74,24.38,25.88,27.19,28.21,28.83,29.09]
+    # The original crown rose to 29.15 m. The two iter20 roof envelopes
+    # finish near 23.8 m, with wide, shallow tiers in the close flyover.
+    radii=[18.38,17.54,16.14,14.27,12.8,9.13,4.67,1.44]
+    heights=[18.917,19.89,20.82,21.69,22.45,23.10,23.61,23.79]
     sections=64 if WEB else 160
     b.post('aluminium',*c,18.45,18.956,radii[0]+.47,sections)
     for j in range(len(radii)-1):
         r0,r1=radii[j:j+2]
         low,high=heights[j:j+2]
-        apron=min(.56,(high-low)*.56)
-
+        apron=(high-low)*.55
         start=r0+.102
-        b.arc('glaze',c,r0,r1,low,high-.094,n=sections)
+        b.arc('glaze',c,r0,r0,low,high-apron-.065,n=sections)
         b.arc('domeCap',c,start+.338,r1,high-apron,high,n=sections)
         b.arc('white',c,start+.338,start+.338,high-apron-.135,high-apron,n=sections)
         b.arc('seam',c,r1,start+.338,high-.092,high-apron-.102,n=sections)
+        b.arc('edge',c,r0,start+.338,high-apron-.112,high-apron-.101,n=sections)
         if not WEB:
             n=max(22,round(2*pi*r0/1.15))
             for i in range(n):
                 a=i*TAU/n
                 b.tube('seam',polar(c,start+.339,a,high-apron+.004),polar(c,r1,a,high+.006),.012,4,cap=False)
-                b.tube('edge',polar(c,r0+.013,a,low),polar(c,r1+.015,a,high-.10),.024,4,cap=False)
-    b.post('fin',*c,29.08,29.15,1.03,36)
+                b.tube('edge',polar(c,r0+.013,a,low),polar(c,r0+.013,a,high-apron-.083),.024,4,cap=False)
+    b.post('fin',*c,23.72,23.83,1.48,48)
+    b.annulus('edge',c,1.42,1.49,23.81,23.852,n=48)
+    if not WEB:
+        for k in range(24):
+            a = k*TAU/24
+            b.box('flashing',*polar(c,16.48,a,20.69),.32,.153,.12,a)
+            b.box('frost',*polar(c,16.48,a,20.76),.21,.091,.052,a)
+
+
+def roof_garden(b,cx,cy,w,d):
+    # Laid pavers, perimeter drain, thin orange parapet rail and a small
+    # service hatch are visible over the two garden facades.
+    for e in edges(b,box(cx-w/2,cy-d/2,cx+w/2,cy+d/2)):
+        e.strip('brick',-.51,18.755,.39,.24)
+        e.strip('gravel',-1.17,18.755,.86,.088)
+        if not WEB:
+            for t in np.arange(.5,e.length-.34,.87):
+                e.bar('granite',t,-2.32,18.768,.69,1.02,.116)
+                e.bar('seam',t,-1.48,18.812,.031,.24,.019)
+    for side in (-1,1):
+        for j in range(4):
+            b.box('granite',cx+side*(16.1+j*.82),cy+side*18.71,18.793,.66,1.02,.123)
+    b.box('edge',cx+15.2,cy-18.84,18.94,2.06,2.83,.51)
+    for j in range(10):
+        b.box('flashing',cx+15.2,cy-20.13+j*.29,19.24,2.19,.213,.121)
 
 
 def administration(wid,code):
@@ -211,13 +237,14 @@ def administration(wid,code):
         inverted=abs(e.s)<.4
         arch_screen(e,inverted)
         if not WEB:
-            for x in np.arange(.4,e.length-.2,.73):
-                e.bar('paving',x,-2.43,18.761,.495,1.03,.131)
+            for x in np.arange(.52,e.length-.2,1.05):
+                e.bar('seam',x,.409,18.217,.019,.024,.803)
         if not inverted:
             for u in range(-2,3):
                 e.bar('flashing',e.length/2+1.61*u,-3.89,1.811,.104,.51,3.628)
             e.bar('lineLight',e.length/2,-3.21,4.29,12.01,.49,.22)
             practical(f'{code} · gate',e.at(e.length*.5,-1.26,9.6),673,area=(5,4))
+    roof_garden(b,cx,cy,x1-x0-.4,y1-y0-.4)
     b.emit(f'{code} · Curved garden facade | 拱形立面',AXIAL,[wid],code=code,origin=(cx,cy,0))
     dome(b,(cx,cy))
     b.emit(f'{code} · Layered dome | 阶梯穹顶',AXIAL,[wid],code=code,origin=(cx,cy,0))
@@ -237,7 +264,24 @@ def conference():
             curtain(e,[5.54,11.76],'book',k,recess=.76)
             e.strip('stone',-.176,9.4,1.13,3.53)
         e.strip('flashing',0,12.628,.315,.241)
+    # The exchange centre has a sedum roof with a screened service bay,
+    # visible at 00:15. Leave the elliptical tower footprint clear.
+    green = podium.buffer(-2.12).difference(shape(1392542876).buffer(1.08))
+    plant_room = box(129.1,-462.2,157.9,-442.6)
+    beds = green.difference(plant_room.buffer(1.13,join_style='mitre'))
+    b.slab('gravel',green,12.61,12.54)
+    for x in np.arange(117.,210.,7.83):
+        for y in np.arange(-477.,-422.,8.51):
+            bed = beds.intersection(box(x,y,x+7.36,y+8.02))
+            if bed.area>2.0:
+                b.slab('sedum',bed,12.74,12.59,'stone')
     rooftop_plant(b,143.5,-452.41,12.62,28.,19.,0,463,False)
+    for x in np.arange(129.1,158.,.615 if not WEB else 1.19):
+        b.box('aluminium',x,-452.4,16.86,.267,19.63,.26)
+    for y in (-462.1,-452.4,-442.7):
+        b.box('edge',143.5,y,16.66,28.94,.137,.22)
+        for x in (129.14,136.32,143.5,150.68,157.86):
+            b.box('flashing',x,y,14.64,.121,.149,4.12)
     b.emit('Conference · Podium | 交流中心裙楼',CONF,[1084289996],code='B')
     shell=shape(1392542876)
     c=shell.centroid.coords[0]
@@ -258,7 +302,12 @@ def conference():
                 e.strip('pearl',.028,z1-.719,.148,.627)
                 if j%2==0:
                     e.strip('fin',.219,z1,.637,.227,-.014)
+            if j%2==0:
+                e.strip('ivory',.354,z1-.27,.621,.182,-.016)
         e.bar('ivory',0,.137,39.344,.196,.506,78.66)
+        if not WEB:
+            for offset in (.33,.66):
+                e.bar('fin',offset*e.length,.092,39.344,.069,.339,78.66)
     b.slab('roof',shell,78.981,78.13,'pearl')
     b.slab('fin',shell.difference(shell.buffer(-.47)),79.59,78.931)
     rooftop_plant(b,192.,-445.,79.,19.86,9.7,-1.06,564,False)
@@ -270,8 +319,12 @@ def conference():
 
 
 def build():
-    surface('domeCap','eff0eb',.365,.205,coat=.206)
-    surface('hotelGlass','779694',.161,.49,('f3dca1',.01,.061),coat=.51)
+    surface('domeCap','e4e2da',.41,.184,coat=.126)
+    surface('hotelGlass','709aa5',.161,.49,('f3dca1',.01,.061),coat=.51)
+    surface('sedum','888548',.93,.01)
+    if not WEB:
+        mottled('sedum','4a4c24','aea65e',2.06,4,.46)
+        mottled('domeCap','cccac6','f4f3ed',.88,3,.054)
     south_gate()
     north_gate()
     administration(1084289998,'A1')

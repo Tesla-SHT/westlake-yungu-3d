@@ -124,6 +124,9 @@ dd { margin:0; color:#4e6473; }
 #campus-map { border-radius:15px; width:100%; height:auto; display:block; cursor:crosshair; }
 .map-frame .north { top:2%; left:96%; font-size:13px; }
 .map-pin { position:absolute; display:flex; align-items:center; gap:3px; background:#16364dee; box-shadow:0 1px 5px #1024324a; color:white; padding:6px 9px; border-radius:23px; font-size:12px; white-space:nowrap; transform:translate(-50%,-96%); }
+.map-pin[data-spot="water"] { transform:translate(-95%,-96%); }
+.map-pin[data-spot="east-bridge"] { transform:translate(-12%,-96%); }
+.map-pin[data-spot="lattice"] { transform:translate(-85%,-90%); }
 .map-pin:hover { background:#027596; }
 .map-pin::before { content:""; width:5px; height:5px; background:#95dcf1; border-radius:50%; }
 @media(max-width:1080px) {

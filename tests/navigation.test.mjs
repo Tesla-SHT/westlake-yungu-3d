@@ -85,3 +85,55 @@ test("Browser photo spheres and walking camera centres stay registered",()=>{
     }
   }
 });
+
+test("The approaches meet the road and both bridge crests follow the design",()=>{
+  for (const [x,mid,rise] of [[60.7,303.2,1.30],[-70.8,301.27,1.08]]) {
+    const crown=floor.standingAt(x,mid);
+    const p=floor.closest(x,mid+32);
+    for (const side of [-1,1]) {
+      const approach=floor.standingAt(x,mid+side*26);
+      assert.ok(Math.abs(crown-approach-rise)<.045);
+      assert.ok(floor.standingAt(x,mid+side*12)>approach+.50);
+      floor.move(p,0,side*64);
+      assert.ok(Math.abs(p.z-mid-side*32)<.02);
+    }
+  }
+});
+
+test("The library bank has stairs down to the last dry landing",()=>{
+  const p=floor.closest(-96,-270);
+  floor.move(p,0,-10);
+  assert.ok(Math.abs(p.z+280)<.02 && p.elevation< -2.3);
+  floor.move(p,0,10);
+  assert.ok(Math.abs(p.z+270)<.02 && p.elevation>-.10);
+});
+
+test("Walk the four flights at the sports hall, turn onto the terrace and return",()=>{
+  const p=floor.closest(382,93.14);
+  const origin=p.elevation;
+  for (let flight=1;flight<=4;flight++) {
+    const landing=392+flight*13.25;
+    floor.move(p,landing-p.x,0);
+    assert.ok(Math.abs(p.x-landing)<.02);
+    assert.ok(Math.abs(p.elevation-(.102+flight*(13.46-.102)/4))<.07);
+  }
+  floor.move(p,3,0);
+  floor.move(p,0,-5);
+  assert.ok(Math.abs(p.z-88.14)<.02);
+  assert.ok(Math.abs(p.elevation-13.46)<.07);
+  assert.equal(floor.sample(448,80),null);
+  floor.move(p,0,5);
+  floor.move(p,-66,0);
+  assert.ok(Math.abs(p.x-382)<.02);
+  assert.equal(p.elevation,origin);
+});
+
+test("Lattice ribs leave a clear walking lane between the two banks",()=>{
+  for (const z of [-154,-153,-152]) {
+    const p=floor.closest(-268,z);
+    floor.move(p,69,.3);
+    assert.ok(Math.abs(p.x+199)<.02);
+    floor.move(p,-69,-.3);
+    assert.ok(Math.abs(p.x+268)<.02);
+  }
+});

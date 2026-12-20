@@ -182,6 +182,19 @@ def entry(b):
         e.line('flashing',(0,0,6.663),(e.length,0,13.033),.044,7)
 
 
+def terrace_paving(b,deck,z):
+    # Pale rectangular flagstones with staggered darker inserts. Clip the
+    # pattern to exposed terraces, including the cutout around the spire.
+    x0,y0,x1,y1=deck.bounds
+    for row,y in enumerate(np.arange(y0+.04,y1,.86)):
+        for col,x in enumerate(np.arange(x0+.04+.846*(row%2),x1,1.692)):
+            if (row*7+col*11)%17 not in (0,2,5):
+                continue
+            paver=box(x,y,x+1.668,y+.824).intersection(deck)
+            if not paver.is_empty:
+                b.slab('granite' if (row+col)%4 else 'joint',paver,z+.006)
+
+
 def library():
     b=Batch()
     b.slab("stone",DECK,5.72,.057,'ivory')
@@ -206,6 +219,8 @@ def library():
     b.annulus('stone',TOWER,5.87,13.74,.051,.094,n=96)
     if not WEB:
         entry(b)
+        terrace_paving(b,DECK.difference(DECK2).buffer(-.065),5.81)
+        terrace_paving(b,DECK2.difference(box(*TIERS[1][:4])).buffer(-.065),12.159)
     emit(b,'Podium | 首层与环形庭院')
     for i,(xmin,ymin,xmax,ymax,z0,levels) in enumerate(TIERS):
         g=box(xmin,ymin,xmax,ymax)
@@ -227,6 +242,8 @@ def library():
                     for j in range(20):
                         e.bar('lineLight',(j+.5)*e.length/20,-.771,top-1.38,.56,.173,.143)
         if i<2:
+            if not WEB:
+                terrace_paving(b,g.difference(box(*TIERS[i+1][:4])).buffer(-.38),top+.56)
             for e in edges(b,g):
                 e.steel(top+.59,-.19,1.93,1.03,glass=True)
         emit(b,f'Volume {i+1} | 退台与垂直遮阳')
@@ -258,6 +275,10 @@ def library():
         if not WEB:
             for k in [-1,1]:
                 b.box("lineLight",x,y+k*(d/2+.237),z+.16,w,.044,.047)
+            if w>10:
+                for u in np.arange(x-w/2+1.8,x+w/2-1.,4.38):
+                    for strip in range(4):
+                        b.box('wood',u,y-d/2-.065-.082*strip,z+.397,2.13,.073,.069)
     if not WEB:
         # Individual letters are mounted on the inclined stair balustrade.
         from lettering import contours

@@ -31,9 +31,9 @@ test("Detail batches replace matching GLB parts and decode every face",()=>{
     mesh.dispose();
   }
   assert.equal(triangles,doc.triangles);
-  assert.equal(doc.triangles,2771114);
+  assert.equal(doc.triangles,2980555);
   assert.equal(replaced.size,134);
-  assert.equal(readFileSync("assets/understory.bin").length,35376*24);
+  assert.equal(readFileSync("assets/understory.bin").length,35652*24);
   assert.throws(()=>facadeArchive(raw.subarray(0,-1)));
 });
 

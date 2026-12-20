@@ -26,12 +26,13 @@ TERRACE=box(-57.94,-336.6,13.4,-261.7)
 BANK_BUFFER=7.43
 RED_PATH_IDS=[1467716362,1467716364,1467716355,1467716333,1087634249,1087634242,1087909136]
 TRACKS=merge([WALKS[i][0].buffer(1.72) for i in RED_PATH_IDS if i in WALKS])
-FOOTINGS=merge([TERRACE.buffer(.16,quad_segs=2),STREET.buffer(.52,quad_segs=3),FOOTPRINT.buffer(.66,quad_segs=3),
-                PLAZA.buffer(.28,quad_segs=3),WALK.buffer(.59,quad_segs=3),
+# The two plaza footprints under the steps must not raise the ends of the bank.
+FOOTINGS=merge([STREET.buffer(.52,quad_segs=3),FOOTPRINT.buffer(.66,quad_segs=3),
+                PLAZA.difference(TERRACE.buffer(.5)).buffer(.28,quad_segs=3),WALK.buffer(.59,quad_segs=3),
                 SPORT_AREAS.buffer(.33,quad_segs=3),TRACKS.buffer(.32)])
 BANK_EDGE=CHANNEL.buffer(BANK_BUFFER,quad_segs=4).difference(FOOTINGS).union(CHANNEL)
 BANK_EDGE=merge(area_list(BANK_EDGE,1.)).simplify(.074).union(CHANNEL)
-BANK_FACE=BANK_EDGE.difference(CHANNEL).difference(TERRACE.buffer(.081))
+BANK_FACE=BANK_EDGE.difference(CHANNEL).difference(TERRACE)
 CAMPUS_GROUND=box(-1435,-1435,1435,1435)
 FLAT=CAMPUS_GROUND.difference(BANK_EDGE).difference(TERRACE).difference(BASIN)
 DRIVABLE=STREET.difference(CHANNEL.buffer(.02)).difference(TERRACE)
@@ -91,6 +92,57 @@ def grade(x,y):
     return -2.84+(2.854-path_drop(x,y))*d/max(width,.001)
 
 
+def channel_edges(x, y_min=-330., y_max=-280.):
+    section=LineString([(x,y_min),(x,y_max)]).intersection(CHANNEL)
+    return section.bounds[1],section.bounds[3]
+
+
+# The north reading steps in iter20 follow the shore. Use the local water
+# line and leave strips of planting around the existing waterside trees.
+READING_BAYS=[(-116.35+8*i,-111.05+8*i) for i in range(6)]
+
+
+def reading_steps(b):
+    for left,right in READING_BAYS:
+        y0=channel_edges(left,260.,300.)[0]
+        y1=channel_edges(right,260.,300.)[0]
+
+        def tier(start,end,near,far,top,thickness,key):
+            def point(x,d):
+                return x,y0+(y1-y0)*(x-left)/(right-left)-d
+            profile=Polygon([point(start,near),point(start,far),
+                             point(end,far),point(end,near)])
+            b.slab(key,profile,top,top-thickness,'stone')
+
+        # Two ordinary risers per seating tier. The lowest tread overhangs
+        # the coping and the last one is flush with the lawn.
+        for i in range(8):
+            rise=-2.816+(i+1)*.356
+            d=.915*i
+            tier(left,right-1.42,d,d+.915,rise,.62,'granite')
+            for k in range(2):
+                t=d+.4575*k
+                tier(right-1.42,right,t,t+.4575,rise-.178*(1-k),.46,'paving')
+            if i in (2,4,6):
+                for k in range(1 if WEB else 5):
+                    offset=d+.077+.087*k
+                    tier(left+.14,right-1.56,offset,offset+(.423 if WEB else .078),
+                         rise+.046,.049,'wood')
+            if not WEB:
+                tier(left,right-1.42,d-.016,d+.063,rise+.005,.065,'trim')
+
+
+def rescue_ring(b):
+    x=19.1
+    y=channel_edges(x)[1]+.93
+    base=grade(x,y)
+    b.post('flashing',x,y,base-.1,base+1.53,.048,8)
+    # The outer face looks upstream towards the reflecting pool.
+    points=[(x-.09,y+.337*cos(t),base+1.126+.337*sin(t)) for t in np.linspace(0,TAU,33)]
+    for i,(a,c) in enumerate(zip(points,points[1:])):
+        b.tube('white' if i%8<2 else 'red',a,c,.078,8,cap=False)
+
+
 def embankment():
     global BANK_MESH
     from mathutils.bvhtree import BVHTree
@@ -139,6 +191,8 @@ def embankment():
             zl=.015-path_drop(*left)
             zr=.015-path_drop(*right)
             b.face('soil',[(*left,zl-3.74),(*right,zr-3.74),(*right,zr),(*left,zl)])
+    reading_steps(b)
+    rescue_ring(b)
     b.emit('Revetment | 石驳岸',RIVER)
     if not WEB:
         rng=Random(228)
@@ -281,6 +335,20 @@ def terraces():
             if lawn:
                 limit=-33.22-(j-3)*.264
                 b.box('turf',(limit+x1)*.5,y,z-.142,x1-limit-.39,abs(step)-.524,.339)
+            # Close each end at its own level so the sight line along the
+            # water is open. The adjacent lawn now slopes to the same bank.
+            for x in (x0+.165,x1-.165):
+                b.box('bank',x,y,(z-3.46)/2,.33,abs(step),z+3.46)
+                b.box('trim',x,y,z+.026,.372,abs(step)-.009,.074)
+                # Seal the cut face wherever the adjoining grass is higher.
+                rim=x0 if x<x0+1 else x1
+                sample_x=rim+(-.015 if rim==x0 else .015)
+                ends=np.linspace(nose,nose+step,6)
+                for a,c in zip(ends,ends[1:]):
+                    ha,hc=grade(sample_x,a),grade(sample_x,c)
+                    if max(ha,hc)>z:
+                        b.face('bank',[(rim,a,z-.13),(rim,c,z-.13),
+                                       (rim,c,max(hc,z)),(rim,a,max(ha,z))])
             if WEB:continue
             b.box('wall',(x0+x1)*.5,nose,z-.024,x1-x0,.222,.042)
             b.box('slate',(x0+x1)*.5,nose,z-.059,x1-x0,.212,.009)
@@ -297,12 +365,6 @@ def terraces():
                 b.box('wall',x,v,-2.974,.896,.531,.536)
                 b.box('bank',x,v,-3.188,.899,.573,.261)
                 b.box('stone',x,v,-2.681,.904,.544,.089)
-        for x in [x0+.18,x1-.18]:
-            b.box('wall',x,(edge+outer)/2,-1.77,.37,abs(edge-outer),3.76)
-            if not WEB:
-                for v in np.arange(min(edge,outer)+.83,max(edge,outer),1.51):
-                    b.box('seam',x,v,-1.685,.392,.012,3.602)
-            b.box('trim',x,(edge+outer)/2,.133,.464,abs(edge-outer),.111)
     for v in (-315.57,-296.79):
         b.box('bank',(x0+x1)*.5,v,-3.247,x1-x0,.56,1.13)
     b.slab('water',box(x0-.063,-315.61,x1+.075,-296.80),WATER_Z+.004)

@@ -7,7 +7,7 @@
   <meta name="description" content="第一人称漫游西湖大学云谷校区，走过学术环和水环，切换晴天、蓝调与雪景。非官方三维重建。">
   <title>西湖大学 · 云谷漫游</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="app.css?v=2.0.0">
 </head>
 <body>
 <main id="app" aria-label="校园三维漫游">
@@ -133,6 +133,7 @@
     <h3>关于这座校园</h3>
     <p><a href="https://github.com/Tesla-SHT/westlake-yungu-3d" target="_blank" rel="noopener noreferrer">GitHub 源码</a> · <a href="https://github.com/Tesla-SHT/westlake-yungu-3d/releases/latest" target="_blank" rel="noopener noreferrer">下载模型与离线版</a></p>
     <p>云谷校区外景的独立三维重建。建筑尺寸、远景和天气含艺术推估。仅供游览与创作，无实地导航功能。配乐《雪落云谷》《门前初雪》《环上的光》为本项目原创。</p>
+    <p>桥梁、院楼、屋顶和滨水空间参考 <a href="https://github.com/westlakehive/open-campus-3d/pull/1" target="_blank" rel="noopener noreferrer">SH0526313 / WestlakeHive 云谷模型</a>及 <a href="https://github.com/woxing2023/westlake-yungu" target="_blank" rel="noopener noreferrer">woxing2023 / westlake-yungu</a>，按本地路网与实景重新建模。</p>
     <p>Open Campus 3D · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · 地图 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · 天空与材质来自 <a href="https://polyhaven.com/" target="_blank" rel="noopener noreferrer">Poly Haven</a>。Contains modified Copernicus Sentinel data 2026. Terrain from Mapzen / Tilezen.</p>
   </div>
 </dialog>
@@ -157,6 +158,6 @@
   <p>在 Blender 中打开 <b id="record-scene"></b>。从「脚本」工作区打开并运行 import_camera.py，再选择刚保存的 JSON。新场景中会出现可编辑的相机关键帧。</p>
   <small>轨迹包含位置、方向和视角。<a href="https://github.com/Tesla-SHT/westlake-yungu-3d/releases/latest" target="_blank" rel="noopener noreferrer">下载 Blender 工程</a>后可在本机渲染，画面细节会与网页略有差别。</small>
 </dialog>
-<script src="app.js" defer></script>
+<script src="app.js?v=2.0.0" defer></script>
 </body>
 </html>

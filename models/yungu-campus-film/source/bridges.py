@@ -6,6 +6,7 @@ from meshkit import Batch,WEB,TAU
 from siteplan import BRIDGES,CHANNEL,CAMPUS,WAYS,merge,curves
 from ground import WATER_Z
 from cinema import practical
+from south_bridges import SOUTH_ARCHES, build_south_arch
 
 GROUP="21 · Water crossings | 桥梁"
 EAST_IDS=[1089412877,1421667863,1421667864,1421667866,1467716360]
@@ -16,7 +17,50 @@ CROSSING_GROUPS={
 WIRE_IDS=[1467716366]
 
 
+def lattice_tunnel(b,station,half,total):
+    """The western FPV pass reaches the first hoop just after 74 seconds."""
+    # In the footage the lattice continues past the east waterline. Use
+    # the approach paving, not the channel intersection, to station the ribs.
+    first,last=total*.398,total*.884
+    radius=half-.126
+    divisions=24
+    count=14
+    def point(t,u,h):
+        x,y,a,z=station(t)
+        return (x-u*sin(a),y+u*cos(a),z+h)
+
+    previous=None
+    for j,t in enumerate(np.linspace(first,last,count+1)):
+        ring=[point(t,radius*cos(a),1.018+3.163*sin(a))
+              for a in np.linspace(0,pi,divisions+1)]
+        for u in (-radius,radius):
+            b.tube('ivory',point(t,u,0),point(t,u,1.039),.072,8)
+            b.tube('edge',point(t,u,0),point(t,u,.192),.117,8)
+        for i in range(divisions):
+            b.tube('ivory',ring[i],ring[i+1],.083 if j in (0,count) else .055,8,cap=False)
+        if previous:
+            for i in range(0,divisions,2):
+                b.tube('pearl',previous[i],ring[i+2],.026,5,cap=False)
+                b.tube('pearl',previous[i+2],ring[i],.026,5,cap=False)
+            for i in (0,divisions//2,divisions):
+                b.tube('flashing',previous[i],ring[i],.033,6,cap=False)
+        previous=ring
+
+    for t,sign in ((first,-1),(last,1)):
+        x,y,a,z=station(t)
+        b.box('edge',x,y,z+.009,.065,2*half-.24,.021,a)
+        for k in range(2):
+            q=t+sign*(1.83+1.35*k)
+            for j in range(4):
+                u=(k-.5)*2.31+(j-1.5)*.408
+                b.box('stone',*point(q,u,.008),1.69,.365,.019,a)
+                b.box('slate',*point(q,u+.191,.011),1.69,.042,.021,a)
+        b.post('edge',*point(t+sign*1.946,.18,0)[:2],z-.023,z+.029,.259,20)
+
+
 def build_crossing(wid,line,width):
+    if wid in SOUTH_ARCHES:
+        return build_south_arch(wid,line,width,GROUP)
     b=Batch()
     ribbon=isinstance(wid,str) and wid.startswith("East")
     north=wid=='North · 17'
@@ -56,6 +100,9 @@ def build_crossing(wid,line,width):
         qq=line.interpolate(min(total,t+.3))
         a=atan2(qq.y-pp.y,qq.x-pp.x)
         elev=.109+amplitude*sin(t/total*pi)**2
+        if wid in WIRE_IDS:
+            # Iter20 bridge 11 has a nearly level paved deck at +0.12 m.
+            elev=.085+.035*sin(t/total*pi)**2
         if ribbon:elev=.108+amplitude*sin(pi*max(0.,(t-46)/(total-46)))**2
         if wid=='East · fork':elev=.111
         return p.x,p.y,a,elev
@@ -104,6 +151,10 @@ def build_crossing(wid,line,width):
                           knot(k,u-side*1.256,.14),knot(j,u-side*1.256,.14)])
                     b.face('ivory',[knot(j,u-side*1.256,.14),knot(k,u-side*1.256,.14),
                           knot(k,u-side*1.256,0),knot(j,u-side*1.256,0)])
+                if wid in WIRE_IDS:
+                    for z in np.linspace(.153,.966,8):
+                        b.tube('flashing',knot(j,u,z),knot(k,u,z),.017,5,cap=False)
+                    continue
                 if WEB:continue
                 if north:
                     for dz in [.124,.93]:
@@ -142,26 +193,7 @@ def build_crossing(wid,line,width):
             b.box('warm',x,y,z+.28,.3,7.27,.6,a)
             b.box('fin',x,y,z+1.07,.093,7.48,.091,a)
     if wid in WIRE_IDS:
-        begin,end=channels[0] if channels else (0,total)
-        mid=(begin+end)*.5
-        span=min(36.,end-begin+9.9)
-        n=round(span/2.27)
-        prev=None
-        radius=half-.132
-        for j,t in enumerate(np.linspace(max(0,mid-span*.5),min(total,mid+span*.5),n+1)):
-            x,y,a,z=station(t)
-            ring=[]
-            for h in range(29):
-                u=radius*cos(h*pi/28)
-                v=radius*sin(h*pi/28)
-                ring.append((x-u*sin(a),y+u*cos(a),z+.84+v))
-            for i,(p,q) in enumerate(zip(ring,ring[1:])):
-                b.tube('ivory',p,q,.082 if j in [0,n] else .064,8,cap=False)
-                if prev and i%2==0:
-                    b.tube('pearl',prev[i],p,.037,6,cap=False)
-                    if not WEB and (j+i//2)%2==0:
-                        b.tube('pearl',prev[i+2],p,.025,5,cap=False)
-            prev=ring
+        lattice_tunnel(b,station,half,total)
     ids=[wid] if isinstance(wid,int) else CROSSING_GROUPS[wid]
     b.emit(tag,GROUP,ids,width_m=width,plan_length_m=round(total,2),
            note="One deck segment. Branches and highway carriageways are not bridge counts.")

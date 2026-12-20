@@ -1,7 +1,7 @@
 {
   "name": "西湖大学 · 云谷校区实景重建",
   "name_en": "Westlake University · Yungu Exterior Study",
-  "description": "基于地图、航拍与建筑摄影重建的云谷校区室外场景。网页版保留建筑组、桥梁、水系和树木，尺寸含估算。",
+  "description": "依据地图、建筑摄影和航拍重建。对照实景与上游分件重建南侧拱桥、西侧格构桥、院楼立面、体育馆外廊、入口穹顶和滨水坐阶，尺寸含估算。",
   "tags": ["校园", "航拍", "室外"],
   "status": "review",
   "units": "meters",

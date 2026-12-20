@@ -12,7 +12,8 @@ from siteplan import (CAMPUS, PLANTABLE, CHANNEL, STREET, CORE_LAWNS, FOOTPRINT,
                       AXIS, MEDIAN, NORTH_MEDIAN, NORTH_GATE_MEDIAN, LAWN_ARCHIPELAGO, BASIN,
                       ROADS, WALK, WALKS, area_list, merge, circle, curves)
 from ground import grade, path_drop, BANK_EDGE, TERRACE, LOW_MASK, TRACKS, WATER_Z, RED_PATH_IDS
-from scatter import register, scatter, flush
+from scatter import register, scatter, flush, SEEDS
+from ground import channel_edges, READING_BAYS
 from trees import blade, shoot, limb, direction, radial, GOLDEN, Z, X
 from surfaces import surface, leaf_surface
 import planting
@@ -417,6 +418,38 @@ def parterres(rng):
                         rng.uniform(0,TAU),(.941,.931,rng.uniform(.642,.983)))
 
 
+def water_gardens():
+    # Thin the existing seeds after the random draws, keeping distant
+    # planting unchanged. Tree trunks occupy the gaps between bays.
+    beds=[]
+    for left,right in READING_BAYS:
+        low,high=[channel_edges(x,260.,300.)[0] for x in (left,right)]
+        beds.append(box(left-.36,min(low,high)-7.65,right+.36,max(low,high)+.08))
+    seats=merge(beds)
+    for points in SEEDS.values():
+        points[:]=[p for p in points if not (270<p[0][1]<283 and
+                   shapely.contains_xy(seats,*p[0][:2]))]
+
+    rng=Random(6127)
+    ring_y=channel_edges(19.1)[1]+.93
+    for row in range(3):
+        for x in np.arange(14.45,51.2,.69):
+            y=channel_edges(x)[1]+1.53+.674*row+.13*sin(.39*x)
+            if (x-19.1)**2+(y-ring_y)**2<1.05:
+                continue
+            h=.81+.08*sin(x*.17)+rng.uniform(-.04,.045)
+            scatter(CARMINE,HEDGE,(x,y,grade(x,y)-.118),rng.uniform(0,TAU),(.87,.82,h))
+    for x in np.arange(14.8,52,.36):
+        y=channel_edges(x)[1]+rng.uniform(.31,.82)
+        kind=LIME if rng.random()<.31 else SEDGE
+        scatter(kind,HEDGE,(x,y,grade(x,y)-.054),rng.uniform(0,TAU),
+                (.56,.48,rng.uniform(.38,.673)))
+    for x in np.arange(20.,52.,.76):
+        y=channel_edges(x)[0]-rng.uniform(.33,.86)
+        scatter(SEDGE,HEDGE,(x,y,grade(x,y)-.063),rng.uniform(0,TAU),
+                (.81,.47,rng.uniform(.22,.43)))
+
+
 def build():
     if WEB:return
     rng=Random(183749)
@@ -426,4 +459,5 @@ def build():
     low_planting(rng)
     grass_edges(rng)
     parterres(rng)
+    water_gardens()
     flush()

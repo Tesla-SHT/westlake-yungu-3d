@@ -70,27 +70,53 @@ def timing(root,edits):
         writer.writerows(rows)
 
 
-def extract(production,delivery,threads,partial=False):
+def extract(production,delivery,threads,partial=False,*,preview=None):
+    # The mixed edition uses the same cameras and master for all 11 shots.
+    # Keep the existing all-Cycles workflow and its receipts unchanged.
+    app=None
+    if preview:
+        import cv2
+        from . import study, exterior_cut
+        from .raster import Campus
+        cv2.setNumThreads(2)
+        assets=study.rgb_dependencies(preview.web,delivery/'FPV')
+        master=study.exterior_inputs(preview.architecture,delivery/'FPV/Westlake-FPV.blend')
+        assets['master_exterior']=master
     root=delivery/'FPV'
     folder=root/'minute'
     folder.mkdir(exist_ok=True)
     listing=plan(root)
     parts=[]
     for segment,cut in listing:
-        source=production/segment['source']
-        if not edit.check_plates(source,segment,SIZE):
-            if partial:
-                continue
-            raise FileNotFoundError('Missing '+segment['shot'])
-        baseline=load(source/'settings.json')
-        spec=dict(master=segment,settings=baseline,edition='Minute 1.0')
+        use_egl=bool(preview and segment['shot']!='water-ring')
+        if use_egl:
+            baseline=dict(method='EGL',assets=assets,render_width=preview.width,
+                          temporal_samples=preview.samples,shutter=study.EXPOSURE)
+        else:
+            source=production/segment['source']
+            if not edit.check_plates(source,segment,SIZE):
+                if partial:
+                    continue
+                raise FileNotFoundError('Missing '+segment['shot'])
+            baseline=load(source/'settings.json')
+            if preview and baseline['source_sha256']!=master['scene']:
+                raise ValueError('Water-ring plates and EGL cache use different scenes')
+        spec=dict(master=segment,settings=baseline,edition='Minute mixed' if preview else 'Minute 1.0')
         movie=folder/(cut['clip']+'.mp4')
         report=movie.with_suffix('.json')
         if not edit.saved(movie,report,SIZE,cut['length'],spec):
             print('Mastering',cut['clip'],flush=True)
-            info=edit.encode(movie,SIZE,cut['length'],cut['title'],reel(source,segment),
+            if use_egl:
+                if app is None:
+                    app=Campus(preview.web,delivery,preview.width,preview.device,preview.architecture)
+                sequence=exterior_cut.frames(app,segment,preview.samples)
+            else:
+                sequence=reel(source,segment)
+            info=edit.encode(movie,SIZE,cut['length'],cut['title'],sequence,
                              crf=15,threads=threads,preset='medium')
             edit.write_record(report,spec,info)
+        if preview:
+            cut['renderer']='EGL' if use_egl else 'Cycles'
         parts.append(movie)
     print('Verified extracts',len(parts),'/',len(listing),flush=True)
     if len(parts)<len(listing):
@@ -110,5 +136,14 @@ if __name__=='__main__':
     cli.add_argument('delivery',type=Path)
     cli.add_argument('--ready',action='store_true')
     cli.add_argument('--threads',type=int,default=4)
+    cli.add_argument('--web',type=Path,help='Use EGL for all shots except the Cycles water-ring pass')
+    cli.add_argument('--architecture',type=Path,help='Matching FPV exterior, garden and cast cache')
+    cli.add_argument('--width',type=int,default=2560)
+    cli.add_argument('--samples',type=int,default=2)
+    cli.add_argument('--device',type=int,default=0)
     args=cli.parse_args()
-    extract(args.production,args.delivery,args.threads,args.ready)
+    if bool(args.web)!=bool(args.architecture):
+        cli.error('Pass both --web and --architecture for the mixed edition.')
+    if args.web and (args.width<SIZE.width or args.width%16 or args.samples<1):
+        cli.error('Use a multiple of 16 at least 1920 pixels wide and a positive sample count.')
+    extract(args.production,args.delivery,args.threads,args.ready,preview=args if args.web else None)

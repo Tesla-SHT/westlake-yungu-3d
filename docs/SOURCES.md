@@ -2,6 +2,19 @@
 
 本项目是一份独立的校园外景重建。学校未提供这个模型的竣工图或测量验收。建筑外观、植被分布、灯光、积雪与人物活动均含视觉推估。校名、字样和标志的权利归各自权利人。项目没有获得学校背书。
 
+## 2026 年 12 月水环与建筑校核
+
+参考 SH0526313 与 WestlakeHive 贡献的 [云谷模型 PR #1](https://github.com/westlakehive/open-campus-3d/pull/1)，采用 [aadc248 · iter20 分件与校核记录](https://github.com/westlakehive/open-campus-3d/tree/aadc24829799269b139406a81b1f11ea68a99c38/models/yungu-campus/source) 中的形体信息。上游部分建筑改编自 [woxing2023 / westlake-yungu v0.6.0](https://github.com/woxing2023/westlake-yungu)。模型与本次重建按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 署名和共享。上游脚本采用 MIT 许可。本次保留本地坐标与道路端点，按参考轮廓重新生成几何，未并入上游脚本或网格。
+
+- 对照[《西湖大学建设工程水土保持方案（变更）报告书》附图 4、6-3、6-4](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web1838/site/attach/0/fcb9608bd1e2425e8666287dfb0457da.pdf#page=187)、上游 06 和 07 号桥与[航拍 6–11 秒](https://youtu.be/1m0MSogWywU?t=6)，重建师生服务中心前东桥和行政楼前西桥。模型桥面相对路端分别抬高 1.30 米和 1.08 米。桥长沿用本地路网，支点按本地河岸布置。开孔、栏杆、绿化和救生圈参照画面估算。
+- 对照上游行政楼和师生服务中心的网格包络，将两处穹顶最高点从约 29.2 米调至约 23.9 米。重做分层金属檐、玻璃带与屋面绿化，并细化学术交流中心的幕墙、屋顶分区和设备遮棚。
+- 参考上游图书中心北岸坐阶布局，在现有水岸与树隙间设计六组石阶和座面。树位、材料、数量与高差按本地场景推估。学术会堂入口标识、柱廊地面、图书中心退台铺装按航拍观察补充。
+- 对照 10 号组院楼立面，调整九栋院楼的基座、外挑框、竖向采光带与分层遮阳。柱网和楼层高度按本模型对齐。会堂入口补入门框与门楣。
+- 参考 11 号桥和[航拍约 74 秒](https://youtu.be/1m0MSogWywU?t=74)的进桥位置，调整西侧格构桥首道拱架，补上交叉拉杆和铺装。格构间距按镜头估算。
+- 对照 30 号体育馆和[航拍约 132 秒](https://youtu.be/1m0MSogWywU?t=132)，重建两段弧形屋盖、高窗和外廊。南侧楼梯采用四跑布局，接入标高 13.46 米的露台。跑道和球门增加标线、侧网。
+
+尺寸是本模型的参数。设计阶段图纸、上游重建与实景有偏差，未做竣工测绘。
+
 ## 校园与环境
 
 - 地图 © OpenStreetMap contributors，采用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)，见 [署名说明](https://www.openstreetmap.org/copyright)。依据 [Geofabrik 浙江摘录](https://download.geofabrik.de/asia/china/zhejiang.html) 整理的 [校园图层](../assets/data/campus-osm.json) 与 [道路图层](../assets/data/city-arteries.json) 继续按 ODbL 1.0 提供。本项目的模型包含由这些图层生成的建筑、道路与水系。
@@ -21,6 +34,6 @@
 
 ## 近景、光照与运镜
 
-- `architecture.gz` 是本项目的 Blender 航拍母版外景近景层。150 个网格批次，合计 2,771,114 个三角面。坐标按网格范围分轴量化。仍以 `campus.glb` 为场景底图，按整栋建筑切换细节。
-- `understory.bin` 和 `understory.webp` 包含 35,376 处灌木与花境的布局和在 Blender 中渲染的树种图集。`sunlight.gz` 记录同一场景的太阳直射、天空遮挡与树冠投影。水面用镜像相机和水线截面渲染，采用 Eric Lengyel 的斜截视锥原理，参照 Three.js Reflector 实现。
+- `architecture.gz` 是本项目的 Blender 航拍母版外景近景层。150 个网格批次，合计 2,980,555 个三角面。坐标按网格范围分轴量化。仍以 `campus.glb` 为场景底图，按整栋建筑切换细节。
+- `understory.bin` 和 `understory.webp` 包含 35,652 处灌木与花境的布局和在 Blender 中渲染的树种图集。`sunlight.gz` 记录同一场景的太阳直射、天空遮挡与树冠投影。水面用镜像相机和水线截面渲染，采用 Eric Lengyel 的斜截视锥原理，参照 Three.js Reflector 实现。
 - 导出的彩色画面、深度视频和截图均为校园模拟，沿用上述模型和地图的署名要求。编码在浏览器内完成，不包含实拍素材。

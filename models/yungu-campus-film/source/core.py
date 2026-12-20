@@ -117,14 +117,37 @@ def auditorium():
             a=j*TAU/20
             b.box('lineLight',*polar(h,33.9,a,10.949),.04,9.71,.036,a)
             practical("E0 · Recess",polar(h,35.62,a,8.43),260,colour=(1,.535,.239),area=(4.,3.))
-        # Low wayfinding monolith at the west entrance.
-        angle=radians(-63)
-        x,y=polar(h,44.7,radians(209),0)[:2]
-        b.box('stone',x,y,.826,5.15,.53,1.55,angle)
-        x+=sin(angle)*.266
-        y-=cos(angle)*.266
-        sign(b,'dark','学 术 会 堂',x,y,.881,.348,angle)
-        sign(b,'edge','Auditorium',x,y,.565,.19,angle)
+        # Paving joints and the contrasting guide at the edge of the colonnade.
+        for j in range(180):
+            a=j*TAU/180
+            b.box('joint',*polar(h,37.14,a,.416),8.84,.012,.007,a)
+        for radius in (34.31,35.84,37.37,38.9,40.43):
+            b.annulus('joint',h,radius-.009,radius+.009,.414,.419,n=n)
+        b.annulus('yellow',h,40.86,40.99,.414,.422,n=n)
+
+    # The lawn sign faces the southwest path in the approach footage.
+    angle=radians(-22.)
+    x,y=36.18,-23.95
+    b.box('stone',x,y,1.025,4.32,.435,2.03,angle)
+    b.box('slate',x,y,.083,4.4,.49,.151,angle)
+    if not WEB:
+        x+=sin(angle)*.219
+        y-=cos(angle)*.219
+        sign(b,'dark','学 术 会 堂',x,y,1.04,.375,angle)
+        sign(b,'edge','Auditorium',x,y,.697,.202,angle)
+    # Recessed entrance bays and bronze transoms correspond to the
+    # auxiliary hall mesh. Keep the original six door groups aligned.
+    for group in range(6):
+        mid=(20*group+9.84)*TAU/120
+        for delta in (-.132,.132):
+            a=mid+delta
+            b.box('gold',*polar(h,32.99,a,2.832),.48,.115,4.86,a)
+        b.annulus('gold',h,32.75,33.25,5.164,5.268,mid-.134,mid+.134,10)
+        b.annulus('edge',h,32.71,33.47,.413,.438,mid-.131,mid+.131,10)
+        if not WEB:
+            for a in np.linspace(mid-.128,mid+.128,11):
+                b.box('flashing',*polar(h,32.94,a,2.77),.114,.044,4.69,a)
+                b.box('pearl',*polar(h,32.99,a,1.514),.013,.61,.048,a)
     emit_auditorium(b,'Lobby glass and signage | 玻璃与导视')
 
 

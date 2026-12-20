@@ -28,12 +28,46 @@ WINGS=[
 LINKS=[(1087634224,'E8–E9'),(1087634225,'E6–E7'),(1392538179,'E1–E2'),(1392538180,'E2–E3'),(1044735120,'E4–E5')]
 
 
+def wing_frame(e):
+    # The white perimeter wraps the set-back glass. A dark drip channel
+    # separates the aluminium soffit from the end piers.
+    e.strip('ivory',.34,25.896,2.68,.942)
+    e.strip('edge',1.491,25.392,.108,.087)
+    e.strip('stone',.125,.222,1.86,.168)
+    for x in (.708,e.length-.708):
+        e.bar('ivory',x,.339,12.93,1.426,2.674,25.46)
+        if not WEB:
+            for z in PITCH:
+                e.bar('seam',x,1.683,z,1.409,.023,.019)
+    if not WEB:
+        for x in np.arange(1.43,e.length-1.4,1.746):
+            e.bar('seam',x,.415,25.414,.012,2.43,.028)
+
+
+def light_slot(e,at_end):
+    """Vertical glazing in the staggered returns of the laboratory wings."""
+    x=e.length-.863 if at_end else .863
+    e.bar('darkglass',x,.07,12.864,1.56,.083,25.284)
+    for u in (-.788,.788):
+        e.bar('ivory',x+u,.125,12.817,.138,.39,25.61)
+    for z in PITCH:
+        e.bar('edge',x,.137,z,1.466,.161,.175)
+        if not WEB:
+            e.bar('aluminium',x,.119,z-1.56,1.458,.123,.052)
+    e.bar('flashing',x,.124,12.875,.048,.116,25.21)
+
+
 def build_wing(wid,code,style,arrays):
     b=Batch()
     g=shape(wid)
     centre=(*g.centroid.coords[0],0)
     def emit(part):
         b.emit(f"{code} · {part}",GROUP,[wid],origin=centre,code=code,levels=4)
+    # Two short risers match the iter20 plinth without projecting into
+    # the loop's inner walkway. Each outline follows its individual OSM wing.
+    for distance,z,material in ((.77,.165,'granite'),(.384,.299,'stone')):
+        surround=g.buffer(distance,join_style='mitre').difference(g)
+        b.slab(material,surround,z,-.034,'trim')
     # High-level grilles, roof curb, projecting white perimeter frame.
     b.slab('dark',g.buffer(-1.02,join_style='mitre'),22.94,.041)
     b.slab('gravel',g,26.05,25.25,'ivory')
@@ -49,6 +83,7 @@ def build_wing(wid,code,style,arrays):
             continue
         if L>27.18:
             curtain(e,PITCH,style,wid+k,columns=1.82,slats=True,recess=.702)
+            wing_frame(e)
             e.strip("pearl",-.89,24.001,.525,2.418)
             e.strip("warm",-.52,23.036,1.19,.41)
             e.strip("flashing",-.3,26.401,.74,.12)
@@ -73,6 +108,8 @@ def build_wing(wid,code,style,arrays):
                         e.bar("stone",centre_x+offset,-.05,2.45,1.96,1.34,4.75)
         else:
             granite_panel(e,.068,26.35,'ivory',step=5.22,start=.008)
+            if 13.1<L<26.8:
+                light_slot(e,code in ('E2','E4','E6','E8'))
             if not WEB and L>5.5:
                 # Fine flutes and small cladding joints are silhouettes near an entrance.
                 for x in np.arange(.15,L-.13,.237):
@@ -81,6 +118,14 @@ def build_wing(wid,code,style,arrays):
     emit('White frames and shading | 白色外框与遮阳')
     for k,(x,y,length,depth,rot) in enumerate(arrays):
         rooftop_plant(b,x,y,26.08,length,depth,rot*pi/180,seed=wid+k)
+        # Parallel maintenance runs and grating on the exposed equipment deck.
+        angle=rot*pi/180
+        for offset in (-depth*.432,depth*.432):
+            u,v=x-sin(angle)*offset,y+cos(angle)*offset
+            b.box('slate',u,v,26.564,length-.55,1.185,.192,angle)
+            if not WEB:
+                for t in np.arange(-length/2+.58,length/2-.39,1.24):
+                    b.box('aluminium',u+cos(angle)*t,v+sin(angle)*t,26.669,.04,1.153,.035,angle)
     emit('Roof | 机械层与格栅')
 
 
@@ -96,6 +141,15 @@ def bridge_link(wid,code):
     for k,e in enumerate(edges(b,g)):
         if main and e.length<25:continue
         curtain(e,[z for z in PITCH if z>low+.9 and z<=top],'link',wid+k,1.86,recess=.104,ends=False,base=low)
+        if main:
+            # A projecting frame, vertical joints and transoms stay visible
+            # through the deep reveal at the south end of the science court.
+            e.strip('ivory',.568,low-.132,1.65,.433)
+            for z in (7.24,12.4,17.6,22.79):
+                e.strip('pearl',.246,z,.965,.617)
+                e.strip('edge',.572,z-.367,.24,.089)
+            for u in np.linspace(.146,e.length-.146,21):
+                e.bar('aluminium',u,.19,(top+low)/2,.075,.385,top-low)
         if not WEB:
             n=max(2,round(e.length/4.7))
             for i in range(n):
@@ -163,7 +217,7 @@ def northern(wid,code,style,levels,roof_config):
 
 def build():
     for k,col in [('greenPanel','96ad50'),('yellowPanel','d4b444'),('oxide','b6412f'),
-                  ('rust','d15d43'),('bluePanel','497594')]:
+                  ('rust','b95836'),('bluePanel','497594')]:
         surface(k,col,.42,.23)
     for params in WINGS:build_wing(*params)
     for params in LINKS:bridge_link(*params)
