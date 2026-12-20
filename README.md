@@ -6,23 +6,53 @@
 
 **手机、电脑打开就能逛，无需安装。** 从[南门广场](https://tesla-sht.github.io/westlake-yungu-3d/#gate)出发，拖动画面环视，点「跟随航拍」看一分钟的云谷日夜。
 
-[在线漫游](https://tesla-sht.github.io/westlake-yungu-3d/) · [操作指南](docs/walk.md) · [下载离线版和 Blender 工程](#选择下载内容) · [建模流程](models/yungu-campus-film/)
+[校园画廊](#校园画廊) · [操作指南](docs/walk.md) · [下载离线版和 Blender 工程](#选择下载内容) · [建模流程](models/yungu-campus-film/)
 
-## 沿着校园走一走
+## 校园画廊
 
-| [图书中心西梯](https://tesla-sht.github.io/westlake-yungu-3d/#library-west) | [书院前坪](https://tesla-sht.github.io/westlake-yungu-3d/#college-lawn) | [北中轴桥](https://tesla-sht.github.io/westlake-yungu-3d/#north-bridge) |
-|:---:|:---:|:---:|
-| [![图书中心外梯、转角平台和内退门厅](docs/stairs-top.webp)](https://tesla-sht.github.io/westlake-yungu-3d/#library-west) | [![橙色窗框下的长草坪和石框坐缘](docs/lawn.webp)](https://tesla-sht.github.io/westlake-yungu-3d/#college-lawn) | [![北中轴桥的玻璃栏杆和树池](docs/north.webp)](https://tesla-sht.github.io/westlake-yungu-3d/#north-bridge) |
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://tesla-sht.github.io/westlake-yungu-3d/#overview"><img src="docs/campus-overview.webp" alt="从南门上空俯瞰中轴广场、学术环与田径场"><br>校园全景</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://tesla-sht.github.io/westlake-yungu-3d/#arcade"><img src="docs/academic-ring.webp" alt="围绕中心草坪展开的弧形连廊与院楼"><br>学术环</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://tesla-sht.github.io/westlake-yungu-3d/#hall"><img src="docs/academic-hall.webp" alt="暮色中亮灯的圆形会堂与柱廊"><br>学术会堂</a>
+    </td>
+    <td align="center">
+      <a href="https://tesla-sht.github.io/westlake-yungu-3d/#beacon"><img src="docs/library.webp" alt="图书中心的玻璃幕墙、层层退台和外梯"><br>图书中心</a>
+    </td>
+  </tr>
+</table>
 
-沿图书中心西梯向东走，转角处左转，台阶通向[三层玻璃门厅](https://tesla-sht.github.io/westlake-yungu-3d/#library-terrace)。从[北侧廊下](https://tesla-sht.github.io/westlake-yungu-3d/#library-north)上楼，可以沿花池之间的步道走到二层入口。书院前坪的长草坪两侧有木质坐缘，北中轴桥的两条步道从树池旁经过。
-
-| [水环东桥](https://tesla-sht.github.io/westlake-yungu-3d/#east-bridge) | [西侧格构桥](https://tesla-sht.github.io/westlake-yungu-3d/#lattice) | [体育馆露台](https://tesla-sht.github.io/westlake-yungu-3d/#stadium) |
-|:---:|:---:|:---:|
-| [![水面上方的桥拱](assets/spots/03-waterside.webp)](https://tesla-sht.github.io/westlake-yungu-3d/#east-bridge) | [![格构桥的白色拱架与交叉拉杆](docs/lattice.webp)](https://tesla-sht.github.io/westlake-yungu-3d/#lattice) | [![体育馆弧形屋盖和外梯](docs/stadium.webp)](https://tesla-sht.github.io/westlake-yungu-3d/#stadium) |
-
-在水面近处看东桥的弧线，或从[西桥](https://tesla-sht.github.io/westlake-yungu-3d/#bridge)走到水环对岸。穿过格构桥，可以看到交叉拉杆在桥面投下的影子。沿体育馆南侧外梯走到顶，左转进入露台，回身看田径场。
-
-从[校园上空](https://tesla-sht.github.io/westlake-yungu-3d/#overview)俯瞰学术环，沿[图书中心北岸](https://tesla-sht.github.io/westlake-yungu-3d/#reading)的石阶走到水边。
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://tesla-sht.github.io/westlake-yungu-3d/#library-west"><img src="docs/stairs-top.webp" alt="图书中心西梯的转角平台和内退门厅"><br>西侧外梯</a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://tesla-sht.github.io/westlake-yungu-3d/#college-lawn"><img src="docs/lawn.webp" alt="橙色窗框下的长草坪和石框坐缘"><br>书院前坪</a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://tesla-sht.github.io/westlake-yungu-3d/#north-bridge"><img src="docs/north.webp" alt="北中轴桥的玻璃栏杆和树池"><br>北中轴桥</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://tesla-sht.github.io/westlake-yungu-3d/#east-bridge"><img src="assets/spots/03-waterside.webp" alt="水面上方的桥拱"><br>水环东桥</a>
+    </td>
+    <td align="center">
+      <a href="https://tesla-sht.github.io/westlake-yungu-3d/#lattice"><img src="docs/lattice.webp" alt="西侧格构桥的白色拱架与交叉拉杆"><br>格构桥</a>
+    </td>
+    <td align="center">
+      <a href="https://tesla-sht.github.io/westlake-yungu-3d/#stadium"><img src="docs/stadium.webp" alt="体育馆的弧形屋盖、外梯与露台"><br>体育馆</a>
+    </td>
+  </tr>
+</table>
 
 这是非官方三维重建。校园外景依据公开地图、建筑摄影和航拍资料搭建，建筑细节和尺寸含估算。雪景为模拟，室内镜头使用独立设计的布景。请勿用于测绘、实地导航或飞行规划。
 
