@@ -1,0 +1,14 @@
+# CPython 3.11, 64-bit Linux. The packed project needs only Blender.
+bpy==4.5.3
+numpy==1.26.4
+scipy==1.15.3
+opencv-python-headless==4.11.0.86
+OpenEXR==3.4.19
+pillow==13.0.0
+shapely==2.2.0
+mapbox-earcut==2.1.0
+fonttools==4.69.1
+requests==2.34.2
+# Native flight preview (the browser does not depend on Python).
+moderngl==5.12.0
+glcontext==3.3.0

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#162d3f">
+  <meta name="description" content="第一人称漫游西湖大学云谷校区，走过学术环和水环，切换晴天、蓝调与雪景。非官方三维重建。">
+  <title>西湖大学 · 云谷漫游</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="app" aria-label="校园三维漫游">
+  <canvas id="scene" tabindex="0" aria-label="校园场景。按 W A S D 行走，按住鼠标或滑动屏幕环视。"></canvas>
+  <section class="welcome" id="loading" aria-live="polite">
+    <img alt="" id="arrival">
+    <div class="loading-status">
+      <div class="loading-heading">云谷漫游</div>
+      <div class="track"><i id="level"></i></div>
+      <div id="loading-label">载入西湖大学云谷校区</div>
+      <button hidden id="again" type="button">重新载入</button>
+    </div>
+  </section>
+
+  <div class="shade"></div>
+  <header class="top-bar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><i></i></div>
+      <div class="identity"><h1>西湖大学</h1><span>云谷校区</span></div>
+    </div>
+    <div class="top-actions">
+      <div class="weather glass" role="group" aria-label="选择场景光线">
+        <button data-weather="day" aria-label="晴天" aria-pressed="true"><i data-icon="sun"></i><span>晴天</span></button>
+        <button data-weather="dusk" aria-label="蓝调" aria-pressed="false"><i data-icon="moon"></i><span>蓝调</span></button>
+        <button data-weather="snow" aria-label="落雪" aria-pressed="false"><i data-icon="snow"></i><span>落雪</span></button>
+      </div>
+      <div class="actions glass">
+        <button id="audio" aria-label="开启配乐" aria-pressed="false" title="开启配乐"><i data-icon="mute"></i></button>
+        <button id="photo" aria-label="保存当前取景" title="保存当前取景"><i data-icon="camera"></i></button>
+        <button id="fullscreen" aria-label="进入全屏" title="进入全屏"><i data-icon="fullscreen"></i></button>
+        <button id="help" aria-label="操作与来源" title="操作与来源"><i data-icon="help"></i></button>
+      </div>
+    </div>
+  </header>
+  <aside class="position-panel">
+    <button id="map-open" aria-label="打开校园地图" title="打开校园地图 · M">
+      <canvas id="small-map" width="350" height="350"></canvas>
+      <span class="north">N</span>
+      <span class="expand-map"><i data-icon="map"></i></span>
+    </button>
+    <span class="location"><i data-icon="pin"></i><span id="location">南门广场</span></span>
+  </aside>
+
+  <div class="user-aids">
+    <div id="hint" aria-hidden="true">
+      <span class="desktop keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走</span>
+      <span class="desktop"><i data-icon="mouse"></i>拖动环视</span>
+      <span class="desktop"><kbd>Shift</kbd> 加速</span>
+      <span class="touch">左侧摇杆行走 · 右侧滑动环视</span>
+    </div>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="crosshair" aria-hidden="true"></div>
+  <aside class="travel">
+    <div class="height-keys">
+      <button id="higher" class="glass" aria-label="上升" title="上升 · E"><i data-icon="up"></i></button>
+      <button id="lower" class="glass" aria-label="下降" title="下降 · Q"><i data-icon="down"></i></button>
+    </div>
+    <div class="modes glass" role="group" aria-label="移动模式">
+      <button id="panorama" aria-pressed="false" title="地标高清环视 · V"><b>360°</b><span>环视</span></button>
+      <button id="walk" aria-pressed="true" title="步行"><i data-icon="walk"></i><span>步行</span></button>
+      <button id="fly" aria-pressed="false" title="飞行 · F"><i data-icon="fly"></i><span>飞行</span></button>
+    </div>
+    <button id="home" aria-label="回到南门" class="glass" title="回到南门 · R"><i data-icon="reset"></i></button>
+  </aside>
+  <div id="joystick" class="touch" aria-label="行走摇杆"><span></span></div>
+  <nav class="destinations" aria-label="校园地标">
+    <button id="tour" class="glass" title="沿航线飞行 · T" aria-label="跟随一分钟航拍"><i data-icon="play"></i>跟随航拍</button>
+    <button id="spots-toggle" class="glass" aria-expanded="true" aria-controls="spots" aria-label="收起地标" title="收起地标"><i data-icon="down"></i></button>
+    <div id="spots"></div>
+  </nav>
+  <section id="tour-controls" class="glass" aria-label="航拍播放控制" hidden>
+    <button id="pause-tour" title="暂停" aria-label="暂停"><i data-icon="pause"></i></button>
+    <div class="tour-timeline">
+      <div><span id="tour-location"></span><time id="tour-clock"></time></div>
+      <input type="range" id="tour-time" min="0" max="60" step=".04" value="0" aria-label="航拍进度">
+    </div>
+    <button id="leave-tour" title="离开航线，自由飞行"><i data-icon="fly"></i>自由飞行</button>
+  </section>
+  <footer><button id="sources">三维重建</button> <span>·</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></footer>
+  <button hidden id="record-stop" class="glass" aria-label="结束运镜并查看导出选项">
+    <span id="record-time">00:00</span><span>结束运镜</span>
+  </button>
+  <button hidden id="restore" class="glass" aria-label="显示界面" title="显示界面"><i data-icon="up"></i></button>
+  <noscript>请启用 JavaScript 后打开校园漫游。</noscript>
+</main>
+
+<dialog id="map-dialog">
+  <div class="dialog-top">
+    <h2>云谷校区</h2>
+    <button data-close aria-label="关闭地图"><i data-icon="close"></i></button>
+  </div>
+  <p>点选地标或地图上的空地，即可前往。</p>
+  <div class="map-frame">
+    <canvas id="campus-map" aria-label="西湖大学云谷校区导览图"></canvas>
+    <span class=" north">N</span>
+  </div>
+  <small>示意地图 · 仅供三维漫游　© OpenStreetMap contributors</small>
+</dialog>
+<dialog id="guide">
+  <div class="dialog-top">
+    <h2>漫游指南</h2>
+    <button data-close aria-label="关闭漫游指南"><i data-icon="close"></i></button>
+  </div>
+  <dl>
+    <dt>环视</dt><dd>按 V 进入最近地标的高清 360° 视图。拖动或滑动环视，开始行走会切回实时模型</dd>
+    <dt>鼠标</dt><dd>双击场景进入鼠标环视，Esc 退出</dd>
+    <dt>行走</dt><dd>W A S D 或左侧摇杆，Shift 加速</dd>
+    <dt>飞行</dt><dd>按 F 切换，E 上升，Q 下降。触屏可使用右侧箭头</dd>
+    <dt>航拍</dt><dd>按 T 跟随一分钟航线，空格暂停。拖动画面或选择自由飞行可离开航线。选好落雪再出发，全程保持雪景</dd>
+    <dt>画质</dt><dd><button id="detail" type="button" aria-pressed="false" aria-busy="false">精细建筑</button><span id="detail-status" role="status">标准</span> · 按 L 切换，仅影响实时漫游</dd>
+    <dt>取景</dt><dd>滚轮或双指缩放，H 隐藏界面，P 保存画面</dd>
+    <dt>运镜</dt><dd>先选择步行或飞行，按 K 开始或结束。最长 15 秒，可导入 Blender。支持的浏览器可生成视频</dd>
+    <dt>定位</dt><dd>按 M 展开地图，R 回到南门，数字 1 到 7 选择地标</dd>
+  </dl>
+  <div class="dialog-actions">
+    <button id="hide-ui"><i data-icon="hide"></i>隐藏界面</button>
+    <button id="guide-photo"><i data-icon="camera"></i>保存取景</button>
+    <button id="guide-record">记录运镜</button>
+  </div>
+  <div class="credits">
+    <h3>关于这座校园</h3>
+    <p><a href="https://github.com/Tesla-SHT/westlake-yungu-3d" target="_blank" rel="noopener noreferrer">GitHub 源码</a> · <a href="https://github.com/Tesla-SHT/westlake-yungu-3d/releases/latest" target="_blank" rel="noopener noreferrer">下载模型与离线版</a></p>
+    <p>云谷校区外景的独立三维重建。建筑尺寸、远景和天气含艺术推估。仅供游览与创作，无实地导航功能。配乐《雪落云谷》《门前初雪》《环上的光》为本项目原创。</p>
+    <p>Open Campus 3D · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · 地图 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · 天空与材质来自 <a href="https://polyhaven.com/" target="_blank" rel="noopener noreferrer">Poly Haven</a>。Contains modified Copernicus Sentinel data 2026. Terrain from Mapzen / Tilezen.</p>
+  </div>
+</dialog>
+<dialog id="record-result" aria-labelledby="record-title">
+  <div class="dialog-top">
+    <h2 id="record-title">导出运镜</h2>
+    <button data-close aria-label="关闭运镜窗口"><i data-icon="close"></i></button>
+  </div>
+  <p id="record-details"></p>
+  <div class="dialog-actions">
+    <a id="record-save" download>保存相机轨迹 JSON</a>
+    <a id="record-import" download>Blender 导入脚本</a>
+  </div>
+  <div id="preview-output" hidden>
+    <button type="button" id="make-preview">生成彩色和深度视频</button>
+    <span id="preview-message" role="status"></span>
+    <div class="dialog-actions" id="preview-links" hidden>
+      <a id="preview-color" download>保存彩色 WebM</a>
+      <a id="preview-depth" download>保存深度 WebM</a>
+    </div>
+  </div>
+  <p>在 Blender 中打开 <b id="record-scene"></b>。从「脚本」工作区打开并运行 import_camera.py，再选择刚保存的 JSON。新场景中会出现可编辑的相机关键帧。</p>
+  <small>轨迹包含位置、方向和视角。<a href="https://github.com/Tesla-SHT/westlake-yungu-3d/releases/latest" target="_blank" rel="noopener noreferrer">下载 Blender 工程</a>后可在本机渲染，画面细节会与网页略有差别。</small>
+</dialog>
+<script src="app.js" defer></script>
+</body>
+</html>

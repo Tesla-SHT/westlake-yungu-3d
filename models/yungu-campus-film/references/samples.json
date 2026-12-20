@@ -1,0 +1,544 @@
+{
+  "collection": "VSCO 2 Community Edition",
+  "credit": "Versilian Studios, Sam Gossner and contributors",
+  "homepage": "https://versilian-studios.com/vsco-community/",
+  "license": "CC0 1.0",
+  "revision": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "license_url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE",
+  "instruments": {
+    "piano": [
+      {
+        "path": "Keys/Upright Nr1/UR1_C1_pp_RR1.wav",
+        "git_blob": "cb70a3d508163e4035600cfe287e191960be76db",
+        "size": 1331494
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_C2_pp_RR1.wav",
+        "git_blob": "aad159499f633ad8f5b5f1679ffd00e8c9077085",
+        "size": 1866674
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+        "git_blob": "b9b046afcfb96255f219242cf1eaaa96c6c18435",
+        "size": 1252962
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+        "git_blob": "a5a8d82859df78cfd1c4ffdedd1b9b8ac209d6d4",
+        "size": 1948154
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_C5_pp_RR1.wav",
+        "git_blob": "b18f8dd3cfc2115befe960866a646d80c5c078ee",
+        "size": 1573878
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_C6_pp_RR1.wav",
+        "git_blob": "baaa90c2bb98c0b070013aec41a953803e0adf08",
+        "size": 1019544
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_G1_pp_RR1.wav",
+        "git_blob": "24e7b92825f7fd78f74a6b1e62b303681d77078b",
+        "size": 1363468
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+        "git_blob": "06820c56e752e1e6a5f7dbe0da3bc87c9ff461a5",
+        "size": 2302416
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+        "git_blob": "33c8b7e4ecd74b38ce5d31b4ce610a01ff6dde9f",
+        "size": 1805230
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+        "git_blob": "d4f2fb2465ddb686035519575bdd29e684ae40f6",
+        "size": 1840722
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_G5_pp_RR1.wav",
+        "git_blob": "d11b161a1d509ecb76953ceac32b246855268148",
+        "size": 1531990
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_G6_pp_RR1.wav",
+        "git_blob": "8ae8714bc743e33b428d9bed372557567f5f2564",
+        "size": 623248
+      }
+    ],
+    "grand": [
+      {
+        "path": "Keys/Upright Nr1/UR1_C2_mf_RR1.wav",
+        "git_blob": "67c55237469793ee90fa9dd6457fd51a714f9fe1",
+        "size": 2384234
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_C3_mf_RR1.wav",
+        "git_blob": "622047ce32400cd99c0193f245955e3572d85a1b",
+        "size": 2150126
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_C4_mf_RR1.wav",
+        "git_blob": "99c511c4d2d3fd91b68cdf530fa043e2b03f076f",
+        "size": 2495426
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_C5_mf_RR1.wav",
+        "git_blob": "b0079bd7ec568998e65df839d5387fb56e264b7d",
+        "size": 1905930
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_G2_mf_RR1.wav",
+        "git_blob": "7afcc4d73739bbc52ed313a0f21dae36970039b2",
+        "size": 2429878
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_G3_mf_RR1.wav",
+        "git_blob": "85581601bc6c00f010fdffc7ac24ea53c4a19147",
+        "size": 2602206
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_G4_mf_RR1.wav",
+        "git_blob": "b6727511ac816dd81e2e4f2dcc4d1c7b3349efcd",
+        "size": 2240934
+      },
+      {
+        "path": "Keys/Upright Nr1/UR1_G5_mf_RR1.wav",
+        "git_blob": "b6e139fb26fa6b67ca931c5db8ad60d8beb075a8",
+        "size": 1665486
+      }
+    ],
+    "harp": [
+      {
+        "path": "Strings/Harp/KSHarp_A2_mf.wav",
+        "git_blob": "265383d75cb23b2882ca297e6c50908e3ec8247a",
+        "size": 2007670
+      },
+      {
+        "path": "Strings/Harp/KSHarp_A4_mf.wav",
+        "git_blob": "acbece38a84e886cb5516e0f29d6ff5d38900fe1",
+        "size": 2143618
+      },
+      {
+        "path": "Strings/Harp/KSHarp_A6_mf.wav",
+        "git_blob": "9fc9959804954e24e6837c426d702031fd2a3b7f",
+        "size": 636870
+      },
+      {
+        "path": "Strings/Harp/KSHarp_B3_mf.wav",
+        "git_blob": "8d06cd55bc871d19f25a2bb1b56c7a567aabbc6b",
+        "size": 1981130
+      },
+      {
+        "path": "Strings/Harp/KSHarp_B5_mf.wav",
+        "git_blob": "2d2689e8ca023cd685ed5a29161f3d641f109da9",
+        "size": 779058
+      },
+      {
+        "path": "Strings/Harp/KSHarp_B6_mf.wav",
+        "git_blob": "d350ad472b663c9c239802f10228cd0073cf698d",
+        "size": 483966
+      },
+      {
+        "path": "Strings/Harp/KSHarp_C3_mf.wav",
+        "git_blob": "20e91e167e86132bb16601f682c90444779d8a23",
+        "size": 1586172
+      },
+      {
+        "path": "Strings/Harp/KSHarp_C5_mf.wav",
+        "git_blob": "748b4b1366616972c2a22e81fc48a86178801c45",
+        "size": 1237142
+      },
+      {
+        "path": "Strings/Harp/KSHarp_D2_mf.wav",
+        "git_blob": "2a9d5a18ceb32459a29995a4e68e06c8f78dff5d",
+        "size": 1741118
+      },
+      {
+        "path": "Strings/Harp/KSHarp_D4_mf.wav",
+        "git_blob": "342eec5072e2c0a7fb7cb03b6f5b46d84ed6ac69",
+        "size": 1921690
+      },
+      {
+        "path": "Strings/Harp/KSHarp_D6_mf.wav",
+        "git_blob": "f66e88f651740695e4971c3197e6a1d61d6380c1",
+        "size": 687750
+      },
+      {
+        "path": "Strings/Harp/KSHarp_E3_mf.wav",
+        "git_blob": "5c6c7410ae0ff7800214931f9db9a7f52db5987e",
+        "size": 2461138
+      },
+      {
+        "path": "Strings/Harp/KSHarp_E5_mf.wav",
+        "git_blob": "20675907d698db011d0c8bc72cf9af4e7a1ac971",
+        "size": 1171586
+      },
+      {
+        "path": "Strings/Harp/KSHarp_F2_mf.wav",
+        "git_blob": "03c3ce65453dc79a0b36805126b57574ff7dc654",
+        "size": 3086590
+      },
+      {
+        "path": "Strings/Harp/KSHarp_F4_mf.wav",
+        "git_blob": "a1966639b165b623ac533270d616814cbc5389ef",
+        "size": 1913498
+      },
+      {
+        "path": "Strings/Harp/KSHarp_F6_mf.wav",
+        "git_blob": "5d80932f790a28c088fab5dc2727c01ef2a130fc",
+        "size": 413126
+      },
+      {
+        "path": "Strings/Harp/KSHarp_G3_mf.wav",
+        "git_blob": "a2f7fcc2bce81d039d9c0c529a94159f589f36e1",
+        "size": 1806874
+      },
+      {
+        "path": "Strings/Harp/KSHarp_G5_mf.wav",
+        "git_blob": "8e3593345c95368ae9d74591c1046d21de6a8e60",
+        "size": 1049778
+      }
+    ],
+    "cello": [
+      {
+        "path": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+        "git_blob": "76df6b474aff133b2ac9d96bf2466cb6fd865c72",
+        "size": 2336738
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+        "git_blob": "d6a4a2d1a688c6ccb4e1e1a56b878c9c93df468b",
+        "size": 2372492
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_B3_v1_1.wav",
+        "git_blob": "16d846690d7c4d385f3cfc8f1fe25873d6bd5b01",
+        "size": 1690082
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_C1_v1_1.wav",
+        "git_blob": "ff87d1ae488d87189f33a0d18550d3bcde012f3d",
+        "size": 2347376
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+        "git_blob": "73ccb5dc2cc2a07926a1c41aa3c5621b19f420bf",
+        "size": 2444174
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+        "git_blob": "8076f809d4f6a8057f3835e12d22751a25e39252",
+        "size": 2550956
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_E1_v1_1.wav",
+        "git_blob": "fcd27d29a8c0d520539cef6aad659bf9006ae730",
+        "size": 2468348
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+        "git_blob": "63f4d6df3a25fb95f417b5d45b5f8bf6a11107bf",
+        "size": 2456672
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+        "git_blob": "78f52c49ddc8a357657d92b05cd89f15beb6c717",
+        "size": 2186012
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+        "git_blob": "42a2731d11a4749c3026f0618e21a8c9370c2024",
+        "size": 2161700
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_G3_v1_1.wav",
+        "git_blob": "7880157fbb8e57fb0b7a694b8569701bc0d942ea",
+        "size": 2431598
+      }
+    ],
+    "violin": [
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_A2_v1.wav",
+        "git_blob": "b86c2e7000da2a80466196acca2ddbdf6cf83fe8",
+        "size": 1979216
+      },
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav",
+        "git_blob": "ec84b89a4b93ecdc7e23d0c023b897b6f151bca7",
+        "size": 1890316
+      },
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_B2_v1.wav",
+        "git_blob": "c2bdf89eed02c0e7fbb11b52799ac62276787ff8",
+        "size": 2314360
+      },
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v1.wav",
+        "git_blob": "8e22cb66ba5bccb4df68decf98139b3008733e8a",
+        "size": 2056964
+      },
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav",
+        "git_blob": "6d81fcafba04ca992a8b85665a56e60337929ce0",
+        "size": 2063320
+      },
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_D3_v1.wav",
+        "git_blob": "e47f9a53d487475fb049039ca7846e11c1ff830a",
+        "size": 2061808
+      },
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav",
+        "git_blob": "838b43d3c9e763898817869d411ab26463b7464f",
+        "size": 2315540
+      },
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav",
+        "git_blob": "996ca7e6b1d9541d2f2fd7f53ba88294693893e7",
+        "size": 1585612
+      },
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_G2_v1.wav",
+        "git_blob": "e2de84e8b912dbfb8df3efe7b8ee241e2bcfa027",
+        "size": 2341712
+      },
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav",
+        "git_blob": "81d3994ebbf467cbbc88bb2d2ad0dd94d96e7e04",
+        "size": 2330236
+      }
+    ],
+    "flute": [
+      {
+        "path": "Woodwinds/Flute/susNV/LDFlute_susNV_A3_v1_1.wav",
+        "git_blob": "b690a4d0006b73699176dd2fab82a9249966e33b",
+        "size": 2706216
+      },
+      {
+        "path": "Woodwinds/Flute/susNV/LDFlute_susNV_A4_v1_1.wav",
+        "git_blob": "3007213aa6264efe0619c7321bf2e8df7966b0a2",
+        "size": 3460842
+      },
+      {
+        "path": "Woodwinds/Flute/susNV/LDFlute_susNV_C3_v1_1.wav",
+        "git_blob": "ac3b6e4b90480a5a64798c2c399f16ea95754015",
+        "size": 2642490
+      },
+      {
+        "path": "Woodwinds/Flute/susNV/LDFlute_susNV_C4_v1_1.wav",
+        "git_blob": "ea9cc7ff40975e8d3917c6e8fa13f67167e142f2",
+        "size": 2722056
+      },
+      {
+        "path": "Woodwinds/Flute/susNV/LDFlute_susNV_E3_v1_1.wav",
+        "git_blob": "7a921854e39f8addf99a4dc8e4b3f27e187142c2",
+        "size": 2874126
+      },
+      {
+        "path": "Woodwinds/Flute/susNV/LDFlute_susNV_E4_v1_1.wav",
+        "git_blob": "3f351c4623be881464381ac8de2c3cfef99ac646",
+        "size": 2591256
+      }
+    ],
+    "pizz": [
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_A2_v1_RR1.wav",
+        "git_blob": "3e1fec71b531697030215d70a51889260324a225",
+        "size": 763418
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_A2_v1_RR2.wav",
+        "git_blob": "2f0d3adf6cad8227f6c340d71a9b5597dfa6f319",
+        "size": 714926
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+        "git_blob": "a77d940699042d211e6e329d2331d95ca76842c8",
+        "size": 890366
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR2.wav",
+        "git_blob": "2ac3786f8de7fa92086cf2620d4acf0be60c0ae9",
+        "size": 1005728
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_C1_v1_RR1.wav",
+        "git_blob": "c075a85b166054bbb9d1f900393a76f05f10a8b1",
+        "size": 829634
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_C1_v1_RR2.wav",
+        "git_blob": "ab41bf7563e84434f5babc50dda270e92fdb89d2",
+        "size": 858296
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav",
+        "git_blob": "602ef076ef3e60774a7a9d99450fbceaa7f4d24b",
+        "size": 723014
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR2.wav",
+        "git_blob": "896b65e4cff10b895f49ecf50d3eb12bde14f341",
+        "size": 769676
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_E1_v1_RR1.wav",
+        "git_blob": "9678586affff8ef2973ef9da03259ba0132d1b67",
+        "size": 842720
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_E1_v1_RR2.wav",
+        "git_blob": "9a4a5b9bd741c22fbd2646eed0bf48f839c8445d",
+        "size": 688292
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+        "git_blob": "65b06f53a4d2c449f38b30a22aeea6bf1ce814af",
+        "size": 662600
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR2.wav",
+        "git_blob": "69b5bd25c32e439c69df8ce0623d767bcc98fd08",
+        "size": 446198
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_G1_v1_RR1.wav",
+        "git_blob": "7a2e62d4053cf9d0260ededbe1b97b1963cdd1e0",
+        "size": 852008
+      },
+      {
+        "path": "Strings/Cello Section/pizzT/pizzT_G1_v1_RR2.wav",
+        "git_blob": "1f424612f211f3360db750f4f1cbd5c7c25b6812",
+        "size": 718130
+      }
+    ],
+    "spic": [
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_A2_v1_rr1.wav",
+        "git_blob": "a794cbe840ac88a90b2b23faee573f71e9ef1d91",
+        "size": 327090
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_A2_v1_rr2.wav",
+        "git_blob": "ac8c4f4a4b596ff63600781a9356a94505391577",
+        "size": 339302
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_A3_v1_rr1.wav",
+        "git_blob": "073f359ff4708b93240798353c79b98c7ba92833",
+        "size": 167582
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_A3_v1_rr2.wav",
+        "git_blob": "4cd283726571e71438974e88361f6b0bc3c05746",
+        "size": 158622
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_B2_v1_rr1.wav",
+        "git_blob": "21f5bd5721f3e9aa124ad55164127ef80d0caddb",
+        "size": 115554
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_B2_v1_rr2.wav",
+        "git_blob": "367ddae427eb9a12a3a09a432cf6e09ecf941d11",
+        "size": 131774
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_D3_v1_rr1.wav",
+        "git_blob": "f23740af6543f553cf2e4483d6177f600bc6730d",
+        "size": 212730
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_D3_v1_rr2.wav",
+        "git_blob": "a487a679c85544f696c2bec7e1915dbfb0503913",
+        "size": 251726
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v1_rr1.wav",
+        "git_blob": "a1440411347da6c7ea3e2ea5e23d4ed5c65b5b98",
+        "size": 126294
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v1_rr2.wav",
+        "git_blob": "48ae2a53909309538a65e40184f4d0885b3dbe53",
+        "size": 112254
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_G2_v1_rr1.wav",
+        "git_blob": "df1b9212691c50ed94ad3b04c6c06d4c3d72bbd9",
+        "size": 544838
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_G2_v1_rr2.wav",
+        "git_blob": "3f58d27e4b2f99a20170a580412eb0199c08aea9",
+        "size": 565874
+      }
+    ],
+    "glock": [
+      {
+        "path": "Percussion/Glock/glock_medium_C5.wav",
+        "git_blob": "db079c70946137f543820b6a6ac023d0afaac47c",
+        "size": 1271310
+      },
+      {
+        "path": "Percussion/Glock/glock_medium_C6.wav",
+        "git_blob": "c02ff721d10eb3551372806653368f45ea5dc367",
+        "size": 1271310
+      },
+      {
+        "path": "Percussion/Glock/glock_medium_G5.wav",
+        "git_blob": "dbaf80bc3975016095de3a611a202b581931311c",
+        "size": 1226714
+      },
+      {
+        "path": "Percussion/Glock/glock_medium_G6.wav",
+        "git_blob": "e95738492bdc207b11ad32891a9a1ea090b6719e",
+        "size": 843122
+      }
+    ],
+    "drum": [
+      {
+        "path": "VSCO 1 Percussion/drums/bass/bdrum_mp_1.wav",
+        "git_blob": "1d690132e16409909bd14ea4ac7406a66da5eb4f",
+        "size": 1711570
+      },
+      {
+        "path": "VSCO 1 Percussion/drums/bass/bdrum_muted_mp_2.wav",
+        "git_blob": "59b0c23eec66834941efb54839a66fb302b20696",
+        "size": 593836
+      },
+      {
+        "path": "VSCO 1 Percussion/drums/bass/bdrum_pp_1.wav",
+        "git_blob": "238c5566da4838aff71370512c20586e525830e1",
+        "size": 1309882
+      }
+    ],
+    "hand": [
+      {
+        "path": "VSCO 1 Percussion/drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_mf_1.wav",
+        "git_blob": "6b95580097529fda92d6ad3c9052235f13e5a8ab",
+        "size": 371212
+      },
+      {
+        "path": "VSCO 1 Percussion/drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_pp_1.wav",
+        "git_blob": "02a08de1ce2360dfb5efdbe7f6c6c8474c81eecd",
+        "size": 258922
+      }
+    ],
+    "rim": [
+      {
+        "path": "VSCO 1 Percussion/drums/other/ethnic/giant/EthnicLargeStick_rimshot_1.wav",
+        "git_blob": "0a280765dd7d9371fdfb88a6bb886c4be81dda72",
+        "size": 140404
+      },
+      {
+        "path": "VSCO 1 Percussion/drums/other/ethnic/giant/EthnicLargeStick_rimshot_2.wav",
+        "git_blob": "d3fabeb3f5011807a89bb2475de582a16e32176c",
+        "size": 221500
+      }
+    ]
+  }
+}

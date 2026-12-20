@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<link rel="icon" href="screening/icon.jpg" type="image/jpeg">
+<title>云谷影像 · 西湖大学</title>
+<style>
+:root {
+  color-scheme: dark;
+  --paper: #101315;
+  --panel: #161b1f;
+  --muted: #a1aeb6;
+  --text: #ecf0f1;
+  --line: #2c3338;
+  --glow: #edca9c;
+  --margin: clamp(18px, 4.5vw, 96px);
+  --song: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --sans: "Inter", "Noto Sans CJK SC", "PingFang SC", "Microsoft Yahei", system-ui, sans-serif;
+}
+* {box-sizing: border-box}
+html {font-family: var(--sans); background: var(--paper); color: var(--text); font-size: 15px; scroll-padding: 1rem}
+body {margin: 0 auto; max-width: 1850px; padding: 0 var(--margin)}
+[hidden] {display: none !important}
+button, a {font: inherit; border: 0; color: inherit; text-decoration: none; background: none; padding: 0; cursor: pointer; touch-action: manipulation}
+button:focus-visible, a:focus-visible, video:focus-visible, dialog:focus-visible {outline: 2px solid var(--glow); outline-offset: 3px}
+button:disabled {opacity: .4; cursor: default}
+a:hover, button:hover, [aria-current="page"] {color: var(--glow)}
+h1, h2, h3, p {margin: 0; font-weight: 400}
+strong {font-weight: 500}
+header, footer, .row {display: flex; align-items: center; justify-content: space-between; gap: 16px}
+header {height: 88px; margin-bottom: clamp(20px, 2.5vw, 42px); border-bottom: 1px solid var(--line)}
+.brand {display: flex; align-items: center; gap: 18px}
+.brand strong {font: 600 22px var(--song); letter-spacing: .16em}
+.brand span {padding-left: 18px; border-left: 1px solid #4a5053; color: #c6ced3; font-size: 15px; line-height: 1; letter-spacing: .15em}
+nav {display: flex; align-items: stretch; gap: clamp(18px, 2.4vw, 44px); height: 100%}
+nav a {position: relative; display: grid; align-items: center; white-space: nowrap; color: #bdc7cd; font-size: 15px}
+nav a[aria-current]::after {content: ""; position: absolute; bottom: -1px; width: 100%; height: 2px; background: currentColor}
+main {min-height: 65vh}
+footer {margin: 48px 0 24px; padding: 18px 0 0; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.8; color: #939da5; flex-wrap: wrap}
+footer span {display: inline-block}
+.screening {display: grid; grid-template-columns: minmax(0, 1fr) clamp(302px, 24vw, 390px); gap: clamp(22px, 2.6vw, 46px)}
+#projector {position: relative; width: 100%; aspect-ratio: 16/9; background: #060809; color: white; overflow: hidden}
+#projector video {display: block; width: 100%; height: 100%; position: absolute; inset: 0; object-fit: contain; background: #060809}
+#cover {position: absolute; inset: 0; width: 100%; height: 100%; text-align: left; color: white;
+  display: flex; justify-content: space-between; align-items: end; gap: 12px; padding: 5.1% 5.6%;
+  background: linear-gradient(0deg, rgba(5,11,15,.88), rgba(4,10,14,.27) 30%, transparent 58%)}
+#cover:focus-visible {outline-offset: -4px}
+.covertext {display: grid; gap: .65rem}
+#film-name {font: 500 clamp(30px, 3.5vw, 64px)/1.32 var(--song); letter-spacing: .14em; text-shadow: 0 2px 12px #10151980}
+#duration {font-size: clamp(12px, 1vw, 16px); font-variant-numeric: tabular-nums; letter-spacing: .045em; color: #e5e9eb}
+.play {flex-shrink: 0; display: grid; place-items: center; width: clamp(54px, 5vw, 86px); aspect-ratio: 1; border-radius: 50%;
+  color: #131a20; background: #fcfbf6; transition: transform .2s ease}
+.play::after {content:""; margin-left: 8%; width: 0; height: 0; border: .6em solid transparent; border-left: 1em solid; border-right: none; font-size: clamp(15px, 1.45vw, 28px)}
+#cover:hover .play {transform: scale(1.055); background: var(--glow)}
+body[data-section=axis] #projector {aspect-ratio:4/3;max-width:calc(95svh);margin:auto}
+#projector.portrait {background: #07090a; aspect-ratio: 16/10.5}
+#caption {position: absolute; width: fit-content; max-width: 85%; left: 50%; bottom: 15%; transform: translateX(-50%);
+  background: #101416bf; padding: .35em .78em; font-size: clamp(16px, 1.35vw, 25px); border-radius: 3px; pointer-events: none}
+#explain {position: absolute; inset: 28% 8%; place-content: center; text-align: center; display: grid; font-size: 16px; line-height: 2}
+#variants, #formats, #orientation, #scenes, #resources, .actions, .modes {display: flex; align-items: center; flex-wrap: wrap; gap: 6px}
+#variants button, #caption-switch, #orientation button, #formats a {border-radius: 3px; padding: 7px 14px; color: var(--muted); font-size: 14px}
+#variants button[aria-pressed=true], #orientation button[aria-pressed=true], #formats a[aria-current], #caption-switch[aria-pressed=true] {background: #30373b; color: #fff}
+#variants button:hover, #orientation button:hover, #formats a:hover, #caption-switch:hover {color: var(--glow)}
+.modebar {margin-top: 16px; align-items: center; flex-wrap: wrap; gap: 12px}
+.modes {gap: 10px}
+#reference {color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;margin-right:12px}
+#reference:hover {color:var(--glow)}
+.actions {gap: 15px}
+.action {color: var(--glow); font-size: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 0}
+.download::before {content: "↓"; font-family: sans-serif; font-size: 1.12em; line-height: .9; padding-bottom: 2px; border-bottom: 1px solid}
+#loop-info {font-size: 14px; color: var(--muted)}
+#place {font-size: 15px; font-weight: 500; letter-spacing: .02em}
+#description {line-height: 1.6; font-size: 14px; color: var(--muted)}
+#scenes button {font-size: 13px; color: var(--muted); padding: .45em .6em; white-space: nowrap}
+#scenes button[aria-pressed=true] {color: var(--glow)}
+#scenes button:hover {color: white}
+#chapters {min-width: 0; min-height: 0; position: relative}
+#chapterbox {position: absolute; inset: 0; display: flex; flex-direction: column}
+#chapterbox>.row {padding: 0 0 13px; border-bottom: 1px solid var(--line); min-height: 41px; gap: 6px}
+#chapter-heading {font-size: 18px; font-weight: 500; white-space: nowrap; letter-spacing: .03em}
+#takes {margin: 4px 0 0; padding: 0 4px 0 0; list-style: none; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-color: #3d464b var(--paper); scrollbar-width: thin}
+#takes li {display: flex; align-items: center; padding: 4px 0; border-bottom: 1px solid #272d31; gap: 2px}
+#takes li:last-child {border: none}
+.take {display: grid; flex: 1; text-align: left; grid-template-columns: clamp(92px, 7.7vw, 128px) minmax(0,1fr);
+  align-items: center; gap: 14px; padding: 8px 2px; color: #e2e7ea}
+.take img {display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 2px; filter: brightness(.85); outline: 1px solid transparent}
+.take span {display: block}
+.take strong {font-size: 14px; line-height: 1.52; font-weight: 400; display: block}
+.take small {display: block; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; margin-top: 3px; letter-spacing: .03em}
+.take[aria-current] {color: var(--glow)}
+.take[aria-current] img, .take:hover img {filter: none}
+.take[aria-current] img {outline-color: var(--glow); outline-offset: 1px}
+.take:focus-visible {outline-offset: -1px}
+.take-file {color: var(--muted); display: grid; place-items: center; width: 31px; height: 42px; font-size: 13px}
+.info {display: flex; justify-content: space-between; align-items: baseline; margin-top: 26px; border-top: 1px solid var(--line);
+  padding-top: 20px; gap: 14px 32px; flex-wrap: wrap}
+#resources, #piece-links {display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; color: #c5cfd6}
+#resources a:hover, #piece-links a:hover, .file:hover {text-decoration: underline; text-underline-offset: 5px}
+#piece-links {margin-top: 12px}
+#current-files {margin-top: 24px; padding: 18px 0 2px; border-top: 1px solid var(--line)}
+#formats {margin-bottom: 20px; gap: 8px}
+#formats a {padding: 9px 16px}
+.section-title {display: flex; align-items: center; justify-content: space-between; column-gap: 16px; row-gap: 15px; flex-wrap: wrap; margin: 0 0 25px}
+.section-title h1 {font: 500 clamp(28px, 2.45vw, 44px)/1.4 var(--song); letter-spacing: .095em}
+.section-title p {color: var(--muted); font-size: 14px; margin-top: 8px}
+.contact-sheet {display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 18px}
+.contact-sheet.portraits {grid-template-columns: repeat(5, 1fr); margin-top: 28px}
+#horizontal:empty + #vertical {margin: 0}
+.contact-sheet button {display: block; text-align: left; font-size: 15px; letter-spacing: .06em; min-width: 0}
+.contact-sheet img {display: block; width: 100%; height: auto; aspect-ratio: 16/9; margin-bottom: 10px; transition: filter .15s ease}
+.contact-sheet.portraits img {aspect-ratio: 9/16}
+.contact-sheet button:hover img {filter: brightness(1.09)}
+dialog {width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; padding: 0; margin: 0; border: 0; background: #080a0c; color: #f6f7f8; overflow: hidden}
+dialog[open] {display: flex; flex-direction: column}
+dialog .row {padding: 12px var(--margin); min-height: 64px}
+dialog strong {font: 500 22px var(--song); letter-spacing: .09em}
+dialog img {margin: 0 auto; width: 100%; height: 100%; min-height: 0; object-fit: contain}
+#close {font: 30px/1 system-ui; display: inline-grid; place-items: center; width: 36px; height: 36px}
+dialog .bottom {justify-content: center; gap: 24px}
+dialog .bottom button {padding: 6px 14px; font-size: 24px}
+#count {color: #bdc8cf; font-variant-numeric: tabular-nums; font-size: 14px}
+body:has(dialog[open]) {overflow: hidden}
+#project-list {display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(24px, 5vw, 84px); margin-top: 40px}
+#project-list h2 {font-size: 18px; margin: 0 0 10px; color: var(--glow)}
+.file {display: grid; grid-template-columns: 1fr 64px 76px; gap: 12px; align-items: center; font-size: 15px; min-height: 52px; border-bottom: 1px solid var(--line)}
+.file span:not(:first-child) {font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums}
+@media (max-width: 1120px) {
+  :root {--margin: 3vw}
+  .screening {grid-template-columns: minmax(0, 1fr) 285px; gap: 20px}
+  #variants button, #caption-switch {padding: 7px 10px; font-size: 13px}
+  .take {gap: 11px; grid-template-columns: 84px minmax(0,1fr)}
+  .take strong {font-size: 13px}
+  #scenes {gap: 3px}
+}
+@media (max-width: 910px) {
+  :root {--margin: 4vw}
+  header {height: 73px}
+  .brand {gap: 12px}
+  .brand strong {font-size: 18px}
+  .brand span {font-size: 13px; padding-left: 12px}
+  nav {gap: 2.5vw}
+  nav a {font-size: 14px}
+  .screening {display: flex; flex-direction: column; gap: 24px}
+  #chapterbox {position: static}
+  #takes {max-height: min(470px, 56vh)}
+  .take {grid-template-columns: 114px minmax(0,1fr)}
+  .take strong {font-size: 15px}
+  .info {margin-top: 22px}
+  #projector.portrait {height: min(81vh, 130vw); aspect-ratio: auto}
+  .contact-sheet {gap: 18px 13px; grid-template-columns: repeat(2, 1fr)}
+  .contact-sheet.portraits {grid-template-columns: repeat(3, 1fr)}
+  #project-list {grid-template-columns: 1fr}
+}
+@media (max-width: 690px) {
+  header {height: auto; align-items: start; gap: 12px; flex-direction: column; margin: 0 0 17px}
+  .brand {padding-top: 18px}
+  .brand strong {font-size: 20px}
+  nav {width: 100%; height: 44px; gap: 7px; justify-content: space-between}
+  nav a {font-size: 14px}
+  .covertext {gap: .2rem}
+  #film-name {font-size: clamp(22px, 6.4vw, 32px)}
+  #duration {font-size: 11px}
+  .play {width: 44px}
+  .play::after {font-size: 12px}
+  .modebar {gap: 8px; margin-top: 10px}
+  #variants, .modes {gap: 3px}
+  #variants button, #caption-switch {font-size: 13px; padding: 8px}
+  #place {font-size: 14px}
+  .action {font-size: 13px}
+  #description {font-size: 13px}
+  #resources, #piece-links {font-size: 13px; gap: 12px 17px}
+  #formats a {font-size: 13px; padding: 8px 12px}
+  .contact-sheet {grid-template-columns: 1fr}
+  .contact-sheet.portraits {grid-template-columns: repeat(2, 1fr)}
+  dialog strong {font-size: 17px}
+  .file {font-size: 14px; gap: 10px; grid-template-columns: 1fr 50px 65px}
+  footer {font-size: 11px; gap: 6px; margin-top: 32px}
+}
+@media (prefers-reduced-motion: reduce) {* {transition: none !important}}
+nav .walk-link { color:var(--glow);display:flex;align-items:center;gap:5px }
+body:is([data-section=social],[data-section=skies]) #projector.portrait {height:clamp(455px,69vh,850px);aspect-ratio:auto;isolation:isolate}
+body:is([data-section=social],[data-section=skies]) #projector::before {content:"";position:absolute;inset:0;background:linear-gradient(#10131588,#101315be),url(screening/first-snow.jpg) 50% 56% / cover;filter:blur(27px);transform:scale(1.18)}
+body:is([data-section=social],[data-section=skies]) #projector video {background:transparent}
+body:is([data-section=social],[data-section=skies]) #cover {background:linear-gradient(0deg,#080e14db 0,transparent 30%);padding:4.2%}
+body[data-section=social] #film-name {display:none}
+body[data-section=skies] #projector::before {background-image:linear-gradient(#10131588,#101315be),url(screening/skies-opening.jpg)}
+body[data-section=skies] #film-name {font-size:clamp(21px,2.1vw,38px);letter-spacing:.05em}
+body[data-section=skies] .take img {object-position:center}
+@media(max-width:690px) {body[data-section=skies] #film-name {font-size:18px}}
+body[data-section=main] #variants {gap:2px}
+body[data-section=main] #variants button {padding:7px 10px}
+body[data-section=study] #scenes {gap:1px}
+body[data-section=study] #scenes button {padding-inline:.51em}
+body:is([data-section=study],[data-section=night]) #variants {display:none}
+@media (max-width: 440px) {
+  #formats {gap:2px}
+  #formats a {font-size: 12px; padding: 7px 8px}
+}
+body:is([data-section=social],[data-section=skies]) .take img {object-fit:cover;object-position:50% 64%}
+body:is([data-section=social],[data-section=skies]) #takes {max-height:max(420px,65vh)}
+@media(max-width:1140px) {
+  header {height:auto;flex-direction:column;align-items:stretch;padding-top:24px;gap:10px}
+  nav {height:52px;gap:28px;overflow-x:auto;scrollbar-width:none}
+  nav a {flex-shrink:0}
+}
+@media(max-width:690px) {
+  header {padding-top:17px}
+  nav {height:44px;justify-content:flex-start;gap:18px}
+  body:is([data-section=social],[data-section=skies]) #projector.portrait {height:min(69svh,148vw)}
+  body:is([data-section=social],[data-section=skies]) .play {width:43px}
+  body:is([data-section=social],[data-section=skies]) #duration {font-size:11px}
+  #resources {gap:8px 16px}
+}
+@media(max-width: 555px) {
+  #formats:has(a[href="#study"]) {justify-content: space-between; gap: 1px}
+  #formats:has(a[href="#study"]) .running-time {display:none}
+  #formats:has(a[href="#study"]) a {font-size:13px; padding:8px 7px; white-space:nowrap}
+}
+@media(max-width: 339px) {
+  #formats:has(a[href="#study"]) a {font-size:12px; padding:7px 4px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="#fpv" class="brand" aria-label="西湖大学云谷校区，回到航拍影片"><strong>西湖大学</strong><span>云谷影像</span></a>
+  <nav aria-label="作品">
+    <a href="#fpv">航拍</a><a href="#social">竖屏短片</a><a href="#winter">雪景短片</a><a href="#photos">雪景图集</a><a href="#main">4K 素材</a><a href="#projects">工程</a>
+    <a class="walk-link" href="Westlake-Walk.html" target="_blank" rel="noopener">进入校园 <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <noscript>请在浏览器中启用 JavaScript，或直接从 FPV、winter 和 video 文件夹打开 MP4。</noscript>
+  <section id="film" hidden aria-label="放映">
+    <div id="formats" hidden></div>
+    <div class="screening">
+      <div>
+        <div id="projector">
+          <video id="screen" preload="metadata" playsinline></video>
+          <button id="cover">
+            <span class="covertext"><span id="film-name"></span><span id="duration"></span></span>
+            <span aria-hidden="true" class="play"></span>
+          </button>
+          <p id="caption" hidden></p>
+          <p id="explain" hidden>当前浏览器未能播放这段影片。请用下方的「视频文件」在本机播放器中打开。</p>
+        </div>
+        <div class="row modebar">
+          <div class="modes">
+            <span id="loop-info" hidden>4K · 12 秒无声循环</span>
+            <div id="variants" role="group" aria-label="播放版本"></div>
+            <button id="caption-switch" aria-pressed="false" title="显示镜头地点">地点字幕</button>
+          </div>
+          <div class="actions">
+            <a id="reference" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden></a>
+            <button id="panorama" hidden>返回合集</button>
+            <a class="action download" id="movie-file" download>视频文件</a>
+          </div>
+        </div>
+      </div>
+      <aside id="chapters">
+        <div id="chapterbox">
+          <div class="row">
+            <h2 id="chapter-heading">镜头</h2>
+            <div id="scenes" role="group" aria-label="筛选镜头"></div>
+          </div>
+          <ol id="takes"></ol>
+        </div>
+      </aside>
+    </div>
+    <div id="current-files" hidden>
+      <p id="place"></p>
+      <div id="piece-links"></div>
+    </div>
+    <div class="info">
+      <p id="description"></p>
+      <div id="resources"></div>
+    </div>
+  </section>
+  <section id="photos" hidden>
+    <div class="section-title">
+      <div><h1>雪落云谷</h1><p>20 幅模拟雪景 · 4K 原图</p></div>
+      <div class="actions"><div id="orientation" role="group" aria-label="画幅"></div>
+        <a class="action download" download href="winter/Snowfall-4K.zip">全部原图</a></div>
+    </div>
+    <div id="horizontal" class="contact-sheet"></div>
+    <div id="vertical" class="contact-sheet portraits"></div>
+  </section>
+  <section id="projects" hidden>
+    <div class="section-title">
+      <div><h1>工程与素材</h1><p>三维场景已打包贴图。移动剪辑工程时，请保留交付包中的相对目录结构。</p></div>
+    </div>
+    <div id="project-list"></div>
+  </section>
+</main>
+<footer>
+  <span>西湖大学云谷校区 · 非官方三维重建</span>
+  <span>© OpenStreetMap contributors · ODbL 1.0 · openstreetmap.org/copyright <span> · Contains modified Copernicus Sentinel data 2026.</span></span>
+</footer>
+<dialog id="lightbox" aria-labelledby="photo-name">
+  <div class="row">
+    <strong id="photo-name"></strong>
+    <div class="actions"><a id="photo-file" class="action download" download>4K 原图</a><button id="close" aria-label="关闭" autofocus>×</button></div>
+  </div>
+  <img id="large" alt="">
+  <div class="row bottom">
+    <button id="previous" title="上一张" aria-label="上一张">←</button><span id="count"></span><button id="next" title="下一张" aria-label="下一张">→</button>
+  </div>
+</dialog>
+<script type="application/json" id="info">__MEDIA_DATA__</script>
+<script>
+'use strict';
+const catalogue = JSON.parse(document.getElementById('info').textContent);
+const el = id => document.getElementById(id);
+const screen = el('screen');
+const cover = el('cover');
+const modal = el('lightbox');
+let section, film, mode, selection, showing, currentImage, standalone, captions = false;
+let filter = '全部';
+let modeIndex = 0;
+let followShots = true;
+
+function create(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function anchor(text, path, className) {
+  const node = create('a', text, className);
+  node.href = path;
+  if (path.endsWith('.html')) { node.target='_blank'; node.rel='noopener'; }
+  else node.download = '';
+  return node;
+}
+function links(id, items) {
+  el(id).replaceChildren(...Object.entries(items).map(([label, path]) => anchor(label, path)));
+}
+function switcher(id, labels, active, handler) {
+  const row = el(id);
+  row.replaceChildren(...labels.map(label => {
+    const trigger = create('button', label);
+    trigger.setAttribute('aria-pressed', String(label === active));
+    trigger.onclick = () => {
+      for (const child of row.children) child.setAttribute('aria-pressed', String(child === trigger));
+      handler(label);
+    };
+    return trigger;
+  }));
+}
+function mark(node, active) {
+  if (active) node.setAttribute('aria-current', 'page');
+  else node.removeAttribute('aria-current');
+}
+function stamp(t) {
+  const part = n => String(n).padStart(2, '0');
+  return part(Math.floor(t / 60)) + ':' + part(Math.floor(t % 60));
+}
+function changeSource(time=0, play=false, poster=true) {
+  const vertical = Boolean(standalone?.portrait || film.portrait);
+  const looping = Boolean(standalone?.loop);
+  const version = standalone ? (modeIndex === 0 || looping ? standalone.clip : standalone.clean) : film.versions[mode];
+  const title = standalone ? standalone.title : film.name;
+  const length = looping ? '00:12' : standalone ? '00:06' : film.duration;
+  const raster = looping ? (vertical ? '2160 × 3840' : '3840 × 2160') :
+    vertical ? '1080 × 1920' : mode.startsWith('4K ') ? '3840 × 2160' : film.raster || '1920 × 1080';
+  screen.loop = looping;
+  el('variants').hidden = looping;
+  el('loop-info').hidden = !looping;
+  el('projector').classList.toggle('portrait', vertical);
+  el('panorama').hidden = !standalone;
+  el('film-name').textContent = title;
+  el('duration').textContent = [length, raster, film.fps+' fps'].join('　·　');
+  el('movie-file').href = version;
+  el('caption').hidden = true;
+  el('explain').hidden = true;
+  cover.hidden = !poster;
+  screen.controls = !poster;
+  cover.setAttribute('aria-label','播放'+title);
+  screen.pause();
+  screen.setAttribute('aria-label', title+' · '+(looping ? '无声循环' : mode));
+  // A film still represents RGB. Show the actual plate for a control track.
+  if (poster) screen.poster = standalone ? standalone.poster : film.poster;
+  else screen.removeAttribute('poster');
+  screen.src = version;
+  screen.load();
+  if (time > 0) screen.currentTime = time;
+  if (play) startFilm();
+  setChapter(currentChapter(time), true);
+  updateReference(time);
+}
+function startFilm() {
+  cover.hidden = true;
+  screen.controls = true;
+  screen.play().catch(error => {
+    if (error.name === 'AbortError') return;
+    if (error.name === 'NotAllowedError') screen.focus();
+    else el('explain').hidden = false;
+  });
+}
+function setMode(label) {
+  if (mode === label) return;
+  const pos = screen.currentTime;
+  const playing = !screen.paused;
+  mode = label;
+  modeIndex = Object.keys(film.versions).indexOf(mode);
+  const end = standalone ? 6 : film.end;
+  // Hold the last visible frame when switching versions at the end.
+  const target = Math.min(pos, end - 1 / film.fps);
+  const initial = !cover.hidden && !playing && pos === 0 && section !== 'main' && section !== 'axis';
+  changeSource(target, playing && pos < end, initial);
+}
+function selectShot(item) {
+  followShots = true;
+  if (item.portrait || item.loop || standalone) {
+    standalone = item.portrait || item.loop ? item : null;
+    changeSource(item.seconds, true, false);
+  } else {
+    screen.currentTime = item.seconds;
+    startFilm();
+  }
+  setChapter(item, true);
+  updateReference(item.seconds);
+  if (window.innerWidth <= 910 && screen.getBoundingClientRect().top < -40) {
+    el('projector').scrollIntoView({block:'start'});
+  }
+}
+function currentChapter(time) {
+  if (standalone) return standalone;
+  if (film.pictureEnd && time >= film.pictureEnd) return null;
+  let last = film.chapters[0];
+  for (const item of film.chapters) {
+    if (!item.portrait && !item.loop && item.seconds <= time + .00001) last = item;
+  }
+  return last;
+}
+function setChapter(item, force=false) {
+  if (selection === item && !force) return;
+  selection = item;
+  const list = el('takes');
+  for (const row of list.children) {
+    const active = item && item === row.item;
+    mark(row.firstChild, active);
+    if (active && followShots && !screen.paused) {
+      const box = row.getBoundingClientRect(), outer = list.getBoundingClientRect();
+      if (outer.top > box.top || box.bottom > outer.bottom) {
+        list.scrollTop += box.top - outer.top - 4;
+      }
+    }
+  }
+  if (!item) return;
+  const part = el('current-files');
+  if (item.parts) {
+    part.hidden = false;
+    el('place').textContent = item.title+' · 5 秒分段';
+    links('piece-links', {...item.parts, ...item.files});
+  } else {
+    part.hidden = true;
+  }
+}
+function rebuildShots(label) {
+  filter = label;
+  const list = el('takes');
+  list.replaceChildren();
+  const visible = film.chapters.filter(item => filter === '全部' || filter === item.category);
+  for (const item of visible) {
+    const row = create('li');
+    row.item = item;
+    const button = create('button', '', 'take');
+    const image = create('img');
+    image.src = item.thumb;
+    image.loading = 'lazy';
+    image.alt = '';
+    const caption = create('span');
+    const title = create('strong', item.title);
+    const offset = item.loop ? '4K 循环 · 12 秒' : item.portrait ? '竖屏 · 6 秒' : stamp(item.seconds);
+    caption.append(title, create('small', item.method ? offset+' · '+item.method : offset));
+    button.append(image, caption);
+    button.onclick = () => selectShot(item);
+    row.append(button);
+    if (item.clip) {
+      const save = anchor('', item.clip, 'take-file download');
+      save.title = '下载单段 · '+item.title;
+      save.setAttribute('aria-label', save.title);
+      row.append(save);
+    }
+    list.append(row);
+  }
+  list.scrollTop = 0;
+  setChapter(selection, true);
+}
+function displayFilm() {
+  standalone = null;
+  followShots = true;
+  selection = null;
+  film = catalogue[section];
+  modeIndex = 0;
+  mode = Object.keys(film.versions)[0];
+  const uhd = section === 'main';
+  document.body.dataset.section = section;
+  const flight = ['fpv','study','exterior','night'].includes(section);
+  const short = section === 'social' || section === 'skies';
+  const linksInGroup = flight ? [['fpv','一分钟精选'],['night','夜航 · 00:20'],['exterior','日夜外景 · 03:17'],['study','全长预演 · 05:10']] :
+    short ? [['social','晴雪转场 · 00:24'],['skies','三屏同景 · 00:25']] :
+    ['winter','axis'].includes(section) ? [['winter','雪落云谷 · 00:42'],['axis','中轴入冬 · 00:12']] : [];
+  const formats = el('formats');
+  formats.replaceChildren();
+  for (const [id,name] of linksInGroup) {
+    if (!catalogue[id]) continue;
+    const [title,time] = name.split(' · ');
+    const tab = create('a', title);
+    if (time) tab.append(create('span',' · '+time,'running-time'));
+    tab.href = '#'+id;
+    formats.append(tab);
+  }
+  formats.hidden = formats.children.length < 2;
+  el('caption-switch').hidden = !flight;
+  el('description').textContent = film.detail;
+  el('chapter-heading').textContent = uhd ? '分段' : section === 'winter' ? '短片' : '镜头';
+  for (const a of el('formats').children) mark(a, a.hash === '#'+section);
+  links('resources', film.resources);
+  switcher('variants', Object.keys(film.versions), mode, setMode);
+  const groups = section === 'study' ? ['全部','日景','室内','夜景'] :
+    ['fpv','exterior'].includes(section) ? ['全部','日景','夜景'] : ['全部','横屏','竖屏','循环'];
+  switcher('scenes', uhd || short || section === 'night' || section === 'axis' ? [] : groups, '全部', rebuildShots);
+  rebuildShots('全部');
+  changeSource();
+}
+function updateReference(time) {
+  const link = el('reference');
+  const moment = Math.max(0, Math.min(time, film.end-1 / film.fps));
+  const chapter = currentChapter(moment);
+  link.hidden = !Number.isInteger(chapter?.master);
+  if (link.hidden) {
+    link.removeAttribute('href');
+    return;
+  }
+  const frame = chapter.master + Math.max(0, Math.floor((moment - chapter.seconds) * film.fps + .0001));
+  const second = Math.floor(frame / 25);
+  const at = stamp(second) + '.' + String(frame % 25 * 4).padStart(2,'0');
+  link.href = 'https://youtu.be/1m0MSogWywU?t=' + second + 's';
+  link.textContent = '参考航拍 ' + at + ' ↗';
+  link.title = '在 YouTube 从对应秒数打开参考航拍';
+}
+el('reference').addEventListener('click', () => {
+  screen.pause();
+  updateReference(screen.currentTime);
+});
+function sync() {
+  if (el('film').hidden || !film) return;
+  const time = screen.currentTime;
+  const selected = currentChapter(time);
+  updateReference(time);
+  setChapter(selected);
+  const caption = el('caption');
+  caption.hidden = !(captions && selected && ['fpv','study','exterior','night'].includes(section) && time - selected.seconds < 4 && cover.hidden);
+  if (!caption.hidden) caption.textContent = selected.caption || selected.title;
+}
+screen.addEventListener('timeupdate', sync);
+screen.addEventListener('seeking', sync);
+screen.addEventListener('seeked', sync);
+screen.addEventListener('pause', sync);
+screen.addEventListener('playing', () => { cover.hidden = true; el('explain').hidden = true; sync(); });
+screen.addEventListener('error', () => {
+  if (screen.hasAttribute('src')) { cover.hidden = true; el('explain').hidden = false; }
+});
+cover.onclick = startFilm;
+el('caption-switch').onclick = () => {
+  captions = !captions;
+  el('caption-switch').setAttribute('aria-pressed', String(captions));
+  sync();
+};
+el('panorama').onclick = () => {
+  standalone = null;
+  changeSource();
+  switcher('scenes', ['全部','横屏','竖屏','循环'], '全部', rebuildShots);
+  rebuildShots('全部');
+};
+el('takes').addEventListener('wheel', () => { followShots = false; }, {passive:true});
+el('takes').addEventListener('touchmove', () => { followShots = false; }, {passive:true});
+
+function showPhoto(index) {
+  currentImage = (index + showing.length) % showing.length;
+  const entry = showing[currentImage];
+  el('large').alt = entry.title;
+  el('large').src = entry.path;
+  el('photo-name').textContent = entry.title;
+  el('photo-file').href = entry.path;
+  el('count').textContent = (currentImage+1)+' / '+showing.length;
+  if (!modal.open) modal.showModal();
+}
+function contactSheet(group) {
+  el('horizontal').replaceChildren();
+  el('vertical').replaceChildren();
+  const all = catalogue.prints.filter(p => group === '全部' || p.portrait === (group === '竖图'));
+  showing = all.sort((a,b) => Number(a.portrait) - Number(b.portrait));
+  showing.forEach((item, i) => {
+    const open = create('button');
+    const img = create('img');
+    img.alt = '';
+    img.src = item.preview;
+    img.loading = i < 3 ? 'eager' : 'lazy';
+    open.append(img, document.createTextNode(item.title));
+    open.onclick = () => showPhoto(i);
+    el(item.portrait ? 'vertical' : 'horizontal').append(open);
+  });
+}
+el('close').onclick = () => modal.close();
+el('previous').onclick = () => showPhoto(currentImage-1);
+el('next').onclick = () => showPhoto(currentImage+1);
+modal.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') showPhoto(currentImage-1);
+  if (e.key === 'ArrowRight') showPhoto(currentImage+1);
+});
+let startX = null;
+el('large').addEventListener('touchstart', e => {
+  startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+}, {passive:true});
+el('large').addEventListener('touchend', e => {
+  if (startX === null || e.touches.length || window.visualViewport?.scale > 1.1) return;
+  const shift = e.changedTouches[0].clientX - startX;
+  if (Math.abs(shift) > 60) showPhoto(currentImage + (shift < 0 ? 1 : -1));
+  startX = null;
+}, {passive:true});
+function projects() {
+  const box = el('project-list');
+  box.replaceChildren();
+  for (const group of catalogue.projects) {
+    const list = create('section');
+    list.append(create('h2', group.title));
+    for (const item of group.items) {
+      const a = anchor('', item.path, 'file');
+      a.append(create('span', item.title), create('span', item.kind), create('span', item.size));
+      list.append(a);
+    }
+    box.append(list);
+  }
+}
+function navigate() {
+  const fragment = location.hash.slice(1);
+  const home = catalogue.fpv ? 'fpv' : 'social';
+  section = fragment==='photos' || Object.hasOwn(catalogue,fragment) && fragment!=='prints' ? fragment : home;
+  document.body.dataset.section=section;
+  document.querySelector('.brand').href='#'+home;
+  document.querySelector('.brand').setAttribute('aria-label','西湖大学云谷影像首页');
+  if (modal.open) modal.close();
+  screen.pause();
+  for (const link of document.querySelectorAll('nav a')) {
+    if (!link.hash) continue;
+    if (['#fpv','#night'].includes(link.hash)) link.hash = catalogue.fpv ? 'fpv' : 'night';
+    const key=link.hash.slice(1);
+    link.hidden=key!=='photos' && !Object.hasOwn(catalogue,key);
+    mark(link, link.hash === '#'+(['study','night','fpv','exterior'].includes(section) ? (catalogue.fpv?'fpv':'night') : section === 'skies' ? 'social' : section === 'axis' ? 'winter' : section));
+  }
+  el('film').hidden = ['photos', 'projects'].includes(section);
+  el('photos').hidden = section !== 'photos';
+  el('projects').hidden = section !== 'projects';
+  if (el('film').hidden) {
+    screen.removeAttribute('src');
+    screen.load();
+  }
+  if (section === 'projects') projects();
+  else if (section === 'photos') {
+    switcher('orientation', ['全部','横图','竖图'], '全部', contactSheet);
+    contactSheet('全部');
+  } else displayFilm();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', navigate);
+navigate();
+</script>
+</body>
+</html>

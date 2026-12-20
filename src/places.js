@@ -1,0 +1,28 @@
+/** Positions in metres, glTF east, up, south. Bearings are clockwise from north. */
+export const places = [
+  { id:"gate", name:"南门广场", x:-5.65, z:525.6, bearing:0, pitch:4.8, fov:53, image:"02-south-gate" },
+  { id:"water", name:"水环", x:-28.3, z:316, bearing:80, pitch:3, fov:54, image:"03-waterside" },
+  { id:"arcade", name:"学术环", x:-114, z:-18, pin:[-143,-15], bearing:177, pitch:8, fov:61, image:"04-academic-loop" },
+  { id:"hall", name:"学术会堂", x:-20, z:39.5, bearing:46.5, pin:[57,-17], pitch:4.1, fov:46, image:"09-court" },
+  { id:"beacon", name:"图书中心", x:-48, z:8, bearing:3, pitch:12.8, fov:46, pin:[-74,-183], image:"07-beacon" },
+  { id:"field", name:"田径场", x:455, z:246, pin:[433,197], bearing:-11, pitch:3, fov:62, image:"05-athletics" },
+  { id:"overview", name:"校园全景", x:395, z:275, y:237, bearing:-55, pitch:-26.5, fov:43, image:"01-first-light" }
+];
+export const mapPlaces = [
+  ...places.slice(0,-1),
+  { id:"north",name:"北门",x:-5.65,z:-542,pin:[-5.65,-464],bearing:180,pitch:6, fov:53 },
+  { id:"bridge",name:"西桥",x:-70.25,z:323,bearing:2,pitch:3,fov:54 },
+  { id:"south",name:"中轴镜池",x:-5.65,z:467,bearing:0,pitch:3,fov:52 },
+  { id:"college",name:"书院区",x:360,z:-199,bearing:91,pin:[440,-242],pitch:7,fov:60 },
+  { id:"lawn",name:"中心草坪",x:28,z:87,bearing:4,pitch:8,fov:53 },
+  { id:"library",name:"图书中心南侧",x:-50,z:-131,bearing:0,pitch:20,fov:65 },
+];
+export function nearestPlace(p) {
+  if (p.y>60) return places.at(-1);
+  let distance=Infinity, picked=places[0];
+  for (const marker of mapPlaces) {
+    const d=Math.hypot(p.x-marker.x,p.z-marker.z);
+    if (d<distance) { picked=marker; distance=d; }
+  }
+  return distance<135 ? picked : {id:"", name:"云谷校区"};
+}

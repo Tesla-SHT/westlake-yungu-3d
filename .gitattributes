@@ -1,0 +1,12 @@
+* text=auto
+app.js linguist-generated=true -whitespace
+*.glb binary
+*.webp binary
+*.mp3 binary
+*.gz binary
+*.bin binary
+*.png binary
+*.blend binary
+*.npz binary
+*.jpg binary
+*.csv text eol=lf

@@ -1,0 +1,148 @@
+/**
+ * Bake a walkable height field directly from the distributed campus mesh.
+ * X is east. Increasing row index means increasing Z (south). Each cell
+ * is a square of side 25 cm. Water, walls and trunks get no surface.
+ */
+import { writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { openCampus } from "./model.mjs";
+
+const cells = 4;
+const left = -547, top = -575;
+const width = (563-left)*cells, height = (566-top)*cells;
+const count = width*height;
+const ground = new Float32Array(count).fill(-20);
+const blocked = new Uint8Array(count);
+const category = new Uint8Array(count);
+const roof = new Float32Array(count).fill(-20);
+const nodes = openCampus("assets/campus.glb");
+
+function triangle(ax, az, ay, bx, bz, by, cx, cz, cy, layer, cap) {
+  const ux=bx-ax, uz=bz-az, vx=cx-ax, vz=cz-az;
+  const det = ux*vz - uz*vx;
+  if (Math.abs(det) < 0.003) return;
+  const minX = Math.max(0,Math.ceil(Math.min(ax,bx,cx)));
+  const maxX = Math.min(width-1,Math.floor(Math.max(ax,bx,cx)));
+  const minZ = Math.max(0,Math.ceil(Math.min(az,bz,cz)));
+  const maxZ = Math.min(height-1,Math.floor(Math.max(az,bz,cz)));
+  const slopeX = ((by-ay)*vz-(cy-ay)*uz)*cells/det;
+  const slopeZ = ((cy-ay)*ux-(by-ay)*vx)*cells/det;
+  const floor = Math.hypot(slopeX,slopeZ)<1.08 && cap>-5;
+  for (let z=minZ;z<=maxZ;z++) {
+    for (let x=minX;x<=maxX;x++) {
+      const u = ((x-ax)*vz-(z-az)*vx)/det;
+      const v = ((z-az)*ux-(x-ax)*uz)/det;
+      if (u<-.00001 || v<-.00001 || u+v>1.00001) continue;
+      const y=ay+u*(by-ay)+v*(cy-ay);
+      const i=x+z*width;
+      if (floor && y>-3.09 && y<=cap && y>ground[i]) ground[i]=y;
+      if (y>roof[i]) {
+        roof[i]=y;
+        category[i]=layer;
+      }
+      if (layer===5 && y>-1) blocked[i]=1;
+    }
+  }
+}
+
+// A projected triangle of a vertical fence has effectively zero area. Intersect
+// its edges at walking height, so even these thin obstacles are continuous.
+function wall(ax,az,ay,bx,bz,by,cx,cz,cy,bridge) {
+  const line = [];
+  const sample = (x1,z1,h1,x2,z2,h2,y) => {
+    if ((h1<y)===(h2<y)) return;
+    const u=(y-h1)/(h2-h1);
+    line.push(x1+u*(x2-x1),z1+u*(z2-z1));
+  };
+  const low=Math.min(ay,by,cy), high=Math.max(ay,by,cy);
+  if (high-low<.031) return;
+  const levels = bridge ? [.51,.83,1.12,1.49,1.82,2.1,2.58] : [.38,.73,1.26,1.7];
+  for (const y of levels) {
+    if (y<low || y>high) continue;
+    line.length=0;
+    sample(ax,az,ay,bx,bz,by,y);
+    sample(bx,bz,by,cx,cz,cy,y);
+    sample(cx,cz,cy,ax,az,ay,y);
+    if (line.length!==4) continue;
+    const [x,z,s,t]=line;
+    const steps=Math.max(1, Math.ceil(1.6*Math.hypot(s-x,t-z)));
+    for (let k=0;k<=steps;k++) {
+      const i=Math.round(x+(s-x)*k/steps)+width*Math.round(z+(t-z)*k/steps);
+      if (y>ground[i]+.31 && y<ground[i]+1.8) blocked[i]=1;
+    }
+  }
+}
+
+function draw(node, obstacles) {
+  const {vertices: p, indices: faces, layer, index} = node;
+  const bridge = layer===21;
+  // 1 meadow, 2 stone, 3 road, 4 roof, 5 water, 6 track, 7 bridge, 8 canopy.
+  let kind = 4;
+  if ([10,32,122,177].includes(index)) kind = 1;
+  else if ([140,149].includes(index)) kind = 5;
+  else if (index===8) kind = 3;
+  else if (index===136 || index===147) kind = 6;
+  else if (bridge) kind = 7;
+  else if (layer>=16 && layer<=20 || index===178) kind = 2;
+  const cap = kind===5 ? -10 : bridge ? 1.92 : index===66 ? 2.2
+            : index===50 ? .59 : kind===4 ? .26 : .30;
+  if (obstacles && (node.min[1]>3 || node.max[1]<.31)) return;
+  for (let k=0;k<faces.length;k+=3) {
+    const a=faces[k]*3, b=faces[k+1]*3, c=faces[k+2]*3;
+    const ay=p[a+1], by=p[b+1], cy=p[c+1];
+    if (obstacles && (Math.max(ay,by,cy)<.35 || Math.min(ay,by,cy)>2.6)) continue;
+    const ax=(p[a]-left)*cells-.5, az=(p[a+2]-top)*cells-.5;
+    const bx=(p[b]-left)*cells-.5, bz=(p[b+2]-top)*cells-.5;
+    const cx=(p[c]-left)*cells-.5, cz=(p[c+2]-top)*cells-.5;
+    if (obstacles) wall(ax,az,ay,bx,bz,by,cx,cz,cy,bridge);
+    else triangle(ax,az,ay,bx,bz,by,cx,cz,cy,kind,cap);
+  }
+}
+
+for (const node of nodes) if (!node.origins) draw(node,false);
+for (const node of nodes) if (!node.origins) draw(node,true);
+for (const node of nodes) {
+  if (!node.origins) continue;
+  const tree = node.index < 194;
+  for (let i=0;i<node.origins.length;i+=3) {
+    const x=Math.round((node.origins[i]-left)*cells-.5);
+    const z=Math.round((node.origins[i+2]-top)*cells-.5);
+    const radius = tree ? Math.round(7*node.scales[i]) : node.index===196 ? 4 : 1;
+    for (let b=-radius;b<=radius;b++) {
+      for (let a=-radius;a<=radius;a++) {
+        if (x+a<0 || z+b<0 || x+a>=width || z+b>=height) continue;
+        const r2=a*a+b*b, j=x+a+(z+b)*width;
+        if (r2<=(node.index===196 ? 7 : 1)) blocked[j]=1;
+        if (tree && r2<radius*radius && roof[j]<6) category[j]=8;
+      }
+    }
+  }
+}
+
+const field = Buffer.alloc(24+count);
+field.write("YNG1");
+[width,height,left,top,cells].forEach((v,i)=>field.writeInt32LE(v,4+4*i));
+let valid = 0;
+for (let i=0;i<count;i++) {
+  if (!blocked[i] && ground[i]>-3.09) {
+    field[24+i] = 100+Math.round(ground[i]*25);
+    valid++;
+  }
+}
+writeFileSync("assets/floor.gz",gzipSync(field,{level:9}));
+console.log("Traversable samples",valid,"/",count);
+
+// A separate, downsampled cartographic layer makes the map cheap on phones.
+const map = Buffer.alloc(8+width*height/4);
+map.writeInt32LE(width/2,0);
+map.writeInt32LE(height/2,4);
+for (let z=0;z<height;z+=2) {
+  for (let x=0;x<width;x+=2) {
+    const i=x+z*width;
+    const stone=category[i]===4;
+    const wall=stone && (Math.abs(roof[i]-roof[i-4])>5 || Math.abs(roof[i]-roof[i-width*4])>5);
+    const shade=!stone && roof[i-width*6-6]>roof[i]+6;
+    map[8+(x/2)+(z/2)*(width/2)]=category[i] + (wall || shade ? 9 : 0);
+  }
+}
+writeFileSync("assets/map.gz",gzipSync(map,{level:9}));

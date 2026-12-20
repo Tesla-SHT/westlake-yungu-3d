@@ -1,0 +1,17 @@
+node_modules/
+release/
+.DS_Store
+*.log
+.playwright/
+Thumbs.db
+__pycache__/
+*.pyc
+*.blend[0-9]*
+*.blend@
+*.zip
+.env
+.env.*
+.venv/
+.playwright-cli/
+output/
+models/yungu-campus/source/renders/

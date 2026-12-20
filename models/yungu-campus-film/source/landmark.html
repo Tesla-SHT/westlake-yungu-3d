@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: blob: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>云谷校区 · 机位核对</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#edca9c; --dim:#afbac1; --edge:#333a40; --song:"Noto Serif CJK SC","Songti SC",SimSun,serif}
+body{margin:auto;max-width:1830px;padding:0 clamp(18px,4.1vw,86px) 2rem;background:#101315;color:#ecf0f1;font:15px/1.65 "Noto Sans CJK SC","PingFang SC","Microsoft Yahei",system-ui,sans-serif}
+h1,h2,p,figure{margin:0}
+a,button,label,select,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,a{background:none;border:0;text-decoration:none;padding:0}
+a:hover,button:hover,[aria-pressed=true]{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+[hidden]{display:none!important}
+header,nav,.variants,.row,.tools,.downloads,.choice,footer{display:flex;flex-wrap:wrap;align-items:center;gap:1.3rem}
+header{justify-content:space-between;border-bottom:1px solid var(--edge);padding:1.6rem 0 1.1rem}
+header h1{font:600 clamp(21px,2vw,30px) var(--song);letter-spacing:.05em}
+header nav{color:var(--dim);gap:1.6rem}
+nav button{border-bottom:2px solid transparent;padding:.42rem 0}
+nav [aria-pressed=true]{border-color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,23%);gap:clamp(22px,3vw,50px);align-items:start;padding:1.65rem 0 1.8rem}
+section,aside{min-width:0}
+figure{isolation:isolate;position:relative;align-self:start;overflow:hidden;background:#1d2327;max-width:100%;margin:0 auto}
+figure>img,figure canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;user-select:none}
+figure canvas{cursor:crosshair}
+figure #edge{position:absolute;background:#fff;width:2px;inset-block:0;left:50%;box-shadow:0 0 4px #0007;pointer-events:none}
+#edge::before{content:"↔";display:block;position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);background:#fafafa;color:#101315;font:600 18px/34px sans-serif;width:34px;text-align:center;border-radius:50%}
+#hint{position:absolute;pointer-events:none;max-width:94%;color:white;background:#0b0e11ed;font-size:13px;border-radius:3px;padding:5px 10px;white-space:nowrap}
+#bad{padding:1rem;background:#542923}
+.tools{justify-content:space-between;gap:.7rem 1rem;padding-top:1rem}
+.variants,.row{gap:1.05rem}
+.row label{display:flex;align-items:center;gap:.45rem}
+input[type=checkbox]{width:1rem;height:1rem;margin:0;accent-color:var(--accent)}
+select{max-width:100%;font-size:14px;border:1px solid #455058;background:#191f23;padding:.42rem .5rem;border-radius:3px}
+#mix{display:flex;align-items:center;gap:1rem;font-size:13px;color:var(--dim);margin-top:.55rem}
+input[type=range]{flex:1;min-width:38px;accent-color:var(--accent)}
+aside h2{font:500 clamp(24px,2.1vw,36px)/1.4 var(--song);margin-bottom:.75rem}
+aside p{font-size:14px;color:var(--dim);margin:0 0 .72rem}
+aside a{color:var(--accent)}
+aside a:hover{text-decoration:underline}
+.block{margin-top:1.35rem;padding-top:1.15rem;border-top:1px solid var(--edge)}
+.tally{display:flex;gap:2rem}
+.tally b{font-weight:500;color:#fff;font-size:clamp(19px,1.95vw,32px);font-variant-numeric:tabular-nums}
+small{font-size:13px;color:var(--dim)}
+.key{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);margin:.6rem 0 1rem}
+.key span{display:inline-block;width:11px;height:11px;border:2px solid #ffa453;border-radius:50%}
+.key span+span{background:#49e4e2;border-color:#49e4e2;width:7px;height:7px;margin-left:.65rem}
+#pick{width:100%}
+#detail{display:block;width:100%;margin-top:.8rem;aspect-ratio:2.9;background:#191f23}
+.downloads{gap:1.05rem;font-size:14px}
+.choice{gap:.65rem;margin-top:1rem}
+.choice button{font-size:14px;text-align:left;padding:.42rem .8rem;border:1px solid #445057;border-radius:3px}
+#upload-note{font-size:13px;margin:.55rem 0 0}
+footer{font-size:13px;gap:.4rem 1.55rem;color:var(--dim);border-top:1px solid var(--edge);padding-top:1.2rem}
+footer a{color:var(--accent)}
+@media(max-width:960px){
+ main{grid-template-columns:1fr;padding-top:1.1rem;gap:1rem}
+ header{gap:.55rem;padding:1rem 0 .6rem}
+ header nav{font-size:14px}
+ aside{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+ aside>div:first-child{grid-column:1/-1}
+ .block{margin-top:0}
+ figure{max-height:none}
+}
+@media(max-width:600px){
+ body{font-size:14px}
+ header nav{width:100%;justify-content:space-between;gap:.5rem}
+ .row{width:100%;justify-content:space-between}
+ aside{display:block}
+ aside h2{font-size:24px}
+ .block{margin:1rem 0 0}
+ .tally b{font-size:25px}
+ .key{margin-bottom:.7rem}
+ .tally{gap:2.2rem}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>云谷校区 · 机位核对</h1>
+ <nav aria-label="选择机位" id="positions"></nav>
+</header>
+<main>
+<section aria-label="实景标注与三维投影">
+ <figure id="view">
+  <img id="scene" alt="">
+  <img id="comparison" alt="" hidden>
+  <canvas id="marks" aria-label="点选图上的地标，或用下方列表选择"></canvas>
+  <div id="edge" hidden></div>
+  <div id="hint" hidden></div>
+ </figure>
+ <div class="tools">
+  <div class="variants" id="lights" aria-label="选择光照"></div>
+  <div class="row">
+   <label><input type="checkbox" id="show">显示标注</label>
+   <select id="mode" aria-label="划像对照"></select>
+  </div>
+ </div>
+ <div id="mix" hidden><span id="lhs"></span><input aria-label="对照分界" type="range" id="wipe" min="0" max="100" value="50"><span id="rhs"></span></div>
+ <p role="alert" id="bad" hidden></p>
+</section>
+<aside>
+ <div>
+  <h2 id="name"></h2>
+  <p id="summary"></p>
+  <a id="source" target="_blank" rel="noopener noreferrer"></a>
+ </div>
+ <div class="block">
+  <p id="size"></p>
+  <div class="tally">
+   <div><small>中位偏差</small><br><b id="median"></b> px</div>
+   <div><small>最大偏差</small><br><b id="maximum"></b> px</div>
+  </div>
+  <div class="key"><span></span>参考图标注<span></span>模型投影</div>
+  <select id="pick" aria-label="放大地标"></select>
+  <canvas id="detail" width="870" height="300" aria-label="地标局部放大"></canvas>
+ </div>
+ <div class="block">
+  <p id="resolution"></p>
+  <div class="downloads">
+   <a id="picture" download>彩色图</a>
+   <a id="depth" download>16 位深度</a>
+   <a id="params" download>相机参数</a>
+  </div>
+  <div class="choice">
+   <button id="open">载入本地参考图</button>
+   <button id="forget" hidden>移除</button>
+   <input type="file" accept="image/png,image/jpeg,image/webp" hidden id="input">
+  </div>
+  <p id="upload-note">使用对应画幅的照片或视频帧拖动对比。图片只在本机显示。</p>
+ </div>
+</aside>
+</main>
+<footer>
+ <span>三维重建与模拟天气。偏差按参考画幅计算，受人工读点和相机估算影响，仅供构图核对。</span>
+ <a href="measurements.json" download>全部点位</a>
+</footer>
+<script>
+"use strict";
+const records = __VIEWS__;
+const byId = id => document.getElementById(id);
+const scene = byId("scene"), comparison = byId("comparison"), marks = byId("marks");
+const mode = byId("mode"), lights = byId("lights"), pick = byId("pick"), hint = byId("hint");
+const show = byId("show"), wipe = byId("wipe"), view = byId("view");
+const axis = records.filter(row=>row.light);
+let active, localImage, dragging = false;
+function chooseButton(parent, text, href, checked) {
+ const button = document.createElement("button");
+ button.textContent = text;
+ button.setAttribute("aria-pressed",String(checked));
+ button.onclick = ()=>{ location.hash = href; };
+ parent.append(button);
+}
+function localClear() {
+ if(localImage) URL.revokeObjectURL(localImage);
+ localImage = null;
+ byId("forget").hidden = true;
+ byId("input").value = "";
+ byId("bad").hidden = true;
+}
+function selectView(){
+ const last = active;
+ active = records.find(row=>row.id===location.hash.substring(1)) || records[0];
+ if(last?.title!==active.title) localClear();
+ const previous = last?.title===active.title ? mode.value : "";
+ const oldIndex = last?.title===active.title ? pick.selectedIndex : 0;
+ document.title = active.title + " · 云谷机位核对";
+ const nav = byId("positions");
+ nav.replaceChildren();
+ for(const item of [axis[0], ...records.filter(row=>!row.light)]){
+  chooseButton(nav, item.title, item.id, active.title===item.title);
+ }
+ lights.replaceChildren();
+ if(active.light) for(const item of axis) chooseButton(lights, item.light, item.id, item===active);
+ lights.hidden = !active.light;
+ view.style.aspectRatio = active.size[0]+"/"+active.size[1];
+ view.style.maxWidth = "min(100%, "+ (active.size[0]/active.size[1]*83) +"vh)";
+ scene.alt = active.title+" "+active.light+" · 三维重建";
+ scene.src = active.id+"/rgb.png";
+ byId("name").textContent = active.title;
+ byId("summary").textContent = active.summary;
+ byId("source").textContent = active.link+" ↗";
+ byId("source").href = active.source;
+ byId("size").textContent = active.points.length+" 个地标 · 参考画幅 "+active.reference.join(" × ");
+ byId("median").textContent = active.median.toFixed(2);
+ byId("maximum").textContent = active.maximum.toFixed(2);
+ byId("resolution").textContent = active.size.join(" × ")+" · Cycles · 第 "+active.frame+" 帧";
+ pick.replaceChildren();
+ active.points.forEach((item,i)=>pick.add(new Option(item.name+"　"+item.error.toFixed(2)+" px",i)));
+ pick.selectedIndex = oldIndex;
+ for(const [id,file] of [["picture","rgb.png"],["depth","depth.png"],["params","camera.json"]]){
+   const link = byId(id);
+   link.href = active.id+"/"+file;
+   link.download = active.id+"-"+file;
+ }
+ hint.hidden = true;
+ setupMix(previous);
+ draw();
+}
+function setupMix(previous) {
+ mode.replaceChildren(new Option("单图查看",""));
+ if(active.light) for(const other of axis) {
+  if(active!==other) mode.add(new Option("与"+other.light+"对照",other.id));
+ }
+ if(localImage) mode.add(new Option("与参考图对照","local"));
+ mode.add(new Option("载入本地参考图…","open"));
+ if([...mode.options].some(option=>option.value===previous)) mode.value = previous;
+ setMix();
+}
+function setMix(){
+ if(mode.value==="open"){ mode.value=""; byId("input").click(); }
+ const isMix = Boolean(mode.value);
+ comparison.hidden = byId("edge").hidden = byId("mix").hidden = !isMix;
+ marks.style.cursor = isMix ? "ew-resize" : show.checked ? "crosshair" : "default";
+ marks.style.touchAction = isMix ? "pan-y" : "auto";
+ if(isMix){
+   const selected = records.find(row=>row.id===mode.value);
+   byId("lhs").textContent = selected?.light || "参考图";
+   byId("rhs").textContent = active.light || "渲染图";
+   comparison.src = selected ? selected.id+"/rgb.png" : localImage;
+ } else comparison.removeAttribute("src");
+ split();
+}
+function split(){
+ comparison.style.clipPath = "inset(0 "+(100-Number(wipe.value))+"% 0 0)";
+ byId("edge").style.left = wipe.value+"%";
+}
+function marker(ctx, item, scale, x0, y0, selected=false){
+ const [ox,oy] = item.observed.map((v,i)=>v*scale-(i?y0:x0));
+ const [x,y] = item.projected.map((v,i)=>v*scale-(i?y0:x0));
+ ctx.save();
+ ctx.shadowBlur = 2;ctx.shadowColor = "#000";
+ ctx.lineWidth = 1.8;
+ ctx.beginPath(); ctx.moveTo(ox,oy);ctx.lineTo(x,y);ctx.strokeStyle="#fff";ctx.stroke();
+ ctx.beginPath();ctx.arc(ox,oy,selected?7:5,0,2*Math.PI);ctx.strokeStyle="#ffa453";ctx.stroke();
+ ctx.fillStyle = "#49e4e2";
+ ctx.beginPath();ctx.arc(x,y,selected?3.6:2.8,0,2*Math.PI);ctx.fill();
+ if(selected){
+  ctx.strokeStyle="#fff";ctx.lineWidth=1.25;
+  ctx.beginPath();ctx.arc(ox,oy,12,0,2*Math.PI);ctx.stroke();
+ }
+ ctx.restore();
+}
+function draw(){
+ if(!active) return;
+ const rect=view.getBoundingClientRect();
+ if(!rect.width) return;
+ const ratio = Math.min(3,window.devicePixelRatio||1);
+ marks.width=Math.round(rect.width*ratio); marks.height=Math.round(rect.height*ratio);
+ const ctx=marks.getContext("2d");
+ ctx.scale(ratio,ratio);
+ const index=pick.selectedIndex;
+ const scale=rect.width/active.reference[0];
+ if(show.checked) active.points.forEach((item,i)=>marker(ctx,item,scale,0,0,i===index));
+ const item=active.points[index];
+ const detail=byId("detail"), focus=detail.getContext("2d");
+ focus.clearRect(0,0,detail.width,detail.height);
+ if(!scene.complete||!scene.naturalWidth||!item) return;
+ const k=detail.width/94;
+ const x0=(item.observed[0]+item.projected[0])*.5*k-detail.width/2;
+ const y0=(item.observed[1]+item.projected[1])*.5*k-detail.height/2;
+ focus.drawImage(scene,-x0,-y0,active.reference[0]*k,active.reference[1]*k);
+ focus.save();focus.scale(2,2);marker(focus,item,k/2,x0/2,y0/2);focus.restore();
+}
+function nearby(event){
+ const rect = view.getBoundingClientRect(), x = event.clientX-rect.left, y = event.clientY-rect.top;
+ const scale = rect.width/active.reference[0];
+ const distances = active.points.map(item=>Math.hypot(item.observed[0]*scale-x, item.observed[1]*scale-y));
+ const gap = Math.min(...distances);
+ if(!show.checked||gap>21){hint.hidden=true;return -1}
+ const index=distances.indexOf(gap), item=active.points[index];
+ hint.textContent=item.name+" · "+item.error.toFixed(2)+" px";
+ hint.hidden=false;
+ hint.style.left=Math.max(4,Math.min(rect.width-hint.offsetWidth-4,x+10))+"px";
+ hint.style.top=Math.min(rect.height-hint.offsetHeight-2,Math.max(4,y-42))+"px";
+ return index;
+}
+function move(event) {
+ if(!dragging){nearby(event);return}
+ const rect=view.getBoundingClientRect();
+ wipe.value=String(Math.round(100*(event.clientX-rect.left)/rect.width));
+ split();
+}
+marks.onpointerdown = event=>{
+ if(mode.value){
+  dragging=true; hint.hidden=true;
+  marks.setPointerCapture(event.pointerId);
+  move(event);
+ } else{
+  const index=nearby(event);
+  if(index>=0){pick.selectedIndex=index;draw()}
+ }
+};
+marks.onpointermove=move;
+marks.onpointerleave=()=>{hint.hidden=true};
+marks.onlostpointercapture=marks.onpointercancel=marks.onpointerup=()=>{dragging=false};
+byId("open").onclick=()=>byId("input").click();
+byId("forget").onclick=()=>{localClear();setupMix("")};
+byId("input").onchange=async event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+ const temp=URL.createObjectURL(file);
+ const img=new Image(), target=active.title;
+ img.src=temp;
+ try{
+  await img.decode();
+  if(target!==active.title){URL.revokeObjectURL(temp);return}
+  if(Math.abs(img.naturalWidth/img.naturalHeight-active.size[0]/active.size[1])>.01)throw new Error("ratio");
+  localClear(); localImage=temp; byId("forget").hidden=false;
+  setupMix("local");
+ }catch(error){
+  URL.revokeObjectURL(temp); byId("input").value="";
+  byId("bad").hidden=false;
+  byId("bad").textContent="请使用 "+(active.light?"4:3":"16:9")+" 的 PNG、JPEG 或 WebP 图片，保留完整构图。";
+ }
+};
+pick.onchange=()=>{show.checked=true;draw()};
+scene.onload=draw;
+mode.onchange=setMix;
+wipe.oninput=split;
+show.onchange=()=>{hint.hidden=true;setMix();draw()};
+window.addEventListener("hashchange",selectView);
+new ResizeObserver(draw).observe(view);
+selectView();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "西湖大学 · 云谷校区实景重建",
+  "name_en": "Westlake University · Yungu Exterior Study",
+  "description": "基于地图、航拍与建筑摄影重建的云谷校区室外场景。网页版保留建筑组、桥梁、水系和树木，尺寸含估算。",
+  "tags": ["校园", "航拍", "室外"],
+  "status": "review",
+  "units": "meters",
+  "up_axis": "Y",
+  "source": "source/build.py",
+  "license": "CC BY-SA 4.0 · 地图数据 ODbL 1.0",
+  "notes": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright 。完整 Blender 工程使用独立的渲染资产，重建脚本和来源见模型目录。"
+}

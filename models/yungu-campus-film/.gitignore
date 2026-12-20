@@ -1,0 +1,12 @@
+/assets/
+/output/
+/production/
+/finished/
+/sound/
+/renders/
+/source/conversion/node_modules/
+/viewer/node_modules/
+/.venv/
+*.blend
+*.blend[0-9]
+*.blend@

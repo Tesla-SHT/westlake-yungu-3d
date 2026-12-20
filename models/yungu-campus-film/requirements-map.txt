@@ -1,0 +1,7 @@
+# Optional source-map refresh. The prepared reference layers are included.
+-r requirements.txt
+osmium==4.4.0
+pyproj==3.7.2
+rasterio==1.4.4
+# Optional rebuild of the winter roof atlas via EGL.
+moderngl==5.12.0

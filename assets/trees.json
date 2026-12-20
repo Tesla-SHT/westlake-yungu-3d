@@ -1,0 +1,75 @@
+{
+  "species": [
+    {
+      "name": "Camphor A",
+      "layer": 183,
+      "scale": 12.601,
+      "center": 4.9621
+    },
+    {
+      "name": "Camphor B",
+      "layer": 184,
+      "scale": 13.3651,
+      "center": 5.2873
+    },
+    {
+      "name": "Elm",
+      "layer": 185,
+      "scale": 11.617,
+      "center": 4.5434
+    },
+    {
+      "name": "Plane",
+      "layer": 186,
+      "scale": 15.6864,
+      "center": 6.275
+    },
+    {
+      "name": "Zelkova",
+      "layer": 187,
+      "scale": 13.6766,
+      "center": 5.4198
+    },
+    {
+      "name": "Myrtle",
+      "layer": 188,
+      "scale": 7.9893,
+      "center": 2.9997
+    },
+    {
+      "name": "Osmanthus",
+      "layer": 189,
+      "scale": 7.664,
+      "center": 2.8613
+    },
+    {
+      "name": "Salix A",
+      "layer": 190,
+      "scale": 11.2122,
+      "center": 4.3712
+    },
+    {
+      "name": "Salix B",
+      "layer": 191,
+      "scale": 12.9342,
+      "center": 4.9057
+    },
+    {
+      "name": "Photinia",
+      "layer": 192,
+      "scale": 7.8169,
+      "center": 2.9196
+    },
+    {
+      "name": "Redwood",
+      "layer": 193,
+      "scale": 15.9499,
+      "center": 6.3872
+    }
+  ],
+  "elevations": [
+    5,
+    42,
+    83
+  ]
+}

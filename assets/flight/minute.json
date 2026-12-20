@@ -1,0 +1,84 @@
+{
+  "fps": 25,
+  "frames": 1500,
+  "cuts": [
+    {
+      "first": 0,
+      "length": 145,
+      "name": "南门与礼仪广场",
+      "source": 0,
+      "light": "day"
+    },
+    {
+      "first": 145,
+      "length": 130,
+      "name": "水环",
+      "source": 145,
+      "light": "day"
+    },
+    {
+      "first": 275,
+      "length": 150,
+      "name": "中心草坪",
+      "source": 715,
+      "light": "day"
+    },
+    {
+      "first": 425,
+      "length": 72,
+      "name": "会堂柱廊",
+      "source": 865,
+      "light": "day"
+    },
+    {
+      "first": 497,
+      "length": 103,
+      "name": "学术环",
+      "source": 937,
+      "light": "day"
+    },
+    {
+      "first": 600,
+      "length": 150,
+      "name": "图书中心退台",
+      "source": 1041,
+      "light": "day"
+    },
+    {
+      "first": 750,
+      "length": 100,
+      "name": "教学中心与图书中心",
+      "source": 1604,
+      "light": "day"
+    },
+    {
+      "first": 850,
+      "length": 150,
+      "name": "学术环屋顶",
+      "source": 3780,
+      "light": "day"
+    },
+    {
+      "first": 1000,
+      "length": 150,
+      "name": "标志塔",
+      "source": 7072,
+      "light": "dusk"
+    },
+    {
+      "first": 1150,
+      "length": 143,
+      "name": "学术会堂",
+      "source": 7225,
+      "light": "dusk"
+    },
+    {
+      "first": 1293,
+      "length": 207,
+      "name": "云谷夜色",
+      "source": 7368,
+      "light": "dusk"
+    }
+  ],
+  "format": "glTF metres • little endian Float32 (X, Y, Z, quat X, Y, Z, W, vertical field of view in degrees)"
+}

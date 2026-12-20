@@ -1,0 +1,683 @@
+{
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "materials": [
+    {
+      "name": "asphalt_snow_diff_2k.jpg",
+      "bytes": 5348934,
+      "sha256": "d4e72f34370a068ce54e2748032516cb2915f3cb1d756edbb165243274a776ae",
+      "id": "asphalt_snow",
+      "authors": {
+        "eye-candy.xyz": "All"
+      },
+      "page": "https://polyhaven.com/a/asphalt_snow",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_snow/asphalt_snow_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "bark_willow_diff_2k.jpg",
+      "bytes": 3154082,
+      "sha256": "d87e97687eb0abd61031161f2895ab7eafc241c850380e978d011ef98a45a67b",
+      "id": "bark_willow",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "page": "https://polyhaven.com/a/bark_willow",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_willow/bark_willow_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "clean_asphalt_diff_2k.jpg",
+      "bytes": 3314999,
+      "sha256": "9d58f263b695c268e391aa39ea2f6b30ab9f36d279715cc78593a4d43368039c",
+      "id": "clean_asphalt",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "page": "https://polyhaven.com/a/clean_asphalt",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clean_asphalt/clean_asphalt_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "clean_asphalt_nor_gl_2k.jpg",
+      "bytes": 3923727,
+      "sha256": "ee6e217a75851a73ab0ce54501e787b63707e0cf8dfd7293989adf7d3e325162",
+      "id": "clean_asphalt",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "page": "https://polyhaven.com/a/clean_asphalt",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clean_asphalt/clean_asphalt_nor_gl_2k.jpg",
+      "channel": "nor_gl"
+    },
+    {
+      "name": "concrete_pavement_02_diff_2k.jpg",
+      "bytes": 4215026,
+      "sha256": "a634f169ef1bb928585340f7feac69375b2bbbdfc0448e316dbaebe03bd5bf89",
+      "id": "concrete_pavement_02",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "page": "https://polyhaven.com/a/concrete_pavement_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavement_02/concrete_pavement_02_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "concrete_pavement_02_nor_gl_2k.jpg",
+      "bytes": 5429141,
+      "sha256": "5bd05a222f82cceb6001847dcdf3b75b623ddb38b9cd00acbf4663299553c366",
+      "id": "concrete_pavement_02",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "page": "https://polyhaven.com/a/concrete_pavement_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavement_02/concrete_pavement_02_nor_gl_2k.jpg",
+      "channel": "nor_gl"
+    },
+    {
+      "name": "granite_tile_diff_2k.jpg",
+      "bytes": 2938829,
+      "sha256": "758f9b1cdce11bc6f6a805cdea18fb789639befe40608020ab6087c5c1cba1e5",
+      "id": "granite_tile",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "page": "https://polyhaven.com/a/granite_tile",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile/granite_tile_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "grass_ground_diff_2k.jpg",
+      "bytes": 3787330,
+      "sha256": "4272bddc71a7fa659d1deeb13a9df8c42e68a5ac8cde7523187e4a081e028258",
+      "id": "grass_ground",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "page": "https://polyhaven.com/a/grass_ground",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "grass_ground_nor_gl_2k.jpg",
+      "bytes": 5968024,
+      "sha256": "effa95c06af273c974476d9a74a234668a1c9292f60fffb4fa40348d638ee7f3",
+      "id": "grass_ground",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "page": "https://polyhaven.com/a/grass_ground",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_nor_gl_2k.jpg",
+      "channel": "nor_gl"
+    },
+    {
+      "name": "gravel_ground_01_diff_2k.jpg",
+      "bytes": 3823037,
+      "sha256": "b626c16301208b67eba976ad71860d98fd6fe82ae1c87d9d27692e70c1089cd2",
+      "id": "gravel_ground_01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "page": "https://polyhaven.com/a/gravel_ground_01",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_ground_01/gravel_ground_01_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "gravel_ground_01_nor_gl_2k.jpg",
+      "bytes": 5481185,
+      "sha256": "571eb16b158eb8581ab5348579a26f42c3c711536941f347074795e79afe6329",
+      "id": "gravel_ground_01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "page": "https://polyhaven.com/a/gravel_ground_01",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_ground_01/gravel_ground_01_nor_gl_2k.jpg",
+      "channel": "nor_gl"
+    },
+    {
+      "name": "japanese_zelkova_bark_diff_2k.jpg",
+      "bytes": 4182698,
+      "sha256": "143408857be7c593583e9a382988dca59b4043ab137b2444750fcb6f3ec0ea16",
+      "id": "japanese_zelkova_bark",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "page": "https://polyhaven.com/a/japanese_zelkova_bark",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_zelkova_bark/japanese_zelkova_bark_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "kloofendal_48d_partly_cloudy_puresky_4k.hdr",
+      "bytes": 20674857,
+      "sha256": "3061c00a16ecae748e84fd6c44c04804f539c118bb66325db858bad87b11bf88",
+      "id": "kloofendal_48d_partly_cloudy_puresky",
+      "authors": {
+        "Greg Zaal": "Original",
+        "Jarod Guest": "Sky edits"
+      },
+      "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/kloofendal_48d_partly_cloudy_puresky_4k.hdr",
+      "channel": "hdri"
+    },
+    {
+      "name": "kloofendal_overcast_puresky_4k.hdr",
+      "bytes": 16953534,
+      "sha256": "77ade807bd208195073a51b970dea574fa70cd80cf666aeedf5cd416ab5c8abd",
+      "id": "kloofendal_overcast_puresky",
+      "authors": {
+        "Greg Zaal": "All"
+      },
+      "page": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/kloofendal_overcast_puresky_4k.hdr",
+      "channel": "hdri"
+    },
+    {
+      "name": "leafy_grass_diff_2k.jpg",
+      "bytes": 4766204,
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "id": "leafy_grass",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "page": "https://polyhaven.com/a/leafy_grass",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "leafy_grass_nor_gl_2k.jpg",
+      "bytes": 6047262,
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "id": "leafy_grass",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "page": "https://polyhaven.com/a/leafy_grass",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_nor_gl_2k.jpg",
+      "channel": "nor_gl"
+    },
+    {
+      "name": "natural_walnut_veneer_diff_2k.jpg",
+      "bytes": 2484434,
+      "sha256": "4a1a84e9537b291ac0cce1e2b8908fb9b5d1057a246ee0b3c25345565ac9686d",
+      "id": "natural_walnut_veneer",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      },
+      "page": "https://polyhaven.com/a/natural_walnut_veneer",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/natural_walnut_veneer/natural_walnut_veneer_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "oak_veneer_03_diff_2k.jpg",
+      "bytes": 2330434,
+      "sha256": "51c76d73ceec37d8507e3a731f78a9dd54ba1382635f09b52c48e36f6e0b0179",
+      "id": "oak_veneer_03",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      },
+      "page": "https://polyhaven.com/a/oak_veneer_03",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_03/oak_veneer_03_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "oak_wood_planks_diff_2k.jpg",
+      "bytes": 2736142,
+      "sha256": "ec3d2deb1fe21150ede5f987b48c691b3c7dbffe4183850a9b8717e904917a46",
+      "id": "oak_wood_planks",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "page": "https://polyhaven.com/a/oak_wood_planks",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_wood_planks/oak_wood_planks_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "pavement_03_diff_2k.jpg",
+      "bytes": 4993732,
+      "sha256": "2c21e21f5adb6f7ada8b32ab908f2133ba3b4ef388d38d680b4934ceaa88a0a6",
+      "id": "pavement_03",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Charlotte Baglioni": "Photography"
+      },
+      "page": "https://polyhaven.com/a/pavement_03",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pavement_03/pavement_03_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "pavement_03_nor_gl_2k.jpg",
+      "bytes": 5367653,
+      "sha256": "011fd79e5d672d175f82c24eafde8e73bb80bba9d081cd94b2e66690f573a5bf",
+      "id": "pavement_03",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Charlotte Baglioni": "Photography"
+      },
+      "page": "https://polyhaven.com/a/pavement_03",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pavement_03/pavement_03_nor_gl_2k.jpg",
+      "channel": "nor_gl"
+    },
+    {
+      "name": "pebble_ground_01_diff_2k.jpg",
+      "bytes": 1982412,
+      "sha256": "2f366aefc40883d253bb8297485cd72516151e6c47ca19283655bbccaf708017",
+      "id": "pebble_ground_01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "page": "https://polyhaven.com/a/pebble_ground_01",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pebble_ground_01/pebble_ground_01_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "qwantani_dusk_2_puresky_4k.hdr",
+      "bytes": 17976514,
+      "sha256": "dbe5f750e4753f51ef8d178553318ad8550035cac0ce5cfab058e76cf8f021d2",
+      "id": "qwantani_dusk_2_puresky",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Jarod Guest": "Processing"
+      },
+      "page": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/qwantani_dusk_2_puresky_4k.hdr",
+      "channel": "hdri"
+    },
+    {
+      "name": "qwantani_late_afternoon_puresky_4k.hdr",
+      "bytes": 17745266,
+      "sha256": "d820fa7a84732f69641655dcbea33b01ff78e6a4833ee3ca6f3bc938a0c09bb7",
+      "id": "qwantani_late_afternoon_puresky",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Jarod Guest": "Processing"
+      },
+      "page": "https://polyhaven.com/a/qwantani_late_afternoon_puresky",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/qwantani_late_afternoon_puresky_4k.hdr",
+      "channel": "hdri"
+    },
+    {
+      "name": "snow_01_diff_2k.jpg",
+      "bytes": 1331975,
+      "sha256": "57bd6eb1f35fe9184dc6f2034c65921126e406986f5e6d853bf8628568dd86d5",
+      "id": "snow_01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "page": "https://polyhaven.com/a/snow_01",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_01/snow_01_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "snow_01_nor_gl_2k.jpg",
+      "bytes": 5457613,
+      "sha256": "fdc0a004eafbad2f91a7843a06219df39913df7451b1085aa1b9c7c42a8832ef",
+      "id": "snow_01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "page": "https://polyhaven.com/a/snow_01",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_01/snow_01_nor_gl_2k.jpg",
+      "channel": "nor_gl"
+    },
+    {
+      "name": "snow_02_diff_2k.jpg",
+      "bytes": 1314409,
+      "sha256": "d185c2853c7e674161789db4eed1c5708d85e4f6e3dcb5698209568adf02aa98",
+      "id": "snow_02",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "page": "https://polyhaven.com/a/snow_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "snow_02_nor_gl_2k.jpg",
+      "bytes": 4761595,
+      "sha256": "288539ee33387e91035be4dc8d10da574bf6a95c8374d33b6b1dc465c6949e8f",
+      "id": "snow_02",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "page": "https://polyhaven.com/a/snow_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_nor_gl_2k.jpg",
+      "channel": "nor_gl"
+    },
+    {
+      "name": "snow_03_diff_2k.jpg",
+      "bytes": 2013889,
+      "sha256": "5ea976f2bcfaebff4b725e4ca1fc02d4ffd9f5c2f972cb7ff10473991bf390f7",
+      "id": "snow_03",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "page": "https://polyhaven.com/a/snow_03",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_03/snow_03_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "snow_field_2_puresky_4k.hdr",
+      "bytes": 16256019,
+      "sha256": "51fb3b329af2773655bfd40b4456879062d3b3e3d2fd6dada16684ac949d21dc",
+      "id": "snow_field_2_puresky",
+      "authors": {
+        "Jarod Guest": "Sky Edits",
+        "Sergej Majboroda": "Original"
+      },
+      "page": "https://polyhaven.com/a/snow_field_2_puresky",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/snow_field_2_puresky_4k.hdr",
+      "channel": "hdri"
+    },
+    {
+      "name": "white_oak_veneer_diff_2k.jpg",
+      "bytes": 2537257,
+      "sha256": "00e09e2f901fb76c6d206e7a0197f257f8a9d5f662d3cd863c2258c9b287131e",
+      "id": "white_oak_veneer",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      },
+      "page": "https://polyhaven.com/a/white_oak_veneer",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_oak_veneer/white_oak_veneer_diff_2k.jpg",
+      "channel": "Diffuse"
+    },
+    {
+      "name": "wood_floor_diff_2k.jpg",
+      "bytes": 2983667,
+      "sha256": "7c3ff1164c8dd0758ef2c048e9a266d28174120de01052ec40e6ca486177345c",
+      "id": "wood_floor",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "page": "https://polyhaven.com/a/wood_floor",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_floor/wood_floor_diff_2k.jpg",
+      "channel": "Diffuse"
+    }
+  ],
+  "mobility": [
+    {
+      "name": "business-woman.glb",
+      "bytes": 13989296,
+      "sha256": "56b7f7e3917760cb7b86aa8ef4011940431fd8d379264472955f47b45d2cff0a",
+      "id": "business-woman",
+      "provider": "Grab3D",
+      "page": "https://grab3d.com/models/characters/business-woman/",
+      "url": "https://grab3d.com/dl/business-woman-rigged/business-woman-rigged.glb",
+      "converted": {
+        "name": "business-woman.glb",
+        "bytes": 2773996,
+        "sha256": "dfb7a5f2c833685ae796070f920976268fbc24ab3d51e69dcb37a3608a271a36"
+      },
+      "library": {
+        "name": "business-woman.blend",
+        "bytes": 6044549,
+        "sha256": "99c7a17fd3621ee737511e5c1581764c42c4caf70f4fd2f55ebd0f556b959644"
+      }
+    },
+    {
+      "name": "casual-walker.glb",
+      "bytes": 1789516,
+      "sha256": "60f7fec2c35fc46b848d99da4c67f43213eea6d8464aa05ac683ffacf2a576d7",
+      "id": "casual-walker",
+      "provider": "tevy",
+      "page": "https://tevy.dev/models/casual-walker",
+      "url": "https://tevy.dev/models/casual-walker/v1/lod0.glb",
+      "converted": {
+        "name": "casual-walker.glb",
+        "bytes": 2002124,
+        "sha256": "1d1b015934f24700a6429fe2c2381dc2ffc04651e5d2266a3295ab951f8acaee"
+      },
+      "library": {
+        "name": "casual-walker.blend",
+        "bytes": 19586042,
+        "sha256": "bf330829d07432127fbfd7640cb20f41a64be4e0bb494cc633b76c24abe0c919"
+      }
+    },
+    {
+      "name": "city-bicycle.glb",
+      "bytes": 2952348,
+      "sha256": "12c5a9caca320da7032fc7a76c3fec44cb116a1be3cccd116ee7bb8b4367530f",
+      "id": "city-bicycle",
+      "provider": "tevy",
+      "page": "https://tevy.dev/models/city-bicycle",
+      "url": "https://tevy.dev/models/city-bicycle/v1/lod0.glb",
+      "converted": {
+        "name": "city-bicycle.glb",
+        "bytes": 3144192,
+        "sha256": "e9f6a2f8d8c2168d60a63eea9e3f9659f49da4434b6dd0e50ffd74b272a095b5"
+      },
+      "library": {
+        "name": "city-bicycle.blend",
+        "bytes": 2817051,
+        "sha256": "d2dcf35bba3533fcd2d2c0d83bc99a86b7e3f5ae07266e58f9da5f0811de5a20"
+      }
+    },
+    {
+      "name": "delivery-van.glb",
+      "bytes": 607240,
+      "sha256": "1d76ab54664f2762964e80972229297078a1a3756e3d202e6b7cc020af08afab",
+      "id": "delivery-van",
+      "provider": "tevy",
+      "page": "https://tevy.dev/models/delivery-van",
+      "url": "https://tevy.dev/models/delivery-van/v1/lod0.glb",
+      "converted": {
+        "name": "delivery-van.glb",
+        "bytes": 1216524,
+        "sha256": "52e87ca47ee5bea94c8099ea0168abd92a295e43ab4b585c8f8b341edea82dcf"
+      },
+      "library": {
+        "name": "delivery-van.blend",
+        "bytes": 1334915,
+        "sha256": "4176b41828332b4ab4dc72d31499f612d0f9442d3b33ab190e1218432e1f8c24"
+      }
+    },
+    {
+      "name": "family-sedan.glb",
+      "bytes": 2505080,
+      "sha256": "0f5f333d67d76db1d4d39d3e19a21313206a32b81573691d378fb5698cfb7671",
+      "id": "family-sedan",
+      "provider": "tevy",
+      "page": "https://tevy.dev/models/family-sedan",
+      "url": "https://tevy.dev/models/family-sedan/v1/lod0.glb",
+      "converted": {
+        "name": "family-sedan.glb",
+        "bytes": 3868888,
+        "sha256": "62d5e19ef122757bf979e9e95a6e16e2f3760b557d924d8aa5e9a4adfbc79ecc"
+      },
+      "library": {
+        "name": "family-sedan.blend",
+        "bytes": 4901200,
+        "sha256": "d33f965e87f5f6fe75204ddd3035305979db2450df78487b518bf2d87ab0569a"
+      }
+    },
+    {
+      "name": "female-athlete.glb",
+      "bytes": 13418392,
+      "sha256": "c40e86e7e3566990b46472e231b21eb5e10581a1491fc453b49f062c45c332f6",
+      "id": "female-athlete",
+      "provider": "Grab3D",
+      "page": "https://grab3d.com/models/characters/female-athlete/",
+      "url": "https://grab3d.com/dl/female-athlete-rigged/female-athlete-rigged.glb",
+      "converted": {
+        "name": "female-athlete.glb",
+        "bytes": 2557248,
+        "sha256": "cc125ab30fb7f8315c71575b100a05569b4308d9dee988b34f763130f32c31ef"
+      },
+      "library": {
+        "name": "female-athlete.blend",
+        "bytes": 4622887,
+        "sha256": "023118ab850e57091d00a0305c974a217a4f29bc58d52a5d7a72e46f1824183d"
+      }
+    },
+    {
+      "name": "hatchback.glb",
+      "bytes": 696792,
+      "sha256": "cda4c23764d292b6feb2e33e386da1cfdff3e2dee831eebb071d7b5c9f1f4009",
+      "id": "hatchback",
+      "provider": "tevy",
+      "page": "https://tevy.dev/models/hatchback",
+      "url": "https://tevy.dev/models/hatchback/v1/lod0.glb",
+      "converted": {
+        "name": "hatchback.glb",
+        "bytes": 1401084,
+        "sha256": "311a9caaabf1c43224143b6f6c00b970d1c680e855eec1692227712e155b8e27"
+      },
+      "library": {
+        "name": "hatchback.blend",
+        "bytes": 1670881,
+        "sha256": "929e751b5507dca7fea94bdf3247489c4413c3c78ca4acf7619d0dcbce8e49b3"
+      }
+    },
+    {
+      "name": "man-in-t-shirt.glb",
+      "bytes": 13316320,
+      "sha256": "fd28741177f5dda9942aa444b3035d11d07d80f7b70044445ececb1586d98d5f",
+      "id": "man-in-t-shirt",
+      "provider": "Grab3D",
+      "page": "https://grab3d.com/models/characters/man-in-t-shirt/",
+      "url": "https://grab3d.com/dl/man-in-t-shirt-rigged/man-in-t-shirt-rigged.glb",
+      "converted": {
+        "name": "man-in-t-shirt.glb",
+        "bytes": 2631488,
+        "sha256": "65ea58f49897a6eb025750b6ea591892da2d1011f9a05b413c313415fcef69a1"
+      },
+      "library": {
+        "name": "man-in-t-shirt.blend",
+        "bytes": 8910149,
+        "sha256": "470a3e99e29191081e92d943bcb44b5daff3161d47831bc3374503a29e643644"
+      }
+    },
+    {
+      "name": "motor-scooter.glb",
+      "bytes": 2882664,
+      "sha256": "577141deb588dec63d0440582cfdc130ace5f834ad24a7d39576e916ffc1450f",
+      "id": "motor-scooter",
+      "provider": "tevy",
+      "page": "https://tevy.dev/models/motor-scooter",
+      "url": "https://tevy.dev/models/motor-scooter/v1/lod0.glb",
+      "converted": {
+        "name": "motor-scooter.glb",
+        "bytes": 2318844,
+        "sha256": "6f6f84d677daaf4dfc6b1d1dbcf2fa940f1f392bf485e2c9839dda712459e3e4"
+      },
+      "library": {
+        "name": "motor-scooter.blend",
+        "bytes": 2262073,
+        "sha256": "a3dab1d6875beb6b2e039dfb1862cc5a2ec62d41b87e8e75629d6307e9ce2c47"
+      }
+    },
+    {
+      "name": "mountain-bicycle.glb",
+      "bytes": 3537208,
+      "sha256": "4a7c37b0f095eab30c97a675e02a82b53b58b98671f76380b369cec8fb6135fb",
+      "id": "mountain-bicycle",
+      "provider": "tevy",
+      "page": "https://tevy.dev/models/mountain-bicycle",
+      "url": "https://tevy.dev/models/mountain-bicycle/v1/lod0.glb",
+      "converted": {
+        "name": "mountain-bicycle.glb",
+        "bytes": 4421536,
+        "sha256": "9af0ccd45785b8047e65e0d015693a221b918e281a02b28099f23fd652b01359"
+      },
+      "library": {
+        "name": "mountain-bicycle.blend",
+        "bytes": 3800146,
+        "sha256": "e57d4baeb7128387e975527ae42f76b33a94be2a0f373bb7954392434e3d0354"
+      }
+    },
+    {
+      "name": "road-bicycle.glb",
+      "bytes": 3002740,
+      "sha256": "8f8ce5470f74eb84fad9efacbdf1a9c78d17038d748333be5ba75f917ffddcd0",
+      "id": "road-bicycle",
+      "provider": "tevy",
+      "page": "https://tevy.dev/models/road-bicycle",
+      "url": "https://tevy.dev/models/road-bicycle/v1/lod0.glb",
+      "converted": {
+        "name": "road-bicycle.glb",
+        "bytes": 3402292,
+        "sha256": "2806227e59ee1787fa9ef2d14645e5686f19ea8063519bbf8b4459ef481949a6"
+      },
+      "library": {
+        "name": "road-bicycle.blend",
+        "bytes": 2958807,
+        "sha256": "96ce19246cfaef4178e905a5926f5ecca0d15ce3c9d591d58fd4cb5d52a7b6b6"
+      }
+    },
+    {
+      "name": "suv.glb",
+      "bytes": 735264,
+      "sha256": "f18997c19ba8220f0870456eda66c788b48db29b221113ee75fc57dc56771e41",
+      "id": "suv",
+      "provider": "tevy",
+      "page": "https://tevy.dev/models/suv",
+      "url": "https://tevy.dev/models/suv/v1/lod0.glb",
+      "converted": {
+        "name": "suv.glb",
+        "bytes": 1416740,
+        "sha256": "706c374c803e73c9273a30259291e0feff4695de7cc98d76ded57ee560e46d69"
+      },
+      "library": {
+        "name": "suv.blend",
+        "bytes": 1648183,
+        "sha256": "215cb9a51373c5cadbe0296ca1f15ebea57cbb65a981ad2dc0e5976806444042"
+      }
+    },
+    {
+      "name": "teacher.glb",
+      "bytes": 14287408,
+      "sha256": "c4af74d248629be783bd3a28500f4ac693cbfbe1e71934dbbb6805d564bf772a",
+      "id": "teacher",
+      "provider": "Grab3D",
+      "page": "https://grab3d.com/models/characters/teacher/",
+      "url": "https://grab3d.com/dl/teacher-rigged/teacher-rigged.glb",
+      "converted": {
+        "name": "teacher.glb",
+        "bytes": 3220204,
+        "sha256": "ced6884487e54610176858e747b93efaafc44ff040382a1cf834108deb1ba89d"
+      },
+      "library": {
+        "name": "teacher.blend",
+        "bytes": 6469619,
+        "sha256": "dc07295e643611995cacad0a41dab95c804aed564279b37b90c996d1be96dd57"
+      }
+    },
+    {
+      "name": "woman-in-sweater.glb",
+      "bytes": 16187152,
+      "sha256": "6241e2c7e4cd75aa4f303919b1fe78407bb5d30baa2f6b874f6fb9054420dc83",
+      "id": "woman-in-sweater",
+      "provider": "Grab3D",
+      "page": "https://grab3d.com/models/characters/woman-in-sweater/",
+      "url": "https://grab3d.com/dl/woman-in-sweater-rigged/woman-in-sweater-rigged.glb",
+      "converted": {
+        "name": "woman-in-sweater.glb",
+        "bytes": 4015052,
+        "sha256": "1dff934211fdde28b9966fc71ce5c5cccac286c37eb4e902efc0c8d4823b6e02"
+      },
+      "library": {
+        "name": "woman-in-sweater.blend",
+        "bytes": 7064545,
+        "sha256": "8ed457cec7b16d8327e052423507260b257f0f528728c2939e36b635352ffa4b"
+      }
+    },
+    {
+      "name": "woman.glb",
+      "bytes": 13013836,
+      "sha256": "a9f2bcf774e3e9d19416c99c68a6d73041b17808def97fddf72c50d71a8b2b8c",
+      "id": "woman",
+      "provider": "Grab3D",
+      "page": "https://grab3d.com/models/characters/woman/",
+      "url": "https://grab3d.com/dl/woman-rigged/woman-rigged.glb",
+      "converted": {
+        "name": "woman.glb",
+        "bytes": 4401204,
+        "sha256": "35a11d8dac07f5a3224e49fcdb419489ef6a4af12fa98feb50771b2c2791a8d9"
+      },
+      "library": {
+        "name": "woman.blend",
+        "bytes": 9388529,
+        "sha256": "1d39b1c197f20ba717dd01a1489fbad6d258043211124f3784dcdc91c57a848c"
+      }
+    }
+  ]
+}

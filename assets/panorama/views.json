@@ -1,0 +1,247 @@
+{
+  "arcade": {
+    "day": {
+      "filename": "arcade-day.webp",
+      "center": [
+        -114.0,
+        18.0,
+        1.73
+      ],
+      "sha256": "748f3cebc452b59e6046240c2f7b5761aa852daf62b54068cfef51090aa9686b",
+      "width": 5760,
+      "height": 2880
+    },
+    "dusk": {
+      "filename": "arcade-dusk.webp",
+      "center": [
+        -114.0,
+        18.0,
+        1.73
+      ],
+      "sha256": "c0eca305c8ca8f4ac2be714023e2e48e282efeb6731b6ef752a2e343dc51c8fb",
+      "width": 5760,
+      "height": 2880
+    },
+    "snow": {
+      "filename": "arcade-snow.webp",
+      "center": [
+        -114.0,
+        18.0,
+        1.73
+      ],
+      "sha256": "6b32b081b92e8c3970ec58fc6788b9e05c8e8e02a2ebe68696c4679af85e5ce0",
+      "width": 5760,
+      "height": 2880
+    }
+  },
+  "beacon": {
+    "day": {
+      "filename": "beacon-day.webp",
+      "center": [
+        -48.0,
+        -8.0,
+        1.77
+      ],
+      "sha256": "4fa6e880e96055b71919101a9e2e366885f3fac265cfddf93c01ce1867192cb4",
+      "width": 5760,
+      "height": 2880
+    },
+    "dusk": {
+      "filename": "beacon-dusk.webp",
+      "center": [
+        -48.0,
+        -8.0,
+        1.77
+      ],
+      "sha256": "db4080e9017fb12e9a9eb8e627c4d2dbf2dbc8797fc03f844f27b3eaf265fe79",
+      "width": 5760,
+      "height": 2880
+    },
+    "snow": {
+      "filename": "beacon-snow.webp",
+      "center": [
+        -48.0,
+        -8.0,
+        1.77
+      ],
+      "sha256": "e3d542611dff6bad0aa2909c1831d967bf46ede2360e247039b08b8f5d139520",
+      "width": 5760,
+      "height": 2880
+    }
+  },
+  "field": {
+    "day": {
+      "filename": "field-day.webp",
+      "center": [
+        455.0,
+        -246.0,
+        1.89
+      ],
+      "sha256": "520025b5e529a7726ff432beff9a3b2a4a182597aa8ae546d9ebb7d5b91f6fac",
+      "width": 5760,
+      "height": 2880
+    },
+    "dusk": {
+      "filename": "field-dusk.webp",
+      "center": [
+        455.0,
+        -246.0,
+        1.89
+      ],
+      "sha256": "79c6945f0efa003097352e03f9bee20417b307c0bf8b4f1fc9b8e017cdbb8296",
+      "width": 5760,
+      "height": 2880
+    },
+    "snow": {
+      "filename": "field-snow.webp",
+      "center": [
+        455.0,
+        -246.0,
+        1.89
+      ],
+      "sha256": "d745dfe7345e9afa67bb0e8fa67e104b6f86a99df817c3f3f40419c20fd03686",
+      "width": 5760,
+      "height": 2880
+    }
+  },
+  "gate": {
+    "day": {
+      "filename": "gate-day.webp",
+      "center": [
+        -5.65,
+        -525.6,
+        1.69
+      ],
+      "sha256": "126358a6c1d695660440ecf08f5e9bcf027bcca623942af6fbbf0685d831703a",
+      "width": 5760,
+      "height": 2880
+    },
+    "dusk": {
+      "filename": "gate-dusk.webp",
+      "center": [
+        -5.65,
+        -525.6,
+        1.69
+      ],
+      "sha256": "f62eeb265d5da95e3cc2a898633c7c22be6fa91d123ad0e6b5737fe10f6ee7fd",
+      "width": 5760,
+      "height": 2880
+    },
+    "snow": {
+      "filename": "gate-snow.webp",
+      "center": [
+        -5.65,
+        -525.6,
+        1.69
+      ],
+      "sha256": "31ec60e5381f7fd380412dd8c2162ce9a79bd29f2b6b990942428dc9fc5f0b8a",
+      "width": 5760,
+      "height": 2880
+    }
+  },
+  "hall": {
+    "day": {
+      "filename": "hall-day.webp",
+      "center": [
+        -20.0,
+        -39.5,
+        1.77
+      ],
+      "sha256": "7ff69ab8e79892ef0e79fb4480d0f77a7b71a49a28d73c21dc0ee3df943fbd8c",
+      "width": 5760,
+      "height": 2880
+    },
+    "dusk": {
+      "filename": "hall-dusk.webp",
+      "center": [
+        -20.0,
+        -39.5,
+        1.77
+      ],
+      "sha256": "2cc8729f81ef39cfc98bdc3861d7fe5e5dc81cedbd6bd4c782d469a93a941191",
+      "width": 5760,
+      "height": 2880
+    },
+    "snow": {
+      "filename": "hall-snow.webp",
+      "center": [
+        -20.0,
+        -39.5,
+        1.77
+      ],
+      "sha256": "b3d680e2ad68cae165cb6e694d163e6741e76aa9dfdb5d393d5882b12414942f",
+      "width": 5760,
+      "height": 2880
+    }
+  },
+  "overview": {
+    "day": {
+      "filename": "overview-day.webp",
+      "center": [
+        395.0,
+        -275.0,
+        237.0
+      ],
+      "sha256": "7aa2619eee68842c594cd9a2f2c8905edac305c867d102da5c3e1370425606e2",
+      "width": 5760,
+      "height": 2880
+    },
+    "dusk": {
+      "filename": "overview-dusk.webp",
+      "center": [
+        395.0,
+        -275.0,
+        237.0
+      ],
+      "sha256": "ea8de6feae737f0c52193f6c4eae832945899198dcc78fe1d2e223c2e0e07cb4",
+      "width": 5760,
+      "height": 2880
+    },
+    "snow": {
+      "filename": "overview-snow.webp",
+      "center": [
+        395.0,
+        -275.0,
+        237.0
+      ],
+      "sha256": "28bde25661b229feaa58fc8a09fe8923738dc0afe6b8bcd2bb6542f6f8f1c49e",
+      "width": 5760,
+      "height": 2880
+    }
+  },
+  "water": {
+    "day": {
+      "filename": "water-day.webp",
+      "center": [
+        -28.3,
+        -316.0,
+        -0.75
+      ],
+      "sha256": "498af97c97ab194af6b88f867abfe08bb7489788d9551e19cd3ae2eae6570178",
+      "width": 5760,
+      "height": 2880
+    },
+    "dusk": {
+      "filename": "water-dusk.webp",
+      "center": [
+        -28.3,
+        -316.0,
+        -0.75
+      ],
+      "sha256": "3335d752a3fbfe62c51ac62b14c710ff2372831925c6fd2268d3578d1bbca98e",
+      "width": 5760,
+      "height": 2880
+    },
+    "snow": {
+      "filename": "water-snow.webp",
+      "center": [
+        -28.3,
+        -316.0,
+        -0.75
+      ],
+      "sha256": "ea0e9f2dc13c54126fb3d1c3dccec802711ad80c17fe3fa17e46ae3121a4a27b",
+      "width": 5760,
+      "height": 2880
+    }
+  }
+}

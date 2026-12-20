@@ -1,0 +1,123 @@
+# 西湖大学云谷校区 · 影像与模型
+
+双击 [放映页](index.html) 可以播放影片、按地标跳转、翻看雪景和打开三维工程。它读取整个交付目录，移动时请保留相对路径。如果浏览器限制本地视频播放，直接在播放器中打开 MP4。
+
+播放航拍片时，下方的「参考航拍」显示对应的原片时码。点击会暂停本地影片，在新标签页打开 YouTube 的对应整秒。精选版跳镜、外景版跳过室内段时会自动换算。正常播放不需要联网。
+
+| 想先做什么 | 从这里开始 |
+| --- | --- |
+| 先拷到手机 | [便携放映包](Yungu-Pocket.zip) · 5 条配乐片和 20 幅预览图。解压打开 index.html，也可直接进入 movies 或 photos |
+| 看一遍校园 | [一分钟穿越云谷](FPV/Yungu-FPV.mp4) · 11 个日夜外景，后 20 秒进入蓝调 |
+| 发一条短视频 | [如果西湖大学下雪了](social/First-Snow.mp4) · 24 秒竖屏，已配乐、带标题。用[夜景封面](social/Lights-3x4.png)和[发布文案](social/发布建议.md) |
+| 自己在校园走走 | [云谷漫游](Westlake-Walk.html) · 单文件离线版，按 T 跟飞，按 W 开始行走 |
+| 选同机位晴雪对照 | [三种光景](social/three-skies/Three-Skies.mp4) · 25 秒竖屏，三组画面同步转头。另有[同机位索引](ai/Weather-Atlas.jpg) |
+| 二次创作 | [25 秒 4K 配乐选段](video/Yungu-Campus-4K-Score.mp4) · [南门 5 秒 AI 试用包](ai/Yungu-Gate-5s.zip) · [室外母版](Yungu-Campus.blend) |
+| 看完整外景线路 | [环行云谷](FPV/exterior/Yungu-Exterior.mp4) · 3 分 16.64 秒，按原航拍顺序保留全部 22 个外景 |
+| 对比真实参考 | [机位核对](ai/landmarks/index.html) · 南门、图书中心、夜航拉远的人工标注和三维投影，支持拖动对照 |
+| 和参考航拍比较 | [5 分 10.40 秒分镜预演](FPV/study/Yungu-Flight-Study.mp4) · [37 镜画面索引](FPV/study/shots.jpg) |
+
+## 一分钟穿越云谷
+
+[配乐成片](FPV/Yungu-FPV.mp4)　[无声净画面](FPV/Yungu-FPV-clean.mp4)　[分镜总览](FPV/Yungu-FPV-shots.jpg)　[11 个原段](FPV/minute/)　[可选地点字幕](FPV/Yungu-FPV.zh.srt)　[剪辑工程](FPV/Yungu-FPV-Edit.blend)
+
+1920 × 1080，25 帧/秒，1500 帧，全部由室外三维母版经 Cycles 渲染。南门进入，穿过水环和会堂柱廊，沿学术环转向塔楼，结尾从亮灯的校园拉远。配乐为[《环上的光》](score/Light-Circuit.wav)。单看收尾可选 [20 秒夜航云谷](FPV/night/Yungu-Night.mp4)。
+
+剪辑工程里的素材在 `FPV/minute/`，原始相机在 [Westlake-FPV.blend](FPV/Westlake-FPV.blend)。[逐帧对照表](FPV/minute-poses.csv)保留精选片和母版两套帧号。[剪辑表](FPV/timeline.json)列出每个取段的起止帧。两套帧号和一分钟剪辑工程的时间线均从 0 起。
+
+## 环行云谷 · 22 镜完整外景
+
+[配乐成片](FPV/exterior/Yungu-Exterior.mp4)　[无声净画面](FPV/exterior/Yungu-Exterior-clean.mp4)　[22 镜概览](FPV/exterior/shots.jpg)　[独立片段](FPV/exterior/clips/)　[地点字幕](FPV/exterior/Yungu-Exterior.zh.srt)　[剪辑工程](FPV/Exterior-Edit.blend)
+
+这条保留了参考航拍的全部室外段落，适合看完整路线。1920 × 1080，25 帧/秒，4916 帧。先看南门、水环、会堂、教学区与书院，02:38.84 跳过室内段直接切进蓝调，最后从标志塔上方拉远。配乐[《昼与蓝》](score/Day-and-Blue.wav)按昼夜转场重新编写。
+
+8 镜使用 Cycles。其余 14 镜由同一外景母版提取建筑、植被与动态人车，以 3072 × 1728 每帧两次取样，缩至 1080p。不同渲染方式的反射、阴影和树叶细节会有差异。[逐帧相机表](FPV/exterior/poses.csv)中成片 0–3970 帧与母版相同，3971–4915 帧对应母版 6639–7583。[剪辑表](FPV/exterior/timeline.json)列出逐镜来源。
+
+## 如何挑接近真实构图的镜头
+
+用[机位核对页](ai/landmarks/index.html)看南门中轴、图书中心屋顶和夜航大远景。勾选「显示标注」后，橙圈代表参考照片或视频中的人工读点，青点代表三维坐标在当前成片相机中的投影。点选地标可以查看局部。选择另一种光照或载入你有权使用的照片，可拖动分界比较。参考图仅在本机显示。页面将原摄影和航拍标为外部链接，包内只含重建图像。
+
+[五套 4K 图与相机包](ai/Yungu-Landmarks.zip)包含晴天、蓝调、积雪三张同机位南门图和两张航拍机位图，均附 16 位深度和相机参数。图书中心取一分钟版 00:32.68 和完整外景版 01:06.84。夜航拉远取一分钟版 00:57.00 和完整外景版 03:13.28。画面偏差以参考画幅的像素为单位，参考标记也用于建模和机位调整，不能作为独立测量证据。
+
+## 参考航拍的 37 镜预演
+
+[有声长版](FPV/study/Yungu-Flight-Study.mp4)　[37 个独立镜头](FPV/study/clips/)　[地点字幕](FPV/locations.zh.srt)　[剪辑工程](FPV/Study-Edit.blend)　[逐镜渲染记录](FPV/study/timeline.json)
+
+参考[原航拍](https://youtu.be/1m0MSogWywU)的镜头顺序、运动和节奏重建，1280 × 720，25 帧/秒，共 7760 帧。23 镜用 Cycles，另 14 个外景用同一三维母版提取的建筑、植被和动态人物经 EGL 渲染再缩小。画面质量随渲染方法与机位变化，适合核对航线、看分镜与试剪。室内是独立创作布景。原视频的画面、配乐和录音均未放入交付物。
+
+| 片内时间 | 内容 | 三维工程与帧号 |
+| --- | --- | --- |
+| 00:00.00–02:38.84 | 16 段外景，从南门到书院、场馆与学术环 | [外景](FPV/Westlake-FPV.blend) 0–3970 |
+| 02:38.84–04:25.56 | 15 段室内，展廊、教室、阅览区、会堂和体育空间 | [室内](FPV/Yungu-Studio.blend) 3971–6638 |
+| 04:25.56–05:03.36 | 6 段暮色，塔楼、会堂和夜航拉远 | [外景](FPV/Westlake-FPV.blend) 6639–7583 |
+| 05:03.36–05:10.40 | 线绘片尾 | [独立片尾](FPV/study/credits.mp4) 176 帧 |
+
+[母版轨迹](FPV/poses.csv)和[分镜表](FPV/shots.json)仅覆盖前 7584 帧，内外景使用各自的坐标系。轨迹中的内参按 1920 × 1080 记录，应用于 720p 长版时把焦距像素值和主点坐标乘 2/3。另有 [6 段 1080p 样片](FPV/clips/)供对照。
+
+## 短视频发布包
+
+[Yungu-Social.zip](Yungu-Social.zip) 内有两条竖片、无字或无声版本、封面、剪辑工程、音乐、署名与文案。第一条在第 2 秒用南门同轨切入雪景，保留《门前初雪》钢琴与钟琴的落点。[无字版](social/First-Snow-clean.mp4)仍含音乐。[第二条净画面](social/three-skies/Three-Skies-clean.mp4)无声，转头来自同机位球面渲染，人物在全景中固定，飞雪随深度遮挡。天气变化来自三维模拟，发布时请标注。
+
+[首发片剪辑工程](social/First-Snow-Edit.blend)　[三屏剪辑工程](social/three-skies/Three-Skies-Edit.blend)　[南门晴雪匹配工程](winter/South-Gate-Match.blend)
+
+
+## 雪落云谷
+
+[42 秒横屏合集](winter/Snowfall.mp4)　[无声合集](winter/Snowfall-clean.mp4)　[8 段配乐短片](winter/shorts/)　[8 段无声短片](winter/clean/)　[雪景剪辑工程](winter/Snowfall-Edit.blend)
+
+| 横屏合集起点 | 独立短片 | 构图 |
+| --- | --- | --- |
+| 00:00 | [雪落云谷](winter/shorts/01-first-snow.mp4) | 雪中校园全景 |
+| 00:07 | [门前初白](winter/shorts/02-winter-gate.mp4) | 南门和广场 |
+| 00:14 | [水环听雪](winter/shorts/03-still-water.mp4) | 水面、树影与桥 |
+| 00:21 | [暮雪归途](winter/shorts/05-ribbon.mp4) | 廊下与标志塔 |
+| 00:28 | [雪夜会堂](winter/shorts/06-lantern.mp4) | 会堂暖光和柱廊 |
+| 00:35 | [万家灯火](winter/shorts/07-evening-snow.mp4) | 暮色中的学术环 |
+| 独立竖屏 | [白塔与雪](winter/shorts/04-winter-spire.mp4) | 1080 × 1920，6 秒 |
+| 独立竖屏 | [门灯](winter/shorts/08-night-portal.mp4) | 1080 × 1920，6 秒 |
+
+横屏每段 7 秒，1920 × 1080。两条竖屏各有独立相机、三维雪粒和音乐。每秒 24 帧。视频中的降雪和积雪均为模拟，与当天实测天气、雪量和建筑亮灯状况无关。
+
+另有两条适合循环播放的 4K 无声短片。横屏 [雪中小亭](winter/loops/Garden-4K.mp4) 和竖屏 [金色回廊](winter/loops/Auditorium-4K.mp4) 各 12 秒。机位固定，雪粒随风飘动，按模型的深度在廊柱、屋檐及树枝前后穿行。
+
+[20 幅图集](winter/Snowfall-prints.jpg)　[4K PNG 原图目录](winter/stills/)　[全套原图 ZIP](winter/Snowfall-4K.zip)
+
+原图包括 15 幅 3840 × 2160 横图和 5 幅 2160 × 3840 竖图。照片独立以 4K 渲染。若想挑几张先看，可打开 [校名石](winter/stills/06-inscription.png)、[雪中小亭](winter/stills/08-snow-garden.png)、[会堂](winter/stills/12-lantern.png)、[雪夜鸟瞰](winter/stills/13-evening-snow.png) 和 [雪径](winter/stills/20-evening-walk.png)。
+
+## 中轴入冬 · 晴雪同轨
+
+[12 秒配乐片](winter/axis/South-Axis.mp4)　[无声净画面](winter/axis/South-Axis-clean.mp4)　[深度视频](winter/axis/South-Axis-depth.mp4)　[相机参数](winter/axis/cameras.json)　[全部 288 张深度与视频](ai/Yungu-South-Axis.zip)
+
+4:3，1920 × 1440，24 帧/秒。三个场景沿同一条轨迹连续推进。第 4 秒换成白天积雪，第 8 秒换成暮雪亮灯。第 6 秒相机经过南门校核位置。音乐取《门前初雪》的后 12 秒。用 [install_axis.py](winter/axis/install_axis.py) 可以在 Blender 里重建整条运镜，步骤见 [AI 视频指南](ai/使用说明.md)。
+
+另有第 10 秒机位独立拍摄的 [暮雪中轴 4K 原图](winter/axis/South-Axis-4K.png)、[原始 16 位深度](winter/axis/South-Axis-4K-Z.png)与[相机参数](winter/axis/South-Axis-4K.json)。画幅为 3840 × 2880，用 112 次最大采样重渲，单独存放在 20 幅雪景图集以外。
+
+## 漫游与网页取景
+
+[独立离线版](Westlake-Walk.html) 直接双击。使用支持 WebGL 2 的浏览器，打开硬件加速。默认显示 7 个地标的高清环视图，每个机位有晴天、蓝调、积雪三个版本。按 V 切回三维场景，按 W A S D 步行，按 F 飞行，E 升、Q 降，M 打开地图。触屏用左侧摇杆和右侧升降按钮。
+
+- T 跟随一分钟航线，空格暂停，拖动或选择「自由飞行」接管。在落雪状态开始可看整段雪景。按 L 切换精细建筑。桌面精细模式还会为近处的水环、台阶和镜池生成倒影。
+- 按 P 保存取景图。按 K 开始或结束最长 15 秒的自定义运镜，再保存相机 JSON。支持 WebCodecs VP8 的浏览器还可本地生成彩色和深度 WebM，按三维模型逐帧渲染，可能比片长慢。两条视频均无声，不需要录屏或摄像头权限。
+- [网站 ZIP](westlake-yungu-walk.zip) 含源码和预编译页面，在解压目录运行 `npm start`。也可用 `git clone westlake-yungu-walk.bundle westlake-yungu-walk` 从 [Git 备份](westlake-yungu-walk.bundle) 恢复全部提交。此交付未连接远端，未推送或公开发布。
+
+## 继续剪辑或生成视频
+
+- [4K 无声片源](video/Yungu-Campus-4K.mp4)、[4K 配乐版](video/Yungu-Campus-4K-Score.mp4)、[1080p 配乐版](video/Yungu-Campus-HD-Score.mp4)与[剪辑工程](video/Yungu-Campus-Edit.blend)采用同一条 25 秒时间线。片中 5 镜各 5 秒，24 帧/秒。依次为校园全景、南门、水环、学术环和蓝调会堂。[五镜概览](selected-shots.jpg)与[母版十二机位](main-shots.jpg)用于不同范围。
+- 做 AI 视频请先看[工作流程和图层说明](ai/使用说明.md)。[分镜素材](ai/main/clips/)提供 5 套 RGB、深度、法线、轮廓和类别。完整精选对应的相机是 [4K 内外参](ai/main/selected-cameras-4K.json)或 [1080p 内外参](ai/main/selected-cameras-1080.json)。[机位映射](ai/main/selected-poses-4K.csv)列出成片帧与母版帧。
+- [控制图对照](ai/passes.jpg)　[12 个 4K 关键帧包](ai/Yungu-Keyframes.zip)　[按镜头打包的无损原始层](ai/originals/)　[21 组全景、距离图和取景脚本](ai/Yungu-Panoramas.zip)　[网页运镜示例与 Blender 导入器](ai/walk/)
+- 需要米制深度或精确编号时使用原始 PNG。全景存径向距离，平面镜头存光轴深度。MP4 和 WebM 控制图经过亮度映射与压缩，只用于视觉引导。雪景[机位表](winter/cameras/views.json)按照片分辨率记录，套用到半尺寸视频时同步缩小主点和焦距像素值。
+
+
+## Blender 与源码
+
+建议在副本中修改模型。用小键盘 0 看相机，F12 渲染当前帧。三维场景中的贴图已内嵌，不要求运行外部脚本。中文版说明在 Blender 的文本数据块中。剪辑工程则需要同时保留原来的素材相对路径。配乐 WAV 是 48 kHz、24 位双声道，谱面事件与混音记录保存在 [score](score/) 中。
+
+- [五个三维工程与网页取景示例](Yungu-Blender.zip)含日夜母版、参考航拍外景、独立室内、雪景和南门晴雪匹配工程。七套视频剪辑工程依赖成片与音轨，留在各自目录。两套竖片剪辑另有独立发布包。
+- [云谷校区母版](Yungu-Campus.blend) 有日夜灯光、标记相机、行人、车流、水面和植物。切换到 121–720 帧范围的 Flight 相机可重做连续航线。另有 [轻量 GLB](Yungu-Campus.glb) 可快速查看。
+- [雪景三维场景](winter/Yungu-Snow.blend) 在第 667 帧由白天切到傍晚。竖图需手动切换渲染宽高。00X 集合是 F12 预览用飘雪。成片用相同的初始粒子和深度图合成景深与运动模糊。
+- [源码与开放素材包](Yungu-Source.zip) 含复现命令、固定版本参考图层、纹理、预处理模型和乐器采样。生成脚本使用 Python 3.11 和 bpy 4.5.3。详细参数与本地软件兼容性说明在包内的 README.md。
+- [校核目录](review/) 有地图核对、构图误差、相机检查和媒体解码报告。[SHA256SUMS](SHA256SUMS) 可核对全部交付文件。
+
+本项目为非官方三维重建，适合创作与镜头预演。建筑尺寸、铺装、植被与城市远景含艺术推估，不能用于测绘、导航或现实飞行规划。参考照片上的像素对齐误差和渲染层的内部误差都不能代表实地测量精度。使用素材时请保留 [来源说明](SOURCES.md)。
+
+© OpenStreetMap contributors · [ODbL 1.0](https://www.openstreetmap.org/copyright)
+Contains modified Copernicus Sentinel data 2026. Terrain from Mapzen and Tilezen.

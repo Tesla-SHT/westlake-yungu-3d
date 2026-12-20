@@ -1,0 +1,19 @@
+{
+  "name": "西湖大学 · 云谷校区",
+  "name_en": "Westlake University · Yungu Campus",
+  "authors": [
+    "Westlake Campus Game contributors"
+  ],
+  "description": "云谷校区室外模型，含 81 组建筑和 12 座主桥。Blender 工程内置 6 秒航拍镜头。尺寸为估算值。",
+  "tags": [
+    "校园",
+    "室外"
+  ],
+  "status": "blockout",
+  "units": "meters",
+  "up_axis": "Y",
+  "source": "source/Yungu.blend",
+  "download_blend": true,
+  "license": "MIT",
+  "notes": "按建筑组转换自 https://github.com/Westlake-AGI-Lab/westlake-campus-game/tree/179eb66bc408e66090b72848653aa5d6cdff270c，许可与处理说明见 references/。"
+}

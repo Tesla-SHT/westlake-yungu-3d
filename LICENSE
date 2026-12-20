@@ -1,0 +1,22 @@
+Westlake Yungu Walk · 云谷漫游
+
+The original viewer and preparation scripts are distributed under the Apache
+License, Version 2.0. See LICENSES/Apache-2.0.txt.
+
+The original campus model, illustrations, renders, score and documentation are
+distributed under Creative Commons Attribution-ShareAlike 4.0 International.
+Credit Open Campus 3D · Yungu Campus and see LICENSES/CC-BY-SA-4.0.txt.
+
+OpenStreetMap database extracts and derivatives retain ODbL 1.0.
+© OpenStreetMap contributors · https://www.openstreetmap.org/copyright
+Contains modified Copernicus Sentinel data 2026. Terrain from Mapzen / Tilezen.
+Three.js remains under its MIT license. See LICENSES/three-MIT.txt.
+Third-party samples, people, skies, textures, database rights, names and marks
+remain subject to the terms described in docs/SOURCES.md.
+
+This independent reconstruction has no institutional endorsement.
+
+The separate early blockout under models/yungu-campus/ is adapted from
+Westlake Campus Game contributors. Its MIT notice is included in
+models/yungu-campus/references/LICENSE.txt. For the reconstruction tools,
+render assets and their sources, see models/yungu-campus-film/SOURCES.md.
