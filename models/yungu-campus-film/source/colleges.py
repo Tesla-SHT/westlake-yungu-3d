@@ -276,7 +276,27 @@ def courtyard(y):
             b.box('wood',u,base+5.08,.642,2.19,.677,.1)
             for dx in (-.74,.74):
                 b.box('charcoal',u+dx,base+5.08,.343,.117,.381,.512)
-    b.slab('paving',box(399,y-22.8,441,y+.09),.143,.101)
+    apron=box(399,y-22.8,441,y+.09)
+    if y<200:
+        # V44-H34-GRASS and V44-H34-RIM, registered to our H3 southwest
+        # corner. Cut through the forecourt so the lawn is not buried.
+        grass=box(393.32,161.07,413.394051,165.785727)
+        rim=box(392.959,160.787,413.755,166.121)
+        apron=box(391.48,y-22.8,441,y+.09).difference(rim)
+        b.slab('soil',grass,.161,.061)
+        b.slab('turf',grass,.193,.161)
+        b.slab('granite',rim.difference(grass),.281,.061)
+        for x in (396.22,401.58,406.94,411.32):
+            for v in (160.939,165.949):
+                b.box('stone',x,v,.393,2.57,.36,.229)
+                for k in (-1,0,1):
+                    b.box('wood',x,v+k*.144,.548,2.63,.133,.082)
+        if not WEB:
+            for i in range(1,20):
+                x=393.32+i*1.004
+                for v in (160.939,165.949):
+                    b.box('joint',x,v,.281,.013,.309,.004)
+    b.slab('paving',apron,.143,.101)
     # West-facing opening with an inclined roof and recessed glass running back
     # to the courtyard. Narrow planter behind the spine.
     fold=Elevation(b,(425,y-.02),(425,y-23.8))

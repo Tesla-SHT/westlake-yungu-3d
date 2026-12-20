@@ -22,7 +22,10 @@
 
 可在地址末尾添加 `#gate`、`#water`、`#arcade`、`#hall`、`#beacon`、`#field` 或 `#overview`，从指定地点打开网页。
 
-## 走访第二版的几个地点
+## 校园路线
+
+- 从[图书中心西梯](https://tesla-sht.github.io/westlake-yungu-3d/#library-west)向前，沿墙上到转角平台，左转前往[三层门厅](https://tesla-sht.github.io/westlake-yungu-3d/#library-terrace)。从[北廊](https://tesla-sht.github.io/westlake-yungu-3d/#library-north)可以走上有顶的外梯，从花池间绕到二层入口。
+- 在[书院前坪](https://tesla-sht.github.io/westlake-yungu-3d/#college-lawn)看长草坪、坐缘和折面门廊。步行经过[北中轴桥](https://tesla-sht.github.io/westlake-yungu-3d/#north-bridge)时，沿树池两侧都可以过桥。
 
 - 在[东桥侧面](https://tesla-sht.github.io/westlake-yungu-3d/#east-bridge)观察桥面起拱。切到[西桥](https://tesla-sht.github.io/westlake-yungu-3d/#bridge)，向前走过桥顶。
 - 从[格构桥](https://tesla-sht.github.io/westlake-yungu-3d/#lattice)向前走，穿过白色拱架。到[图书中心北岸](https://tesla-sht.github.io/westlake-yungu-3d/#reading)可以沿台阶走到水边。

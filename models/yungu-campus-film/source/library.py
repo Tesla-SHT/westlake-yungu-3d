@@ -23,17 +23,21 @@ TIERS=[
 DECK=merge([box(-138.41,156.51,-38.27,224.36),box(-63.92,204.2,-27.36,226.93),
             box(-128.5,150.2,-57.0,161.99)]).difference(circle(*TOWER,13.32,56))
 # The stair landing shares the deck edge. Cut the sloping runs out of the solid.
-DECK=DECK.difference(box(-56.61,145.98,-39.98,169.78)).difference(box(-127.4,150.1,-100.29,157.68))
+DECK=DECK.difference(box(-54.25,145.98,-42.35,169.79)).difference(box(-127.4,150.1,-100.28,157.75))
 DECK2=merge([box(-138.4,156.52,-63.13,224.35),box(-74.4,216.43,-27.36,226.94)])
+# The stair turns into the setback rather than running through its front wall.
+TURN = box(-80.08, 155.84, -75.74, 162.4)
+VESTIBULE = box(-81.65, 165.1, -74.17, 168.48)
+DECK2 = DECK2.difference(TURN)
 GARDENS=[
     (-68.9,164.68,2.34,14.1,12.16),(-67.6,193.46,3.41,26.9,12.16),
-    (-136.3,161.42,2.26,7.35,12.16),(-85.08,160.65,18.92,2.52,12.16),
+    (-136.3,161.42,2.26,7.35,12.16),(-88.42,160.65,12.24,2.52,12.16),
     (-60.28,166.13,5.11,11.41,5.81),(-54.52,175.41,6.21,6.32,5.81),
-    (-54.,203.47,5.8,7.92,5.81),(-32.7,215.9,4.8,6.0,5.81),
+    (-54.,203.08,5.8,5.36,5.81),(-32.7,215.9,4.8,6.0,5.81),
     (-114.,171.02,43.93,2.46,26.57),(-77.,210.73,2.45,24.1,26.57),
     (-77.24,186.,2.12,14.,26.57),(-83.12,181.11,2.66,21.42,26.57),
-    (-58.5,212.81,6.03,9.64,5.81),(-54.53,197.11,13.27,3.52,5.81),
-    (-54.53,180.05,13.27,2.21,5.81)
+    (-58.5,212.81,6.03,8.54,5.81),(-54.53,197.11,10.65,3.52,5.81),
+    (-54.53,180.05,8.28,2.21,5.81)
 ]
 
 
@@ -153,6 +157,93 @@ def stairs(b,start,end,width,base,top,rails=True):
                 b.tube('flashing',v(u,.224,0),v(u,1.123,0),.027,6)
 
 
+def library_flights(b, start, end, width, base, top, flights):
+    """Solid steps and level rests. The GLB and Blender share every tread."""
+    dx,dy=end[0]-start[0],end[1]-start[1]
+    length=hypot(dx,dy)
+    angle=atan2(dy,dx)
+    rest=1.65
+    rise=(top-base)/sum(flights)
+    run=(length-rest*(len(flights)-1))/sum(flights)
+    if run<.30 or rise>.18:
+        raise ValueError("Check the library landing positions")
+    def point(t,offset,h):
+        return (start[0]+(t*dx-offset*dy)/length,
+                start[1]+(t*dy+offset*dx)/length,h)
+    def step(t,length_,h,material):
+        b.box(material,*point(t+length_/2,0,(base+h)/2),length_+.002,width,h-base,angle)
+        if not WEB:
+            b.box('edge',*point(t+.035,0,h-.009),.052,width-.08,.03,angle)
+    distance=0.
+    level=base
+    path=[(0.,level)]
+    for j,count in enumerate(flights):
+        if j:
+            step(distance,rest,level,'paving')
+            distance+=rest
+            path.append((distance,level))
+        for _ in range(count):
+            level+=rise
+            step(distance,run,level,'granite')
+            distance+=run
+        path.append((distance,level))
+    for side in (-1,1):
+        offset=side*(width/2-.06)
+        for (t0,h0),(t1,h1) in zip(path,path[1:]):
+            edge=point(t0,offset,h0)
+            finish=point(t1,offset,h1)
+            b.tube('flashing',(*edge[:2],h0+1.105),(*finish[:2],h1+1.105),.047,8)
+            b.face('vision',[point(t0,offset,h0+.17),point(t1,offset,h1+.17),
+                             point(t1,offset,h1+1.062),point(t0,offset,h0+1.062)])
+            b.tube('ivory',point(t0,offset,h0+.16),point(t1,offset,h1+.16),.105,8)
+            posts=max(1,round((t1-t0)/1.62))
+            for u in np.linspace(0.,1.,posts,endpoint=False):
+                z=h0+(h1-h0)*u
+                b.post('flashing',*point(t0+(t1-t0)*u,offset,z)[:2],z,z+1.11,.038,7)
+        b.post('flashing',*point(length,offset,top)[:2],top,top+1.11,.038,7)
+
+
+def third_floor_entry(b):
+    # A shaded return on the third floor. The glazed doors close the model
+    # at the threshold. No inferred interior circulation beyond this point.
+    for x in (-81.65,-74.17):
+        b.box('ivory',x,167.27,14.26,.21,2.74,4.22)
+    b.block('warm',-81.76,165.65,-74.06,168.65,16.22,16.55)
+    b.block('rubber',-80.51,166.23,-75.31,168.22,12.155,12.186)
+    for j in range(6):
+        x=-81.45+(j+.5)*1.18
+        b.box('glass4' if j in (0,5) else 'glass1',x,168.21,14.19,1.164,.077,4.02)
+        b.box('flashing',x-.586,168.13,14.19,.075,.14,4.04)
+        b.box('frost',x,168.1,13.32,1.11,.035,.067)
+        if j in (2,3):
+            b.box('pearl',x+(.48 if j==2 else -.48),168.024,13.58,.04,.063,1.38)
+    b.box('flashing',-77.91,168.135,15.49,7.24,.15,.134)
+    b.box('lineLight',-77.91,166.07,16.176,6.72,.073,.052)
+
+
+def stair_access(b):
+    # V44 steps.library44, fitted to this model's existing terrace levels.
+    library_flights(b,(-48.3,146.29),(-48.3,169.79),11.90,.065,5.81,(14,13,14))
+    library_flights(b,(-52.7,247.11),(-52.7,226.93),6.02,.062,5.81,(14,13,13))
+    library_flights(b,(-121.28,154.21),(-100.28,154.21),7.08,.054,5.81,(14,13,13))
+    library_flights(b,(-98.4,154.12),(-80.08,154.12),3.44,5.81,10.043,(14,14))
+    b.block('paving',-80.08,152.4,-75.74,155.84,5.81,10.043)
+    b.block('ivory',-80.08,155.84,-75.74,162.4,5.81,10.043)
+    # The west flight ends at a level return before the narrower flights.
+    Elevation(b,(-100.28,150.59),(-98.42,150.59)).steel(5.81,glass=True)
+    Elevation(b,(-98.42,150.59),(-98.42,152.4)).steel(5.81,glass=True)
+    library_flights(b,(-77.91,155.84),(-77.91,162.4),4.34,10.043,12.159,(14,))
+    Elevation(b,(-80.08,152.4),(-75.74,152.4)).steel(10.043,glass=True)
+    Elevation(b,(-75.74,152.4),(-75.74,155.84)).steel(10.043,glass=True)
+    # Short supports leave the north approach clear down the centre.
+    for x in (-56.16,-49.24):
+        for y in (227.61,233.87,240.13,246.39):
+            b.box('white',x,y,5.758,.31,.38,11.45)
+        b.box('ivory',x,236.96,11.37,.41,20.1,.58)
+    b.block('paving',-56.54,226.94,-48.86,247.,11.52,11.87)
+    b.box('lineLight',-52.7,236.96,11.488,.108,19.8,.052)
+
+
 def entry(b):
     # Transparent entry frame, grilles, pull handles and an inset charcoal mat.
     e=Elevation(b,(-63.13,175.24),(-63.13,201.92))
@@ -174,12 +265,6 @@ def entry(b):
         e.bar('slate',e.length/2,.84+.217*j,5.883,10.74,.038,.017)
     for k in range(6):
         practical('Library · entrance',(-61.55,182.61+k*2.4,9.32),93,area=(1.17,.38))
-    # Silver-clad landing, stone nosings and the shallow rail at grade.
-    for y in (151.32,157.53):
-        e=Elevation(b,(-98.45,y),(-72.21,y))
-        for x in np.linspace(.1,e.length-.15,14):
-            e.bar('flashing',x,0,6.219+x*.242,.051,.055,.88)
-        e.line('flashing',(0,0,6.663),(e.length,0,13.033),.044,7)
 
 
 def terrace_paving(b,deck,z):
@@ -207,7 +292,15 @@ def library():
         if e.length<2.1 and not WEB:
             e.strip('ivory',-.036,3.1,.22,5.51)
     for k,e in enumerate(edges(b,DECK2)):
-        if e.length>12:
+        mx,my,_=e.at(e.length/2,0,0)
+        if abs(my-226.94)<.02 or abs(my-216.43)<.02:
+            # The northern stair passes under the upper slab, between columns.
+            for left,right in ((min(e.p[0],e.q[0]),-56.1),(-49.3,max(e.p[0],e.q[0]))):
+                if right>left:
+                    part=Elevation(b,(left,my),(right,my))
+                    curtain(part,[11.1],"link",371+k,columns=1.72,cap=False,recess=.25,base=5.78)
+            e.strip('ivory',0,11.367,.59,1.53)
+        elif e.length>12:
             curtain(e,[11.1],"link",371+k,columns=1.72,cap=False,recess=.25,base=5.78)
             e.strip('ivory',0,11.367,.59,1.53)
     # North wing of the podium. The void round the tower is open to the sky.
@@ -217,19 +310,39 @@ def library():
     b.annulus('glass3',TOWER,13.23,13.35,.079,5.31,radians(83),radians(262),95)
     b.annulus('flashing',TOWER,13.12,13.18,6.87,6.937,radians(85),radians(262),82)
     b.annulus('stone',TOWER,5.87,13.74,.051,.094,n=96)
+    entry(b)
+    third_floor_entry(b)
+    b.box('granite',-47.625,175.935,6.003,.452,12.08,.473)
     if not WEB:
-        entry(b)
         terrace_paving(b,DECK.difference(DECK2).buffer(-.065),5.81)
         terrace_paving(b,DECK2.difference(box(*TIERS[1][:4])).buffer(-.065),12.159)
     emit(b,'Podium | 首层与环形庭院')
     for i,(xmin,ymin,xmax,ymax,z0,levels) in enumerate(TIERS):
         g=box(xmin,ymin,xmax,ymax)
         top=levels[-1]
-        b.slab('shadowglass',g.buffer(-.97,join_style='mitre'),top,z0+.033)
+        if i==0:
+            g=g.difference(TURN)
+        if i==1:
+            g=g.difference(VESTIBULE)
+        core=box(xmin+.97,ymin+.97,xmax-.97,ymax-.97)
+        b.slab('shadowglass',core.intersection(g),top,z0+.033)
         b.slab('ivory',g,z0+.84,z0+.01)
-        b.slab('warm',g,top+.52,top-.815,'ivory')
-        b.slab('paving',g.buffer(-.24,join_style='mitre'),top+.56,top+.49)
+        roof=box(xmin,ymin,xmax,ymax) if i==1 else g
+        b.slab('warm',roof,top+.52,top-.815,'ivory')
+        b.slab('paving',roof.buffer(-.24,join_style='mitre'),top+.56,top+.49)
         for k,e in enumerate(edges(b,g)):
+            mx,my,_=e.at(e.length/2,0,0)
+            if i==1 and VESTIBULE.buffer(.01).covers(Point(mx,my)):
+                if abs(my-168.48)<.01:
+                    # Only the entrance storey is recessed.
+                    facade=Elevation(b,(-81.65,ymin),(-74.17,ymin))
+                    b.block('shadowglass',-81.65,ymin+.97,-74.17,168.49,16.4,top)
+                    curtain(facade,levels[1:],'book',i*119+k,columns=1.71,base=16.55)
+                    facade.strip('ivory',-.04,top-.16,.69,1.55)
+                    facade.strip('warm',0.,16.58,.72,.57)
+                continue
+            if i==0 and TURN.buffer(.01).covers(Point(mx,my)):
+                continue
             curtain(e,levels,'book',i*119+k,columns=1.71,recess=.68,ends=True,base=z0+.83)
             e.strip('ivory',-.04,top-.16,.69,1.55,-.046)
             e.strip('warm',-.028,z0+.475,.74,.94,-.041)
@@ -244,8 +357,14 @@ def library():
         if i<2:
             if not WEB:
                 terrace_paving(b,g.difference(box(*TIERS[i+1][:4])).buffer(-.38),top+.56)
-            for e in edges(b,g):
-                e.steel(top+.59,-.19,1.93,1.03,glass=True)
+            if i==1:
+                for e in edges(b,roof):
+                    e.steel(top+.59,-.19,1.93,1.03,glass=True)
+            else:
+                for e in edges(b,DECK2):
+                    mx,my,_=e.at(e.length/2,0,0)
+                    if not TURN.buffer(.015).covers(Point(mx,my)):
+                        e.steel(12.17,-.11,1.93,1.03,glass=True)
         emit(b,f'Volume {i+1} | 退台与垂直遮阳')
     # Bridge views reveal a recessed skylight and regularly spaced white roof blades.
     x,y=-117.45,203.235
@@ -264,10 +383,7 @@ def library():
     for e in edges(b,box(x-27.63,y-27.6,x+27.63,y+27.6)):
         e.strip('ivory',0,z+.564,.32,1.152)
     emit(b,'Atrium glazing | 屋顶采光带')
-    stairs(b,(-48.3,146.29),(-48.3,169.79),16.31,.065,5.794)
-    stairs(b,(-52.7,247.11),(-52.7,226.58),18.82,.062,5.789)
-    stairs(b,(-127.36,154.21),(-100.28,154.21),6.77,.054,5.797)
-    stairs(b,(-98.4,154.12),(-72.25,154.12),6.68,5.794,12.159)
+    stair_access(b)
     b.block('granite',-65.22,151.51,-56.77,156.98,.065,5.47)
     for x,y,w,d,z in GARDENS:
         b.box('stone',x,y,z+.162,w+.46,d+.45,.428)
@@ -290,9 +406,8 @@ def library():
         for c,step in zip(title,widths):
             y=cursor+step/2
             z=.412+(y-146.29)*(5.794-.065)/23.50
-            sign(b,'pearl',c,-56.307,y,z,size,pi/2,.086)
+            sign(b,'pearl',c,-54.24,y,z,size,pi/2,.086)
             cursor+=step
-        b.box('granite',-47.625,175.201,6.003,.452,12.08,.473)
         sign(b,'ivory','WESTLAKE UNIVERSITY  LIBRARY',-47.61,175.201,6.239,.615,pi/2,.09)
         for x in np.arange(-63,-40,1.2):
             b.box('slate',x,182.1,5.837,.032,24,.028)

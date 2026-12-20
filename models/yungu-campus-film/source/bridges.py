@@ -79,6 +79,10 @@ def build_crossing(wid,line,width):
     total=line.length
     segments=max(7,round(total/(2.82 if WEB else 1.72)))
     stations=np.linspace(0,total,segments+1)
+    if north:
+        # Pin both ends of the light well at identical stations in both LODs.
+        stations=np.union1d(stations,[total*.581,total*.701])
+        segments=len(stations)-1
     deck='paving' if foot else 'asphalt'
     amplitude=1.18 if north else 1.62 if ribbon else .53 if red else .43
     if red:deck='track'
@@ -155,19 +159,15 @@ def build_crossing(wid,line,width):
                     for z in np.linspace(.153,.966,8):
                         b.tube('flashing',knot(j,u,z),knot(k,u,z),.017,5,cap=False)
                     continue
-                if WEB:continue
-                if north:
-                    for dz in [.124,.93]:
-                        b.tube('stone',knot(j,u,dz),knot(k,u,dz),.116,5,cap=False)
-                    for d in [0,.5]:
-                        a1,a2=knot(j,u,.1),knot(k,u,.1)
-                        x=a1[0]*(1-d)+a2[0]*d
-                        y=a1[1]*(1-d)+a2[1]*d
-                        z=a1[2]*(1-d)+a2[2]*d
-                        b.post('stone',x,y,z,z+1.01,.116,6)
-                elif ribbon:
+                if north or ribbon:
                     b.face('vision',[knot(j,u,.117),knot(k,u,.117),knot(k,u,h-.04),knot(j,u,h-.04)])
                     b.tube('aluminium',knot(j,u,.098),knot(k,u,.098),.045,5,cap=False)
+                    if not WEB and north:
+                        t=(stations[j]+stations[k])*.5
+                        x,y,angle,z=station(t)
+                        b.post('flashing',x-sin(angle)*u,y+cos(angle)*u,z,z+h,.031,7)
+                elif WEB:
+                    continue
                 else:
                     for z in np.linspace(.21,.95,7 if foot else 4):
                         b.tube('flashing',knot(j,u,z),knot(k,u,z),.014 if foot else .026,5,cap=False)
@@ -187,9 +187,23 @@ def build_crossing(wid,line,width):
     for end in [0,segments]:
         b.face('stone',[knot(end,-half,0),knot(end,half,0),knot(end,half,-.574),knot(end,-half,-.574)])
     if north:
-        # The 17 bridge carries a central planting/light well, seen from the tower.
+        # HY-BR-18: keep the centre opening and a supported stone tree bed
+        # at the southern approach. Side lanes remain continuous.
+        x,y,a,z=station(total*.545)
+        b.box('stone',x,y,z+.056,6.62,4.76,.56,a)
+        b.box('soil',x,y,z+.329,6.05,4.24,.146,a)
+        b.box('turf',x,y,z+.425,5.95,4.12,.098,a)
+        for side in (-1,1):
+            b.box('granite',x-side*2.236*sin(a),y+side*2.236*cos(a),z+.447,6.61,.316,.33,a)
+            b.box('granite',x+side*3.149*cos(a),y+side*3.149*sin(a),z+.447,.312,4.21,.33,a)
+            for k in range(3):
+                u=side*(2.104+k*.121)
+                b.box('wood',x-u*sin(a),y+u*cos(a),z+.656,4.7,.11,.085,a)
         for t in (.581,.701):
             x,y,a,z=station(t*total)
+            for side in (-1,1):
+                u=side*3.25
+                b.box('wall',x-u*sin(a),y+u*cos(a),(-4.16+z)/2-.28,1.12,.94,z+3.69,a)
             b.box('warm',x,y,z+.28,.3,7.27,.6,a)
             b.box('fin',x,y,z+1.07,.093,7.48,.091,a)
     if wid in WIRE_IDS:

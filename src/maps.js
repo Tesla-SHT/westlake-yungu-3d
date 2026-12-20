@@ -61,7 +61,7 @@ export function campusMap(bytes,floor,walker,visit) {
   const sheet=document.querySelector("#map-dialog");
   const field=document.querySelector(".map-frame");
   const sx=x=>(x-floor.left)*2, sz=z=>(z-floor.top)*2;
-  const locations=mapPlaces.filter(p=>!["bridge","library","south","lawn"].includes(p.id));
+  const locations=mapPlaces.filter(p=>!["bridge","library","south","lawn","library-north","library-terrace","college"].includes(p.id));
   for (const spot of locations) {
     const button=document.createElement("button");
     button.className="map-pin";

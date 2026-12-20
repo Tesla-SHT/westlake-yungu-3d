@@ -120,13 +120,26 @@ dd { margin:0; color:#4e6473; }
 .credits h3 { margin:0; font-size:14px; }
 .credits p, dialog small { font-size:12px; margin:5px 0; color:#536671; overflow-wrap:anywhere; }
 #map-dialog { width:min(94vw,calc(89dvh - 102px),810px); min-width:min(340px,94vw); }
-.map-frame { position:relative; width:100%; margin:0 0 9px; }
+.map-frame { container-type:inline-size; position:relative; width:100%; margin:0 0 9px; }
 #campus-map { border-radius:15px; width:100%; height:auto; display:block; cursor:crosshair; }
 .map-frame .north { top:2%; left:96%; font-size:13px; }
 .map-pin { position:absolute; display:flex; align-items:center; gap:3px; background:#16364dee; box-shadow:0 1px 5px #1024324a; color:white; padding:6px 9px; border-radius:23px; font-size:12px; white-space:nowrap; transform:translate(-50%,-96%); }
 .map-pin[data-spot="water"] { transform:translate(-95%,-96%); }
 .map-pin[data-spot="east-bridge"] { transform:translate(-12%,-96%); }
 .map-pin[data-spot="lattice"] { transform:translate(-85%,-90%); }
+.map-pin[data-spot="library-west"] { transform:translate(-75%,5%); }
+@container (max-width:490px) {
+  .map-frame .map-pin { font-size:10px; padding:4px 6px; }
+  .map-pin[data-spot="library-west"] { transform:translate(-130%,32%); }
+  .map-pin[data-spot="north-bridge"] { transform:translate(0,-75%); }
+  .map-pin[data-spot="college-lawn"] { transform:translate(-74%,-96%); }
+}
+@container (max-width:310px) {
+  .map-frame .map-pin { font-size:9px; padding:3px 4px; }
+  .map-pin[data-spot="library-west"] { transform:translate(-135%,34%); }
+  .map-pin[data-spot="reading"] { transform:translate(-64%,-112%); }
+  .map-pin[data-spot="hall"] { transform:translate(-41%,-96%); }
+}
 .map-pin:hover { background:#027596; }
 .map-pin::before { content:""; width:5px; height:5px; background:#95dcf1; border-radius:50%; }
 @media(max-width:1080px) {

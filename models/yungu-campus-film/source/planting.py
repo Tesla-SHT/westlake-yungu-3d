@@ -329,6 +329,15 @@ def build():
     plant_rows(rng)
     groves(rng)
     gardens(rng)
+    # Separate from the banks so the deck height, not ground grade, sets the roots.
+    from siteplan import BRIDGES
+    from math import sin
+    axis=BRIDGES['North · 17'][0]
+    for i in (-1,1):
+        t=.545+i*1.63/axis.length
+        point=axis.interpolate(t,normalized=True)
+        height=.109+1.18*sin(t*pi)**2+.455
+        scatter(ELM,AXIAL,(point.x,point.y,height),i*.82,.542)
     supports()
     if not WEB:greenbelt(rng)
     flush()

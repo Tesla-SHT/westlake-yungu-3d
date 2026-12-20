@@ -17,7 +17,21 @@ const category = new Uint8Array(count);
 const roof = new Float32Array(count).fill(-20);
 const nodes = openCampus("assets/campus.glb");
 
-function triangle(ax, az, ay, bx, bz, by, cx, cz, cy, layer, cap) {
+// A cell can store one surface. Under the north canopy choose the arrival
+// terrace. At the stair turn use the treads cut into the upper slab.
+function libraryLanding(i, j, height) {
+  const x = left + (i+.5)/cells;
+  const north = -top - (j+.5)/cells;
+  if (Math.abs(height-5.81)<.01) {
+    if (north<156.52) return x>=-100.28 && x<=-57;
+    return x>=-63.13 && (north<216.43 || (x>-56.1 && x< -49.3));
+  }
+  if (Math.abs(height-12.159)>.01 || x> -63.13) return false;
+  if (north<166.24) return true;
+  return x> -72.15 || (x> -81.54 && x< -74.28 && north<168.02);
+}
+
+function triangle(ax, az, ay, bx, bz, by, cx, cz, cy, layer, cap, podium) {
   const ux=bx-ax, uz=bz-az, vx=cx-ax, vz=cz-az;
   const det = ux*vz - uz*vx;
   if (Math.abs(det) < 0.003) return;
@@ -35,7 +49,14 @@ function triangle(ax, az, ay, bx, bz, by, cx, cz, cy, layer, cap) {
       if (u<-.00001 || v<-.00001 || u+v>1.00001) continue;
       const y=ay+u*(by-ay)+v*(cy-ay);
       const i=x+z*width;
-      if (floor && y>-3.09 && y<=cap && y>ground[i]) ground[i]=y;
+      // Layer zero is reserved for the solid tops of planters and plinths.
+      if (layer===0) {
+        blocked[i]=1;
+        continue;
+      }
+      if (floor && y>-3.09 && y<=cap && y>ground[i]) {
+        if (!podium || libraryLanding(x,z,y)) ground[i]=y;
+      }
       if (y>roof[i]) {
         roof[i]=y;
         category[i]=layer;
@@ -85,9 +106,25 @@ function isTerraceSurface(p, a, b, c) {
                           p[i+2]>=90.77 && p[i+2]<=95.51);
 }
 
+// Only horizontal treads in the five runs and the turning landing qualify.
+// Ignore the raised planting trays, canopy and trim in the same mesh.
+function libraryStep(p,a,b,c) {
+  const h=p[a+1];
+  if (h!==p[b+1] || h!==p[c+1] || h<.19 || h>12.16) return false;
+  const x=(p[a]+p[b]+p[c])/3;
+  const y=-(p[a+2]+p[b+2]+p[c+2])/3;
+  if (x>=-54.25 && x<=-42.35 && y>146.28 && y<169.8) return true;
+  if (h<5.82 && x>=-55.71 && x<=-49.69 && y>226.92 && y<247.12) return true;
+  if (x>=-121.29 && x<=-100.27 && y>=150.66 && y<=157.76) return true;
+  if (x>=-98.41 && x<=-75.73 && y>=152.39 && y<=155.85) return true;
+  return x>=-80.09 && x<=-75.73 && y>=155.83 && y<=162.41;
+}
+
 function draw(node, obstacles) {
   const {vertices: p, indices: faces, layer, index} = node;
   const bridge = layer===21;
+  const podium = node.name.startsWith("E12 · Podium");
+  const steps = node.name.startsWith("E12 · Stairs");
   const sportsHall = node.name.startsWith("J1 ·");
   // 1 meadow, 2 stone, 3 road, 4 roof, 5 water, 6 track, 7 bridge, 8 canopy.
   let kind = 4;
@@ -97,7 +134,7 @@ function draw(node, obstacles) {
   else if (index===136 || index===147) kind = 6;
   else if (bridge) kind = 7;
   else if (layer>=16 && layer<=20 || index===178) kind = 2;
-  const cap = kind===5 ? -10 : bridge ? 1.92 : index===66 ? 2.2
+  const cap = kind===5 ? -10 : bridge ? 1.92 : podium ? 12.16
             : index===50 ? .59 : kind===4 ? .26 : .30;
   if (obstacles && (node.min[1]>3 || node.max[1]<.31)) return;
   for (let k=0;k<faces.length;k+=3) {
@@ -109,8 +146,15 @@ function draw(node, obstacles) {
     const cx=(p[c]-left)*cells-.5, cz=(p[c+2]-top)*cells-.5;
     if (obstacles) wall(ax,az,ay,bx,bz,by,cx,cz,cy,bridge);
     else {
-      const ceiling = sportsHall && isTerraceSurface(p,a,b,c) ? terraceHeight+.01 : cap;
-      triangle(ax,az,ay,bx,bz,by,cx,cz,cy,kind,ceiling);
+      let ceiling=cap;
+      if (sportsHall && isTerraceSurface(p,a,b,c)) ceiling=terraceHeight+.01;
+      if (steps && libraryStep(p,a,b,c)) ceiling=12.16;
+      // Read planter rims from the exported geometry rather than keeping a
+      // second copy of each garden's footprint here. Rims are 376 mm high.
+      const rim=steps && (Math.abs(ay-6.186)<.002 || Math.abs(ay-12.536)<.002);
+      const sign=podium && Math.abs(ay-6.2395)<.002;
+      const obstacle=ay===by && ay===cy && (rim || sign);
+      triangle(ax,az,ay,bx,bz,by,cx,cz,cy,obstacle ? 0 : kind,ceiling,podium);
     }
   }
 }
@@ -134,6 +178,20 @@ for (const node of nodes) {
     }
   }
 }
+
+// Stop at glazing and the side of the north canopy.
+// Their walls are above the ground-level wall probes.
+function blockArea(x0,y0,x1,y1) {
+  const begin=Math.ceil((x0-left)*cells-.5);
+  const end=Math.ceil((x1-left)*cells-.5);
+  for (let row=Math.ceil((-y1-top)*cells-.5); row<(-y0-top)*cells-.5; row++) {
+    blocked.fill(1,row*width+begin,row*width+end);
+  }
+}
+blockArea(-63.16,175.24,-62.66,201.92);
+blockArea(-81.66,168.02,-74.15,168.52);
+blockArea(-56.4,226.96,-55.73,246.99);
+blockArea(-49.66,226.96,-49.04,246.99);
 
 // The podium slab continues under the two enclosed courts. Cut out the
 // courts up to the external faces of the glazing.

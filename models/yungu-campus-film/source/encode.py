@@ -27,7 +27,7 @@ CREDIT = ('© OpenStreetMap contributors · https://www.openstreetmap.org/copyri
           'Contains modified Copernicus Sentinel data 2026. Terrain from Mapzen and Tilezen. '
           'Yungu Campus Film · CC BY-SA 4.0. Bridge, bank and roof references: SH0526313 / '
           'WestlakeHive iter20 (https://github.com/westlakehive/open-campus-3d/pull/1), '
-          'woxing2023/westlake-yungu. Independent 3D reconstruction with estimated dimensions.')
+          'woxing2023/westlake-yungu v0.7.0 (V37.1 / V44, https://github.com/woxing2023/westlake-yungu/commit/c3b0672c824769abfa2e5c8dc9f32a1828d6ef5b). Independent 3D reconstruction with estimated dimensions.')
 RECIPE = '2026-12-19.2'
 
 

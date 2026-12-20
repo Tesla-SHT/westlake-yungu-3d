@@ -2,9 +2,18 @@
 
 这是一个非官方的西湖大学云谷校区三维作品。建筑、材质、陈设、人物活动、冬季天气和夜景都含视觉推估。学校没有提供本项目的竣工模型或测绘验收。片中的室内段使用独立搭建的场景。
 
-## 2026 年 12 月水环与建筑校核
+## 图书中心、书院和北中轴桥的建模依据
 
-参考 SH0526313 与 WestlakeHive 贡献的 [云谷模型 PR #1](https://github.com/westlakehive/open-campus-3d/pull/1)，采用 [aadc248 · iter20 分件与校核记录](https://github.com/westlakehive/open-campus-3d/tree/aadc24829799269b139406a81b1f11ea68a99c38/models/yungu-campus/source) 中的形体信息。上游部分建筑改编自 [woxing2023 / westlake-yungu v0.6.0](https://github.com/woxing2023/westlake-yungu)。模型与本次重建按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 署名和共享。上游脚本采用 MIT 许可。本次保留本地坐标与道路端点，按参考轮廓重新生成几何，未并入上游脚本或网格。
+本项目直接参考 [woxing2023 / westlake-yungu v0.7.0 · V37.1 与 V44](https://github.com/woxing2023/westlake-yungu/commit/c3b0672c824769abfa2e5c8dc9f32a1828d6ef5b) 的公开结构数据、现场校核记录和[模型对照说明](https://github.com/woxing2023/westlake-yungu/blob/c3b0672c824769abfa2e5c8dc9f32a1828d6ef5b/docs/V37.1_VS_V44_COMPARISON.md)。V37.1 的局部观察经 V44 的数据和记录引用。下列构件按本项目的坐标、地面和建筑重建，沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。未分发上游照片、原生网格或程序。
+
+- [E12 外梯](https://github.com/woxing2023/westlake-yungu/blob/c3b0672c824769abfa2e5c8dc9f32a1828d6ef5b/v44/master/steps.json)参考分跑与转向关系。[总图](https://github.com/woxing2023/westlake-yungu/blob/c3b0672c824769abfa2e5c8dc9f32a1828d6ef5b/v44/master/campus.json)给出西南、东南、北侧宽度约 7.08、11.90、6.02 米。模型沿用本地平台标高 5.81、12.159 米，外梯分别设 40、41、40 级，西侧贴墙窄梯转向上层。休息段、门洞和顶棚尺寸含推估，通行范围止于玻璃门。按[三线检查方法](https://github.com/woxing2023/westlake-yungu/blob/c3b0672c824769abfa2e5c8dc9f32a1828d6ef5b/v44/checks/V44/library.json)验证网页版行走。
+- H3 与 H4 前坪取 [V44-H34-GRASS 和石框](https://github.com/woxing2023/westlake-yungu/blob/c3b0672c824769abfa2e5c8dc9f32a1828d6ef5b/v44/master/campus.json)的相对边界，约 20.07 × 4.72 米，以 H3 西南角配准。草坪单独开孔，坐缘与停车位置按本地庭院布置。
+- 北中轴双汊桥参考 [HY-BR-18](https://github.com/woxing2023/westlake-yungu/blob/c3b0672c824769abfa2e5c8dc9f32a1828d6ef5b/v44/master/crossings44.json) 中的桥南树池与支承关系。桥面开口、桥台、树木和栏杆依据本地河道布置。保留东侧曲桥走向。南侧两桥采用各自的设计纵断面作为参考，[设计升幅、桥头高差](https://github.com/woxing2023/westlake-yungu/blob/c3b0672c824769abfa2e5c8dc9f32a1828d6ef5b/v44/master/bridges.json)与生成脚本采用的相对水位分开处理。
+- 三维场景使用米制局部坐标。设计资料、航拍观察和重建参数均不具备竣工测量精度。
+
+## 水环与建筑参考
+
+参考 SH0526313 与 WestlakeHive 贡献的 [云谷模型 PR #1](https://github.com/westlakehive/open-campus-3d/pull/1)，采用 [aadc248 · iter20 分件与校核记录](https://github.com/westlakehive/open-campus-3d/tree/aadc24829799269b139406a81b1f11ea68a99c38/models/yungu-campus/source) 中的形体信息。上述 WestlakeHive 分件中的部分建筑改编自 [woxing2023 / westlake-yungu v0.6.0](https://github.com/woxing2023/westlake-yungu)。模型与本次重建按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 署名和共享。上游脚本采用 MIT 许可。本次保留本地坐标与道路端点，按参考轮廓重新生成几何，未并入上游脚本或网格。
 
 - 对照[《西湖大学建设工程水土保持方案（变更）报告书》附图 4、6-3、6-4](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web1838/site/attach/0/fcb9608bd1e2425e8666287dfb0457da.pdf#page=187)、上游 06 和 07 号桥与[航拍 6–11 秒](https://youtu.be/1m0MSogWywU?t=6)，重建师生服务中心前东桥和行政楼前西桥。模型桥面相对路端分别抬高 1.30 米和 1.08 米。桥长沿用本地路网，支点按本地河岸布置。开孔、栏杆、绿化和救生圈参照画面估算。
 - 对照上游行政楼和师生服务中心的网格包络，将两处穹顶最高点从约 29.2 米调至约 23.9 米。重做分层金属檐、玻璃带与屋面绿化，并细化学术交流中心的幕墙、屋顶分区和设备遮棚。

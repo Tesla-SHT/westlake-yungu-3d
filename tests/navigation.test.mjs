@@ -137,3 +137,63 @@ test("Lattice ribs leave a clear walking lane between the two banks",()=>{
     assert.ok(Math.abs(p.x+268)<.02);
   }
 });
+
+function walkTo(p,x,north) {
+  floor.move(p,x-p.x,-north-p.z);
+  assert.ok(Math.hypot(p.x-x,p.z+north)<.02,
+    `Stopped at ${p.x},${-p.z} before ${x},${north}`);
+}
+
+test("All three library approaches support three lanes in both directions",()=>{
+  for (const offset of [-1,0,1]) {
+    for (const [x,y,endX,endY] of [
+      // Use the open lanes on both sides of the freestanding name wall.
+      [-48.3+2*offset,144,-48.3+2*offset,171],
+      [-52.7+offset,249,-52.7+offset,225],
+      [-123,154.12+offset,-99,154.12+offset]
+    ]) {
+      const p=floor.closest(x,-y);
+      const start=p.elevation;
+      walkTo(p,endX,endY);
+      assert.ok(Math.abs(p.elevation-5.81)<.07);
+      walkTo(p,x,y);
+      assert.equal(p.elevation,start);
+    }
+  }
+});
+
+test("The door is reachable from both the open and the covered library stairs",()=>{
+  for (const path of [
+    [[-49.75,144],[-49.75,182.5],[-61.5,182.5],[-61.5,188]],
+    [[-52.7,249],[-52.7,207.25],[-61.5,207.25],[-61.5,188]]
+  ]) {
+    const p=floor.closest(path[0][0],-path[0][1]);
+    for (const [x,y] of path) walkTo(p,x,y);
+    assert.ok(Math.abs(p.elevation-5.81)<.07);
+    for (const [x,y] of path.reverse()) walkTo(p,x,y);
+  }
+  assert.equal(floor.sample(-54,-203),null);
+});
+
+test("The west staircase turns onto level three and stops at the recessed doors",()=>{
+  const p=floor.closest(-123,-154.12);
+  walkTo(p,-77.91,154.12);
+  assert.ok(Math.abs(p.elevation-10.043)<.07);
+  walkTo(p,-77.91,167.24);
+  assert.ok(Math.abs(p.elevation-12.159)<.07);
+  floor.move(p,0,-4);
+  assert.ok(-p.z<168.02);
+  walkTo(p,-77.91,154.12);
+  walkTo(p,-123,154.12);
+});
+
+test("The north bridge keeps both side lanes clear of the central opening",()=>{
+  for(const x of [-12,3]){
+    const p=floor.closest(x,-250);
+    walkTo(p,x,380);
+    walkTo(p,x,250);
+  }
+  const p=floor.closest(-5,-303);
+  floor.move(p,0,-43);
+  assert.ok(-p.z<321);
+});

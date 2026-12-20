@@ -7,7 +7,7 @@
         18.0,
         1.73
       ],
-      "sha256": "89e3a724e15ef274ea2ecd7ff6fcacf12a8a083312babd2653ac8770ceaa76df",
+      "sha256": "251d7b69c60754959356d54bcce87816ac2aaa4e765cf15797c1a9b1f029e0ea",
       "width": 5760,
       "height": 2880
     },
@@ -18,7 +18,7 @@
         18.0,
         1.73
       ],
-      "sha256": "0754ece05a7f1bd92dd78bac46bd4a8cc08db402e1cd2e963efeeb250e5c2167",
+      "sha256": "a877b8485f62f56f7434d25e4eef644277819c736d29e27431494ae74757b174",
       "width": 5760,
       "height": 2880
     },
@@ -29,7 +29,7 @@
         18.0,
         1.73
       ],
-      "sha256": "1443c83cceec336bb7c7992198fa1b83aec8c716c78cc90940a7e8ed9dae68bd",
+      "sha256": "a7d3d178071b82708e9de7ee1856e40b95aa4e1eda444fa28cafdb7311a7981f",
       "width": 5760,
       "height": 2880
     }
@@ -42,7 +42,7 @@
         -8.0,
         1.77
       ],
-      "sha256": "f4fc048b37d7d8bf740b41f1276c574f4570003d5b986569d4b543626c0b62ea",
+      "sha256": "4b6a861ed8e6f4d41ef62538f65888e92e4f012527b5b06bce732ebaf63e8357",
       "width": 5760,
       "height": 2880
     },
@@ -53,7 +53,7 @@
         -8.0,
         1.77
       ],
-      "sha256": "192b9b2784d3b4d31a1288ab64b1ce63fb7ca4fa19cdb25c464a888ba22aaf91",
+      "sha256": "18ca78f8bde6340a73ebfb89519b329fb63a8c501c27174a14565b0bcccd55ab",
       "width": 5760,
       "height": 2880
     },
@@ -64,7 +64,7 @@
         -8.0,
         1.77
       ],
-      "sha256": "07ac1d22d9e217ee97ef9385866b8b66c2550899acbbeb5b7ba55b4cc4adfee4",
+      "sha256": "1594bd189883fa3f8f8e249ed5253de4679518922fd8b1485c37f17c9eb671d5",
       "width": 5760,
       "height": 2880
     }
@@ -77,7 +77,7 @@
         -246.0,
         1.89
       ],
-      "sha256": "95c04adfb97118c3d6cdc1d472029de7cad0b00cb07facdc636961e9369f28a0",
+      "sha256": "f1dd1670f25c06682adc3436f727dae2b1fd05c0efe3e389c905bed9265700f4",
       "width": 5760,
       "height": 2880
     },
@@ -88,7 +88,7 @@
         -246.0,
         1.89
       ],
-      "sha256": "5fd43721a1a506c2e0be8c6965461c8fc910d8c5ea9c00fbf5553907d71deae7",
+      "sha256": "2a5489e2a9384bd49c92985383281c3943fee1eaa2e9e493bfeefaec28f07a0e",
       "width": 5760,
       "height": 2880
     },
@@ -99,7 +99,7 @@
         -246.0,
         1.89
       ],
-      "sha256": "5161afb492495fef807a66cb78e7a1269ee43c25a2d66fef72a5fffa56bc122b",
+      "sha256": "9d84cb26069b05538c500de0fc541f444f591a41e27f6f7da961a7369d3c02bf",
       "width": 5760,
       "height": 2880
     }
@@ -112,7 +112,7 @@
         -525.6,
         1.69
       ],
-      "sha256": "86a2665a9225136f3ab52044aec4c19ee1efe368ee48655f9ced093c3de60aa0",
+      "sha256": "4ade5519e4038bcfc2e6c802c47ae0a039c8e0b742be11a85b541cce173beb30",
       "width": 5760,
       "height": 2880
     },
@@ -123,7 +123,7 @@
         -525.6,
         1.69
       ],
-      "sha256": "03638e10bd021114f70119e0487f563e5bdc8c32d2603771e35d278eed032104",
+      "sha256": "e6c05da8cfff6c894c23d88590ce9e976a3b93f8e74148e4881dd5550ec18a7d",
       "width": 5760,
       "height": 2880
     },
@@ -134,7 +134,7 @@
         -525.6,
         1.69
       ],
-      "sha256": "38a769ded023493aecc2d4889d4d02e4514e1498a3896b9d634fc532fd8e97db",
+      "sha256": "0ed2d67240b262a5c92e661740fed9dafd4b26360aca27ff51a65219447f6fcf",
       "width": 5760,
       "height": 2880
     }
@@ -147,7 +147,7 @@
         -39.5,
         1.77
       ],
-      "sha256": "d573a174368bda02a83e8479e29fab6e1cc62fccbdeec8ef5d326c4cebb00e95",
+      "sha256": "661fbfbe3bd8c6eb7fa67035830e677ae50f30d590be7e3e10c73f809eb34895",
       "width": 5760,
       "height": 2880
     },
@@ -158,7 +158,7 @@
         -39.5,
         1.77
       ],
-      "sha256": "80eedb0023f1902be1e5ab07bfb733c711a00202994eef5c87efea1a00d5a102",
+      "sha256": "3b2c14f49f4ff6afae76c30292a91fe14391f72b9b41baba0c4abb1ff36e9c61",
       "width": 5760,
       "height": 2880
     },
@@ -169,7 +169,7 @@
         -39.5,
         1.77
       ],
-      "sha256": "61868000fa383c5e38c23f7595d7102e6da0847c7aabe28490890043ccc1b45d",
+      "sha256": "edd2eef97a37877200380747f2adfe84f06adf08051a27290e8629034c4777b6",
       "width": 5760,
       "height": 2880
     }
@@ -182,7 +182,7 @@
         -275.0,
         237.0
       ],
-      "sha256": "74e1c3c9f4eb311e6b9531c3cbfd7355f88d76403d6c15ddeea13a2c58f7fe3b",
+      "sha256": "df3061dd31e2701df45448a446c958f504df150f532f3352151c3b6ae69c3835",
       "width": 5760,
       "height": 2880
     },
@@ -193,7 +193,7 @@
         -275.0,
         237.0
       ],
-      "sha256": "d25692cd4a358a0eb961dcfdede12554bd9a9fcc921bc1cdf8707fa604de7f44",
+      "sha256": "5d58bb69e017e3bb553f169a93790c553d2bb16c4502dd30f9d8e026b90d9d1d",
       "width": 5760,
       "height": 2880
     },
@@ -204,7 +204,7 @@
         -275.0,
         237.0
       ],
-      "sha256": "a8aeb05d1e4b7393566bb77ebc9ac38d3d98a09c1f755de33c5a53e331639521",
+      "sha256": "42a3d10b80cca78508da014d85b7dd233c1ae514f788e8e40148b270074f7b3e",
       "width": 5760,
       "height": 2880
     }
@@ -217,7 +217,7 @@
         -316.0,
         -0.75
       ],
-      "sha256": "e7124906c027239b87e3a3dda5f418b056559dac9ca453272b32d5db841eabba",
+      "sha256": "dd8ed7c57733bda63a1d49dca4fdaeea8bcf372462b6b47b7eaa292f316fccb2",
       "width": 5760,
       "height": 2880
     },
@@ -228,7 +228,7 @@
         -316.0,
         -0.75
       ],
-      "sha256": "910d8731f2e26bb10dd8d43f4d41366a494a5df85fae7ffd47333def6de71d52",
+      "sha256": "9239738d8a2b074d78f137a0c6fbb7efd50de75121882236dff29d211b205d7b",
       "width": 5760,
       "height": 2880
     },
@@ -239,7 +239,7 @@
         -316.0,
         -0.75
       ],
-      "sha256": "01f37bab4ba8457a8ba22d495d1fd33299ab0d3a51365ec3607c8c2a368fb38d",
+      "sha256": "056b613f7f1143fe577355c11372236ba355f354e3662d808bdb15914cf7b478",
       "width": 5760,
       "height": 2880
     }

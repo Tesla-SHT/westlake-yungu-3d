@@ -33,7 +33,7 @@ BASE_CLASSES = {'16', '17', '18', '19', '20'}
 CREDIT = ('© OpenStreetMap contributors · https://www.openstreetmap.org/copyright · ODbL 1.0. '
           'Yungu Campus Film · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · '
           'Rebuilt bridge profiles, waterfront and roofs with reference to SH0526313 / WestlakeHive '
-          '(iter20, https://github.com/westlakehive/open-campus-3d/pull/1) and woxing2023/westlake-yungu.')
+          '(iter20, https://github.com/westlakehive/open-campus-3d/pull/1) and woxing2023/westlake-yungu v0.7.0 (V37.1 / V44, https://github.com/woxing2023/westlake-yungu/commit/c3b0672c824769abfa2e5c8dc9f32a1828d6ef5b).')
 # Local Blender XYZ to glTF Y-up.
 BASIS = np.array([[1.,0.,0.],[0.,0.,1.],[0.,-1.,0.]], dtype=np.float32)
 
