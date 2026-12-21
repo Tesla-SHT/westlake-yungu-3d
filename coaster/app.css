@@ -1,0 +1,263 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101c24;
+  color: white;
+  font:
+    600 14px system-ui,
+    sans-serif;
+  user-select: none;
+  overflow: hidden;
+  touch-action: none;
+}
+canvas,
+#load {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#hud {
+  pointer-events: none;
+}
+header {
+  position: fixed;
+  top: max(21px, env(safe-area-inset-top));
+  left: 2.4%;
+  right: 2.4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  gap: 6px;
+}
+nav {
+  background: #081420ce;
+  backdrop-filter: blur(16px);
+  border: 1px solid #ffffff30;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  pointer-events: auto;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  border-radius: 20px;
+  padding: 9px 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover {
+  background: #ffffff24;
+}
+button[aria-pressed='true'],
+button:active {
+  background: #cafa52;
+  color: #0e1d22;
+}
+#view {
+  cursor: grab;
+  touch-action: none;
+}
+#view:active {
+  cursor: grabbing;
+}
+#motion {
+  position: fixed;
+  bottom: max(4.7%, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+}
+kbd {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 4px;
+  font: 500 12px system-ui;
+  border: 1px solid;
+  border-radius: 4px;
+  opacity: 0.72;
+}
+.campus {
+  color: white;
+  font-size: 13px;
+  text-decoration: none;
+  pointer-events: auto;
+  padding: 13px 18px;
+  background: #081420ce;
+  border: 1px solid #ffffff30;
+  border-radius: 24px;
+}
+.campus:hover,
+#retry {
+  background: #cafa52;
+  color: #0e1d22;
+}
+#load {
+  background:
+    linear-gradient(0deg, #040d1eeb, transparent 68%),
+    #101c24 url('./preview.jpg') center / cover;
+  display: flex;
+  align-items: flex-end;
+  padding: 7vh 7vw;
+  padding-bottom: max(7vh, env(safe-area-inset-bottom));
+}
+.loading-copy {
+  max-width: 100%;
+  text-shadow: 0 2px 12px #051121;
+}
+.loading-copy span {
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+h1 {
+  margin: 6px 0 14px;
+  font-size: clamp(34px, 5vw, 72px);
+  letter-spacing: 0.02em;
+  line-height: 1.16;
+}
+progress {
+  display: block;
+  width: min(72vw, 356px);
+  height: 9px;
+  accent-color: #cafa52;
+}
+#status {
+  font-size: 13px;
+  font-weight: 500;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 950px), (pointer: coarse) {
+  .campus {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+  kbd {
+    display: none;
+  }
+  #motion {
+    bottom: max(22px, env(safe-area-inset-bottom));
+  }
+  #motion button {
+    font-size: 15px;
+    padding: 10px 20px;
+  }
+  header {
+    top: max(10px, env(safe-area-inset-top));
+  }
+  button {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 550px) {
+  header {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+#itinerary {
+  color: #fff;
+  background: #0d202b;
+  width: min(940px, 96vw, calc(84vh + 330px));
+  max-height: 94dvh;
+  border: 1px solid #ffffff30;
+  padding: 18px;
+  border-radius: 22px;
+}
+#itinerary::backdrop {
+  background: #071622b3;
+  backdrop-filter: blur(7px);
+}
+.itinerary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.itinerary-top h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.itinerary-top button {
+  background: #ffffff1c;
+}
+.route-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 226px;
+  gap: 14px;
+}
+.route-body canvas {
+  position: static;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.stop-list {
+  display: grid;
+  grid-auto-rows: minmax(32px, 1fr);
+  overflow-y: auto;
+  height: 0;
+  min-height: 100%;
+  touch-action: pan-y;
+}
+.stop-list button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 4px 9px;
+  border-radius: 9px;
+}
+.stop-list small {
+  opacity: 0.68;
+  font: 12px monospace;
+}
+.stop-list button[aria-current] {
+  background: #cafa52;
+  color: #0b2634;
+}
+@media (max-width: 690px), (max-height: 525px) and (orientation: portrait) {
+  #itinerary {
+    width: min(96vw, 55dvh);
+    padding: 10px;
+  }
+  .route-body {
+    display: block;
+  }
+  .stop-list {
+    grid-auto-rows: 44px;
+    height: 25dvh;
+    min-height: 0;
+  }
+  .itinerary-top h2 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 440px) {
+  #settings button {
+    padding: 7px 8px;
+  }
+}
+
+@media (max-width: 340px) {
+  #settings button {
+    padding-inline: 6px;
+  }
+}
+@media (max-height: 480px) {
+  #load {
+    padding-block: 24px;
+  }
+  #status {
+    margin-bottom: 0;
+  }
+}

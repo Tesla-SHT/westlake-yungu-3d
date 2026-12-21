@@ -270,5 +270,6 @@ export async function setupWorld(canvas, progress) {
   resize();
   setWeather("day");
   progress(.94);
-  return {draw,detail,exportTake,setWeather,resize,view,pose,photograph,pano,prepareWalkingView,actors:()=>hasActors};
+  return {scene,camera,renderer,kit,flakes,points,reflections,
+    draw,detail,exportTake,setWeather,resize,view,pose,photograph,pano,prepareWalkingView,actors:()=>hasActors};
 }

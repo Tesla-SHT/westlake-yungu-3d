@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <base href="../">
+    <title>云谷过山车 · 西湖大学的四季</title>
+    <meta name="description" content="从南门发车，坐上虚拟过山车，沿 4.32 公里轨道穿过西湖大学云谷校区的四季。">
+    <meta name="theme-color" content="#0d1927">
+    <meta property="og:title" content="两分钟，坐过山车穿越西湖大学的四季">
+    <meta property="og:description" content="从南门直接上车，沿 4.32 公里的虚拟轨道环游云谷。可前进、后退，拖动环视。非官方 3D 创作。">
+    <meta property="og:image" content="https://tesla-sht.github.io/westlake-yungu-3d/coaster/preview.jpg">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="coaster/app.css">
+    <script src="coaster/app.js" defer></script>
+  </head>
+  <body>
+    <canvas id="view" aria-label="云谷过山车，拖动画面环视"></canvas>
+    <canvas id="hud" aria-hidden="true"></canvas>
+    <header hidden>
+      <a class="campus" href="./">返回校园漫游</a>
+      <nav id="settings" aria-label="过山车控制">
+        <button id="route">路线</button>
+        <button id="light">四季</button>
+        <button id="camera">视角</button>
+        <button id="sound" aria-pressed="false">开声音</button>
+        <button id="reset">重来</button>
+      </nav>
+    </header>
+    <nav id="motion" hidden aria-label="行驶方向">
+      <button id="reverse" aria-pressed="false" aria-keyshortcuts="S ArrowDown">后退<kbd>S</kbd></button>
+      <button id="pause" aria-keyshortcuts="Space P">暂停</button>
+      <button id="forward" aria-pressed="true" aria-keyshortcuts="W ArrowUp">前进<kbd>W</kbd></button>
+    </nav>
+    <section id="load" aria-live="polite">
+      <div class="loading-copy">
+        <span>西湖大学 · 云谷校区</span>
+        <h1>云谷过山车</h1>
+        <progress max="100" value="0" aria-label="载入进度"></progress>
+        <p id="status">正在载入校园，完成后自动发车。拖动画面可环视。</p>
+        <button id="retry" hidden>重新加载</button>
+      </div>
+    </section>
+  </body>
+</html>

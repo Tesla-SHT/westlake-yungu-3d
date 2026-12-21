@@ -8,6 +8,14 @@
 
 [校园画廊](#校园画廊) · [操作指南](docs/walk.md) · [下载离线版和 Blender 工程](#选择下载内容) · [建模流程](models/yungu-campus-film/)
 
+## [坐过山车，穿越云谷四季 →](https://tesla-sht.github.io/westlake-yungu-3d/coaster/)
+
+从南门发车，沿 4.32 公里的虚拟轨道环游西湖大学。载入后直接坐在第一排，沿途光照和天气随位置变化。点「前进」「后退」切换行驶方向，点「暂停」可停车看风景。拖动画面环视，双击回正，点「视角」切换镜头。「路线」可直达 18 个地点。手机建议横屏，首次载入需要下载校园模型。这是非官方的虚拟体验。
+
+键盘可用 W / S 或 ↑ / ↓ 前进、后退，A / D 或 ← / → 转头，P 暂停或继续，C 切换镜头，M 打开路线，R 重新发车。页面默认静音，点「开声音」收听配乐。后退时只保留环境声，恢复前进时音乐会跟上当前位置。
+
+网页入口在 [coaster/](coaster/)，源码在 [src/coaster/](src/coaster/)，和原漫游共用场景与资源。`npm run build` 同时构建两种体验，`npm start` 后访问 `/coaster/` 即可本地预览。配乐《云谷生长》使用 [Versilian Studios VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) 的 CC0 乐器采样，`sync.json` 记录发车后的帧率和逐帧里程，供前进、后退和跳站时同步画面与配乐。
+
 ## 校园画廊
 
 <table>

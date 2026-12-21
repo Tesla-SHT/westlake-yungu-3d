@@ -3,7 +3,7 @@ import { mapPlaces } from "./places.js";
 const fills=["#e1e3d9","#d0dfbf","#f9f6ec","#e7e5de","#fffdfa","#93bccc","#dda08a","#fefbf3","#8cb49b",
              "#c5cbc4","#adbf9f","#d1d2c9","#bec3bb","#989e99","#7ea4b5","#bd8b79","#e4e3db","#7aa28b"];
 
-function makeAtlas(bytes) {
+export function makeAtlas(bytes) {
   const header=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   const raster=document.createElement("canvas");
   raster.width=header.getInt32(0,true);

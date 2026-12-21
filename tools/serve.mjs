@@ -19,7 +19,14 @@ const server=createServer(async(req,res)=>{
   try {
     name=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);
     if (name==="/") name="/index.html";
-    if (!["/index.html","/app.css","/app.js"].includes(name) && !name.startsWith("/assets/")) return fail(404);
+    if (name==="/coaster") {
+      res.writeHead(301,{Location:"/coaster/"});
+      return res.end();
+    }
+    if (name==="/coaster/") name="/coaster/index.html";
+    const pages=["/index.html","/app.css","/app.js","/coaster/index.html",
+      "/coaster/app.css","/coaster/app.js","/coaster/score.mp3","/coaster/preview.jpg"];
+    if (!pages.includes(name) && !name.startsWith("/assets/")) return fail(404);
     const file=await realpath(resolve(root,"."+name));
     if (!file.startsWith(root+sep)) return fail(403);
     if (name.startsWith("/assets/") && !file.startsWith(root+sep+"assets"+sep)) return fail(403);
