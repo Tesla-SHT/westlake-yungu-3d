@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
-import { basis, length, up } from './route.js'
+import { up } from './route.js'
 
 const point = (...args) => new T.Vector3(...args)
 function enamel(color, highlight = 0x575857) {
@@ -16,14 +16,13 @@ const amber = new T.MeshBasicMaterial({ color: 0xffcd6b })
 const LED = new T.MeshBasicMaterial({ color: 0xe0ffff })
 const rubber = enamel(0x121821, 0x24262f)
 
-const jointCount = Math.ceil(length / 1.28)
+const column = enamel(0x365268)
 const supportInterval = 19
 
-export function buildTrack(group) {
-  const column = enamel(0x365268)
+export function buildTrack(group, { basis, length }) {
   const dummy = new T.Object3D()
   const tube = new T.CylinderGeometry(1, 1, 1, 10)
-  const count = jointCount
+  const count = Math.ceil(length / 1.28)
   function assemble(mesh, matrix) {
     mesh.setMatrixAt(mesh.count++, matrix)
   }
@@ -135,8 +134,13 @@ export function train() {
       const z = k * 0.93
       part(new T.CylinderGeometry(0.16, 0.16, 0.23, 20), rubber, side * 0.95, 0.238, z).rotation.z =
         Math.PI / 2
-      part(new T.CylinderGeometry(0.105, 0.105, 0.24, 20), chrome, side * 0.95, 0.238, z).rotation.z =
-        Math.PI / 2
+      part(
+        new T.CylinderGeometry(0.105, 0.105, 0.24, 20),
+        chrome,
+        side * 0.95,
+        0.238,
+        z,
+      ).rotation.z = Math.PI / 2
     }
   }
   rod(

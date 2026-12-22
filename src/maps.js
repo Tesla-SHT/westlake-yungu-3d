@@ -1,4 +1,4 @@
-import { mapPlaces } from "./places.js";
+import { mapPlaces, places } from "./places.js";
 
 const fills=["#e1e3d9","#d0dfbf","#f9f6ec","#e7e5de","#fffdfa","#93bccc","#dda08a","#fefbf3","#8cb49b",
              "#c5cbc4","#adbf9f","#d1d2c9","#bec3bb","#989e99","#7ea4b5","#bd8b79","#e4e3db","#7aa28b"];
@@ -21,6 +21,15 @@ export function makeAtlas(bytes) {
   }
   ctx.putImageData(image,0,0);
   return raster;
+}
+
+// Convert CSS pixels to the same east/south metres used by both viewers.
+export function mapPoint(event, floor) {
+  const bounds = event.currentTarget.getBoundingClientRect();
+  return {
+    x: floor.left + (event.clientX - bounds.left) / bounds.width * (floor.right - floor.left),
+    z: floor.top + (event.clientY - bounds.top) / bounds.height * (floor.bottom - floor.top)
+  };
 }
 
 function indicator(ctx,x,y,angle,s) {
@@ -61,28 +70,60 @@ export function campusMap(bytes,floor,walker,visit) {
   const sheet=document.querySelector("#map-dialog");
   const field=document.querySelector(".map-frame");
   const sx=x=>(x-floor.left)*2, sz=z=>(z-floor.top)*2;
-  const locations=mapPlaces.filter(p=>!["bridge","library","south","lawn","library-north","library-terrace","college"].includes(p.id));
-  for (const spot of locations) {
-    const button=document.createElement("button");
-    button.className="map-pin";
-    button.dataset.spot=spot.id;
-    button.textContent=spot.name;
-    button.style.left=(sx(spot.pin?.[0]??spot.x)/chart.width*100)+"%";
-    button.style.top=(sz(spot.pin?.[1]??spot.z)/chart.height*100)+"%";
-    button.addEventListener("click",()=>{
-      sheet.close();
-      visit(spot);
-    });
-    field.appendChild(button);
+  const list=document.querySelector("#map-list");
+  const search=document.querySelector("#map-search");
+  const empty=document.querySelector("#map-empty");
+  const destinations=[...mapPlaces, places.at(-1)];
+  // Where entrances share one footprint, keep a single label on the map.
+  // The list retains each landing, including the upper library terrace.
+  const listOnly=new Set(["bridge","beacon","south","lawn","library-north","library-terrace","college","overview"]);
+
+  function go(spot) {
+    sheet.close();
+    visit(spot);
   }
+  for (const spot of destinations) {
+    const row=document.createElement("button");
+    row.dataset.spot=spot.id;
+    row.textContent=spot.id==="beacon" ? "图书中心远景" : spot.name;
+    row.addEventListener("click",()=>go(spot));
+    list.append(row);
+    if (listOnly.has(spot.id)) continue;
+    const pin=document.createElement("button");
+    pin.className="map-pin";
+    pin.dataset.spot=spot.id;
+    pin.textContent=spot.id==="library" ? "图书中心" : spot.name;
+    const [x,z]=spot.id==="library" ? [-74,-183] : spot.pin ?? [spot.x,spot.z];
+    pin.style.left=(sx(x)/chart.width*100)+"%";
+    pin.style.top=(sz(z)/chart.height*100)+"%";
+    pin.addEventListener("click",()=>go(spot));
+    field.appendChild(pin);
+    row.onpointerenter=row.onfocus=()=>pin.classList.add("highlight");
+    row.onpointerleave=row.onblur=()=>pin.classList.remove("highlight");
+  }
+
+  function filterList() {
+    const query=search.value.trim();
+    let count=0;
+    for (const row of list.children) {
+      row.hidden=!row.textContent.includes(query);
+      if (!row.hidden) count++;
+    }
+    empty.hidden=count>0;
+    list.scrollTop=0;
+  }
+  search.addEventListener("input",filterList);
+  search.addEventListener("keydown",event=>{
+    if (event.key!=="Enter" || event.isComposing) return;
+    // Closing restores focus to the opener. Consume Enter before it clicks it again.
+    event.preventDefault();
+    list.querySelector("button:not([hidden])")?.click();
+  });
   big.width=chart.width;
   big.height=chart.height;
   big.addEventListener("click",e=>{
-    const r=big.getBoundingClientRect();
-    const x=floor.left+(e.clientX-r.x)/r.width*chart.width*.5;
-    const z=floor.top+(e.clientY-r.y)/r.height*chart.height*.5;
-    sheet.close();
-    visit({x,z,bearing:walker.yaw*180/Math.PI,pitch:4,fov:54});
+    const {x,z}=mapPoint(e,floor);
+    go({x,z,bearing:walker.yaw*180/Math.PI,pitch:4,fov:54});
   });
   const context=mini.getContext("2d");
   const mapContext=big.getContext("2d");
@@ -113,7 +154,17 @@ export function campusMap(bytes,floor,walker,visit) {
     }
   }
   document.querySelector("#map-open").addEventListener("click",()=>{
+    if (document.pointerLockElement) document.exitPointerLock();
+    search.value="";
+    filterList();
+    const current=walker.place.id;
+    for (const row of list.children) {
+      if (row.dataset.spot===current) row.setAttribute("aria-current","location");
+      else row.removeAttribute("aria-current");
+    }
+    for (const pin of field.querySelectorAll(".highlight")) pin.classList.remove("highlight");
     sheet.showModal();
+    list.querySelector("[aria-current]")?.scrollIntoView({block:"nearest"});
     draw();
   });
   return draw;

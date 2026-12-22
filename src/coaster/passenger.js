@@ -1,9 +1,9 @@
 import * as T from 'three'
-import { length, at, basis, section, up } from './route.js'
+import { up } from './route.js'
 
 // Compute the view from the rail, so the live ride and film take the same
 // turn even at different rendering rates. The camera stays in the front seat.
-function viewAt(s) {
+function viewAt({ length, at, basis, section }, s) {
   const { p, normal, forward } = basis(s)
   const eye = p.clone().addScaledVector(normal, 2.08)
   const direction = at(s + 17)
@@ -38,11 +38,12 @@ function viewAt(s) {
   return { direction, roll, zoom: focus * zoom }
 }
 
-export function passengerView() {
+export function passengerView(route) {
+  const { length } = route
   // A centred spatial filter anticipates curves and rounds off the start and
   // end of a pan. Circular indexing also smooths the return to the south gate.
   const count = Math.ceil(length / 2)
-  const samples = Array.from({ length: count }, (_, i) => viewAt((length * i) / count))
+  const samples = Array.from({ length: count }, (_, i) => viewAt(route, (length * i) / count))
   const path = samples.map((_, i) => {
     const direction = new T.Vector3()
     const roll = new T.Vector3()

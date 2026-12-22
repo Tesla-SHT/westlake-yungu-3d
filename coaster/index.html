@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <base href="../">
     <title>云谷过山车 · 西湖大学的四季</title>
-    <meta name="description" content="从南门发车，坐上虚拟过山车，沿 4.32 公里轨道穿过西湖大学云谷校区的四季。">
+    <meta name="description" content="从四条虚拟轨道中任选一条，坐过山车穿越西湖大学云谷校区的四季。">
     <meta name="theme-color" content="#0d1927">
     <meta property="og:title" content="两分钟，坐过山车穿越西湖大学的四季">
-    <meta property="og:description" content="从南门直接上车，沿 4.32 公里的虚拟轨道环游云谷。可前进、后退，拖动环视。非官方 3D 创作。">
+    <meta property="og:description" content="从南门直接上车，任选四条虚拟轨道之一环游云谷。可前进、后退，拖动环视。非官方 3D 创作。">
     <meta property="og:image" content="https://tesla-sht.github.io/westlake-yungu-3d/coaster/preview.jpg">
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="coaster/app.css">
-    <script src="coaster/app.js" defer></script>
+    <link rel="stylesheet" href="coaster/app.css?v=routes-1">
+    <script src="coaster/app.js?v=routes-1" defer></script>
   </head>
   <body>
     <canvas id="view" aria-label="云谷过山车，拖动画面环视"></canvas>
@@ -20,13 +20,31 @@
     <header hidden>
       <a class="campus" href="./">返回校园漫游</a>
       <nav id="settings" aria-label="过山车控制">
-        <button id="route">路线</button>
         <button id="light">四季</button>
         <button id="camera">视角</button>
         <button id="sound" aria-pressed="false">开声音</button>
         <button id="reset">重来</button>
       </nav>
     </header>
+    <button id="route" hidden aria-haspopup="dialog" aria-controls="itinerary" aria-keyshortcuts="M">
+      <canvas width="144" height="144" aria-hidden="true"></canvas>
+      <span>地图与路线<small id="line-name"></small></span>
+    </button>
+    <dialog id="itinerary" aria-labelledby="route-title">
+      <div class="itinerary-top">
+        <h2 id="route-title">地图与路线</h2>
+        <button id="close-route" aria-label="关闭地图">关闭</button>
+      </div>
+      <div class="lines" role="group" aria-label="选择轨道"></div>
+      <div class="route-body">
+        <canvas width="1110" height="1141" aria-label="点地图传送到所选路线最近的轨道"></canvas>
+        <div class="stops">
+          <button id="depart">从南门发车</button>
+          <div class="stop-list" role="group" aria-label="沿途地标"></div>
+        </div>
+      </div>
+      <p>点地图传送到最近的轨道，或点列表直达地标。</p>
+    </dialog>
     <nav id="motion" hidden aria-label="行驶方向">
       <button id="reverse" aria-pressed="false" aria-keyshortcuts="S ArrowDown">后退<kbd>S</kbd></button>
       <button id="pause" aria-keyshortcuts="Space P">暂停</button>

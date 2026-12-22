@@ -52,7 +52,7 @@ export function seasonalLight(world, sun, fill) {
   const warmSun = new T.Color(0xffbd77)
   const coldSun = new T.Color(0xaac7fa)
   const darkFill = new T.Color(0xadc6ff)
-  let weather, particles
+  let weather, particles, shadows
   function prepare() {
     world.setWeather('dusk')
     state.twilightSky = { value: u.panorama.value }
@@ -63,7 +63,8 @@ export function seasonalLight(world, sun, fill) {
     // Keep a second light direction for the long shadows at either end of
     // the day. Small devices retain the original baked sunlight.
     if (!matchMedia('(pointer:coarse)').matches && renderer.capabilities.maxTextures >= 16) {
-      Object.assign(state, sunAtlas(world, east, west, 2048))
+      shadows = sunAtlas(world, east, west, 2048)
+      Object.assign(state, shadows.uniforms)
     }
     prepareMaterials(world, state)
     particles = addWeather(scene, state)
@@ -124,5 +125,5 @@ export function seasonalLight(world, sun, fill) {
     particles.update(eye, time, dt)
     return shower
   }
-  return { enable, update }
+  return { enable, update, refreshShadows: () => shadows?.refresh() }
 }

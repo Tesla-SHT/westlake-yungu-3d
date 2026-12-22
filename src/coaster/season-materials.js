@@ -1,36 +1,24 @@
 import * as T from 'three'
 
-// Static buildings and track are rendered from two oblique suns just once.
+// Refresh the same two depth maps when the track changes.
 // Leave out the already shaded tree billboards, moving people and vehicles.
 export function sunAtlas({ renderer, scene, kit }, east, west, size) {
-  const hidden = []
-  const foliage = []
-  const oldTarget = renderer.getRenderTarget()
-  const depth = new T.MeshDepthMaterial({ side: T.DoubleSide })
-  depth.colorWrite = false
-  const previous = scene.overrideMaterial
-  scene.traverseVisible((o) => {
-    if (!o.isMesh && !o.isPoints) return
-    if (o.material.uniforms?.forest) foliage.push(o)
-    if (
-      o === kit.sky ||
-      o.isPoints ||
-      o.isSkinnedMesh ||
-      o.material.uniforms?.forest ||
-      o.name === '远景地形' ||
-      o.name === '周边城市 · 估算' ||
-      (!o.isInstancedMesh && !o.material.uniforms?.lightAtlas)
-    ) {
-      hidden.push(o)
-    }
-  })
-  for (const mesh of hidden) mesh.visible = false
-  scene.overrideMaterial = depth
-  function capture(direction) {
+  function target() {
     const texture = new T.DepthTexture(size, size, T.UnsignedIntType)
     texture.compareFunction = T.LessEqualCompare
     texture.minFilter = texture.magFilter = T.LinearFilter
-    const buffer = new T.WebGLRenderTarget(size, size, { depthTexture: texture })
+    return new T.WebGLRenderTarget(size, size, { depthTexture: texture })
+  }
+  const dawn = target()
+  const dusk = target()
+  const uniforms = {
+    dawnDepth: { value: dawn.depthTexture },
+    duskDepth: { value: dusk.depthTexture },
+    dawnVP: { value: new T.Matrix4() },
+    duskVP: { value: new T.Matrix4() },
+  }
+
+  function capture(direction, buffer, foliage, depth, matrix) {
     const camera = new T.OrthographicCamera(-755, 755, 490, -490, 10, 2250)
     camera.position.copy(direction).multiplyScalar(1100)
     camera.lookAt(0, 0, 0)
@@ -56,24 +44,46 @@ export function sunAtlas({ renderer, scene, kit }, east, west, size) {
         tree.visible = false
       }
     }
-    const matrix = new T.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
-    return { texture, matrix }
+    matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
   }
-  try {
-    const first = capture(east)
-    const last = capture(west)
-    return {
-      dawnDepth: { value: first.texture },
-      duskDepth: { value: last.texture },
-      dawnVP: { value: first.matrix },
-      duskVP: { value: last.matrix },
+
+  function refresh() {
+    const hidden = []
+    const foliage = []
+    const oldTarget = renderer.getRenderTarget()
+    const depth = new T.MeshDepthMaterial({ side: T.DoubleSide })
+    depth.colorWrite = false
+    const previous = scene.overrideMaterial
+    scene.traverseVisible((o) => {
+      if (!o.isMesh && !o.isPoints && !o.isLine) return
+      if (o.material.uniforms?.forest) foliage.push(o)
+      if (
+        o === kit.sky ||
+        o.isPoints ||
+        o.isLine ||
+        o.isSkinnedMesh ||
+        o.material.uniforms?.forest ||
+        o.name === '远景地形' ||
+        o.name === '周边城市 · 估算' ||
+        (!o.isInstancedMesh && !o.material.uniforms?.lightAtlas)
+      ) {
+        hidden.push(o)
+      }
+    })
+    for (const mesh of hidden) mesh.visible = false
+    scene.overrideMaterial = depth
+    try {
+      capture(east, dawn, foliage, depth, uniforms.dawnVP.value)
+      capture(west, dusk, foliage, depth, uniforms.duskVP.value)
+    } finally {
+      renderer.setRenderTarget(oldTarget)
+      scene.overrideMaterial = previous
+      for (const mesh of hidden) mesh.visible = true
+      depth.dispose()
     }
-  } finally {
-    renderer.setRenderTarget(oldTarget)
-    scene.overrideMaterial = previous
-    for (const mesh of hidden) mesh.visible = true
-    depth.dispose()
   }
+  refresh()
+  return { uniforms, refresh }
 }
 
 const atmosphere = `

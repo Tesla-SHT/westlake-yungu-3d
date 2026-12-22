@@ -1,36 +1,23 @@
-// Reverse travel uses only the ambient track and wheel effects. On returning
-// to forward travel resume the score at the current location, as after a jump.
-export function rideMusic() {
+// The score runs on the audio clock. A direction change, braking through
+// zero or a slow rendering frame must never scrub or reverse the song.
+export function rideMusic(onError) {
   const music = new Audio('coaster/score.mp3')
+  music.preload = 'none'
   music.volume = 0.88
-  music.preservesPitch = true
-  let pending = false
-  let blocked = false
-  function follow(time) {
-    if (time == null) {
-      if (!music.paused) music.pause()
-      return
-    }
-    const error = time - music.currentTime
-    if (music.readyState >= 1 && (music.paused || Math.abs(error) > 0.35)) music.currentTime = time
-    const rate = 1 + Math.max(-0.08, Math.min(0.08, error * 0.4))
-    if (Math.abs(rate - music.playbackRate) > 0.018) music.playbackRate = rate
-    if (music.paused && !blocked && !pending) {
-      pending = true
-      music
-        .play()
-        .catch((e) => {
-          blocked = e.name !== 'AbortError'
-        })
-        .finally(() => {
-          pending = false
-        })
-    }
-  }
+  music.loop = true
   return {
-    follow,
-    unlock() {
-      blocked = false
+    seek(seconds) {
+      if (music.readyState) music.currentTime = seconds
+    },
+    play(seconds) {
+      if (!music.paused) return
+      if (!music.readyState) music.currentTime = seconds
+      music.play().catch((error) => {
+        if (error.name !== 'AbortError') onError()
+      })
+    },
+    pause() {
+      music.pause()
     },
   }
 }

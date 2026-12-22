@@ -35,7 +35,7 @@ export function drawCallout(ctx, w, h, camera, { stop, weight, progress }, allow
   if (stop.area) {
     // Area names describe the neighbourhood, without pointing at one roof.
     const left = Math.max(25, w * 0.046)
-    const base = h * 0.68
+    const base = h * 0.55
     ctx.translate(left, base + (1 - weight) * 6)
     if (h > w) ctx.scale(1.38, 1.38)
     ctx.shadowColor = '#081623'
@@ -72,7 +72,7 @@ export function drawCallout(ctx, w, h, camera, { stop, weight, progress }, allow
   const compact = h > w
   const size = compact ? 1.47 : 1
   const left = Math.max(25, w * 0.046)
-  const base = allowPin && stop.focus > 0.4 ? Math.max(top + 4, h * 0.202) : h * 0.62
+  const base = allowPin && stop.focus > 0.4 ? Math.max(top + 4, h * 0.202) : h * 0.54
   const labelY = base + (1 - weight) * 9
   ctx.save()
   ctx.translate(left, labelY)

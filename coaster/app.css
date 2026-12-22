@@ -163,85 +163,6 @@ progress {
     align-items: center;
   }
 }
-#itinerary {
-  color: #fff;
-  background: #0d202b;
-  width: min(940px, 96vw, calc(84vh + 330px));
-  max-height: 94dvh;
-  border: 1px solid #ffffff30;
-  padding: 18px;
-  border-radius: 22px;
-}
-#itinerary::backdrop {
-  background: #071622b3;
-  backdrop-filter: blur(7px);
-}
-.itinerary-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-.itinerary-top h2 {
-  font-size: 19px;
-  margin: 0;
-}
-.itinerary-top button {
-  background: #ffffff1c;
-}
-.route-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 226px;
-  gap: 14px;
-}
-.route-body canvas {
-  position: static;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-  cursor: pointer;
-}
-.stop-list {
-  display: grid;
-  grid-auto-rows: minmax(32px, 1fr);
-  overflow-y: auto;
-  height: 0;
-  min-height: 100%;
-  touch-action: pan-y;
-}
-.stop-list button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  padding: 4px 9px;
-  border-radius: 9px;
-}
-.stop-list small {
-  opacity: 0.68;
-  font: 12px monospace;
-}
-.stop-list button[aria-current] {
-  background: #cafa52;
-  color: #0b2634;
-}
-@media (max-width: 690px), (max-height: 525px) and (orientation: portrait) {
-  #itinerary {
-    width: min(96vw, 55dvh);
-    padding: 10px;
-  }
-  .route-body {
-    display: block;
-  }
-  .stop-list {
-    grid-auto-rows: 44px;
-    height: 25dvh;
-    min-height: 0;
-  }
-  .itinerary-top h2 {
-    font-size: 16px;
-  }
-}
 @media (max-width: 440px) {
   #settings button {
     padding: 7px 8px;
@@ -260,4 +181,176 @@ progress {
   #status {
     margin-bottom: 0;
   }
+}
+#route {
+  position: fixed;
+  left: max(2.4%, env(safe-area-inset-left));
+  bottom: 17%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 17px 6px 6px;
+  border: 1px solid #ffffff40;
+  border-radius: 32px;
+  text-align: left;
+  background: #081420dc;
+  backdrop-filter: blur(16px);
+}
+#route:hover {
+  background: #143548;
+}
+#route canvas {
+  position: static;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+#route small {
+  display: block;
+  color: #cafa52;
+  margin-top: 2px;
+}
+#itinerary {
+  color: #fff;
+  background: #0d202b;
+  width: min(920px, 96vw, calc(88dvh + 115px));
+  max-height: 95dvh;
+  border: 1px solid #ffffff30;
+  padding: 18px;
+  border-radius: 22px;
+  touch-action: pan-y;
+}
+#itinerary::backdrop {
+  background: #071622b3;
+  backdrop-filter: blur(7px);
+}
+.itinerary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.itinerary-top h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.itinerary-top button {
+  background: #ffffff1c;
+}
+.lines {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.lines button {
+  padding: 8px 2px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+.lines button:not([aria-pressed='true']) {
+  background: #ffffff0e;
+  border: 1px solid #ffffff25;
+}
+.lines button:hover:not([aria-pressed='true']) {
+  background: #ffffff22;
+}
+.lines small {
+  margin-left: 8px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.route-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 235px;
+  gap: 14px;
+}
+.route-body canvas {
+  position: static;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  cursor: crosshair;
+}
+.stops {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  height: 0;
+  min-height: 100%;
+}
+#depart {
+  background: #cafa52;
+  color: #0b2634;
+  border-radius: 11px;
+  padding: 10px;
+}
+#depart:hover {
+  background: #e0ff9f;
+}
+.stop-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff50 transparent;
+}
+.stop-list button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 39px;
+  padding: 5px 9px;
+  border-radius: 9px;
+}
+.stop-list small {
+  opacity: 0.72;
+  font: 12px monospace;
+}
+.stop-list button[aria-current] {
+  color: #cafa52;
+  background: #cafa5216;
+}
+#itinerary p {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: #d2dfe5;
+}
+@media (max-width: 650px), (max-height: 550px) {
+  #route {
+    bottom: 139px;
+    font-size: 12px;
+    padding: 4px 12px 4px 4px;
+    gap: 7px;
+  }
+  #route canvas {
+    width: 36px;
+    height: 36px;
+  }
+  #itinerary {
+    padding: 11px;
+    border-radius: 16px;
+  }
+  .itinerary-top h2 { font-size: 17px; }
+  .lines { gap: 4px; margin: 8px 0; }
+  .lines button { font-size: 13px; padding: 6px 0; }
+  .lines small { display: block; margin: 2px 0 0; }
+  #itinerary p { font-size: 12px; margin-top: 7px; }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  #itinerary { width: min(96vw, 57dvh); }
+  .route-body { display: block; }
+  .stops { height: clamp(152px, calc(93dvh - min(98vw, 58dvh) - 145px), 34dvh); margin-top: 7px; }
+  .stop-list button { min-height: 43px; font-size: 14px; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #route { bottom: 19%; }
+  #route small { display: none; }
+  #route canvas { height: 28px; width: 28px; }
+  #itinerary { width: min(96vw, calc(90dvh + 115px)); }
+  .route-body { grid-template-columns: minmax(0, 1fr) 218px; gap: 8px; }
+  .lines small { display: inline; margin-left: 5px; }
+  .lines button { font-size: 12px; }
+  #depart { padding: 6px; }
+  .stop-list button { min-height: 34px; }
 }

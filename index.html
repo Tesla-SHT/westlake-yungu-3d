@@ -7,7 +7,7 @@
   <meta name="description" content="第一人称漫游西湖大学云谷校区，走过学术环和水环，切换晴天、蓝调与雪景。非官方三维重建。">
   <title>西湖大学 · 云谷漫游</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="app.css?v=2.0.0-c3b0672">
+  <link rel="stylesheet" href="app.css?v=routes-1">
 </head>
 <body>
 <main id="app" aria-label="校园三维漫游">
@@ -43,10 +43,10 @@
     </div>
   </header>
   <aside class="position-panel">
-    <button id="map-open" aria-label="打开校园地图" title="打开校园地图 · M">
+    <button id="map-open" aria-controls="map-dialog" aria-haspopup="dialog" aria-keyshortcuts="M" aria-label="打开校园地图" title="打开校园地图 · M">
       <canvas id="small-map" width="350" height="350"></canvas>
       <span class="north">N</span>
-      <span class="expand-map"><i data-icon="map"></i></span>
+      <span class="expand-map"><i data-icon="map"></i>地图</span>
     </button>
     <span class="location"><i data-icon="pin"></i><span id="location">南门广场</span></span>
   </aside>
@@ -96,15 +96,22 @@
   <noscript>请启用 JavaScript 后打开校园漫游。</noscript>
 </main>
 
-<dialog id="map-dialog">
+<dialog id="map-dialog" aria-labelledby="map-title">
   <div class="dialog-top">
-    <h2>云谷校区</h2>
+    <h2 id="map-title">云谷校区</h2>
     <button data-close aria-label="关闭地图"><i data-icon="close"></i></button>
   </div>
-  <p>点选地标或地图上的空地，即可前往。</p>
-  <div class="map-frame">
-    <canvas id="campus-map" aria-label="西湖大学云谷校区导览图"></canvas>
-    <span class=" north">N</span>
+  <p>点击地图或选择地标，直接传送到附近的落脚点。</p>
+  <div class="map-layout">
+    <div class="map-frame">
+      <canvas id="campus-map" aria-label="西湖大学云谷校区导览图"></canvas>
+      <span class="north">N</span>
+    </div>
+    <div class="map-destinations">
+      <input id="map-search" type="search" placeholder="搜索地标" aria-label="搜索地标" aria-controls="map-list" autocomplete="off">
+      <div id="map-list" role="group" aria-label="地标列表"></div>
+      <p id="map-empty" role="status" hidden>没有匹配的地标</p>
+    </div>
   </div>
   <small>示意地图 · 仅供三维漫游　© OpenStreetMap contributors</small>
 </dialog>
@@ -122,7 +129,7 @@
     <dt>画质</dt><dd><button id="detail" type="button" aria-pressed="false" aria-busy="false">精细建筑</button><span id="detail-status" role="status">标准</span> · 按 L 切换，仅影响实时漫游</dd>
     <dt>取景</dt><dd>滚轮或双指缩放，H 隐藏界面，P 保存画面</dd>
     <dt>运镜</dt><dd>先选择步行或飞行，按 K 开始或结束。最长 15 秒，可导入 Blender。支持的浏览器可生成视频</dd>
-    <dt>定位</dt><dd>按 M 展开地图，R 回到南门，数字 1 到 7 选择地标</dd>
+    <dt>定位</dt><dd>点左下角地图或按 M，点地图或搜索地标传送。R 回到南门，数字 1 到 7 选择地标</dd>
   </dl>
   <div class="dialog-actions">
     <button id="hide-ui"><i data-icon="hide"></i>隐藏界面</button>
@@ -158,6 +165,6 @@
   <p>在 Blender 中打开 <b id="record-scene"></b>。从「脚本」工作区打开并运行 import_camera.py，再选择刚保存的 JSON。新场景中会出现可编辑的相机关键帧。</p>
   <small>轨迹包含位置、方向和视角。<a href="https://github.com/Tesla-SHT/westlake-yungu-3d/releases/latest" target="_blank" rel="noopener noreferrer">下载 Blender 工程</a>后可在本机渲染，画面细节会与网页略有差别。</small>
 </dialog>
-<script src="app.js?v=2.0.0-c3b0672" defer></script>
+<script src="app.js?v=routes-1" defer></script>
 </body>
 </html>

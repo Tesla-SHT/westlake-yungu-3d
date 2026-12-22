@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // East, elevation, south in metres. Tags are attached to knots so edits to
 // one bend don't move every subsequent camera cue to a different building.
-const knots = [
+const campus = [
   [-6, 14, 506, 'gate'],
   [-14, 27, 438],
   [-50, 41, 371],
@@ -61,19 +61,59 @@ const knots = [
   [5, 11, 539],
 ]
 export const up = new T.Vector3(0, 1, 0)
-const curve = new T.CatmullRomCurve3(
-  knots.map(([x, y, z]) => new T.Vector3(x, y, z)),
-  true,
-)
-curve.arcLengthDivisions = knots.length * 256
-const lengths = curve.getLengths()
-export const length = curve.getLength()
-export const at = (s) => curve.getPointAt(T.MathUtils.euclideanModulo(s, length) / length)
 
-const marks = {}
-knots.forEach((k, i) => {
-  if (k[3]) marks[k[3]] = lengths[i * 256]
-})
+// Share the approaches where the lines meet. Each cut across campus has
+// its own elevations, bends and landmark cues.
+const academic = [
+  ...campus.slice(0, 9),
+  [-98, 32, -6],
+  [-152, 49, -53],
+  [-165, 46, -115, 'lattice'],
+  [-116, 57, -135],
+  [-48, 72, -119, 'beacon'],
+  [37, 52, -146],
+  [113, 48, -117],
+  [163, 64, -53, 'research'],
+  [170, 51, 24],
+  [155, 42, 115],
+  [193, 53, 196],
+  [198, 28, 270, 'eastWater'],
+  ...campus.slice(50),
+]
+
+const west = [
+  campus[0],
+  [-41, 25, 441],
+  [-108, 42, 392],
+  [-181, 32, 350],
+  [-255, 26, 325, 'canteen'],
+  ...campus.slice(16, 29),
+  [-35, 61, -79],
+  [-25, 26, -10, 'hall'],
+  [6, 17, 58],
+  [38, 44, 131, 'arcade'],
+  [49, 63, 213],
+  [62, 21, 299],
+  [86, 41, 368, 'conference'],
+  [108, 42, 446],
+  ...campus.slice(53),
+]
+
+const east = [
+  campus[0],
+  [16, 31, 441],
+  [54, 64, 368],
+  [66, 21, 302],
+  [54, 54, 232],
+  [4, 89, 178, 'arcade'],
+  [-35, 58, 114],
+  [-29, 25, 40, 'hall'],
+  [-50, 20, -18],
+  [-48, 51, -83, 'beacon'],
+  [5, 75, -146],
+  [9, 52, -221],
+  ...campus.slice(31),
+]
 
 // The pin may sit below the horizon the rider looks at.
 const sections = [
@@ -97,47 +137,94 @@ const sections = [
   ['conference', '学术交流中心', 'CONFERENCE CENTER', 95, 77, [177, 24, 444], 0.91, [166, 16, 453]],
 ]
 const areas = new Set(['gate', 'garden', 'lattice', 'field', 'eastWater', 'west'])
-export const stops = sections.map(([id, name, subtitle, before, after, aim, focus, pin = aim]) => ({
-  id,
-  name,
-  subtitle,
-  area: areas.has(id),
-  start: marks[id] - before,
-  end: marks[id] + after,
-  center: marks[id],
-  aim: new T.Vector3(...aim),
-  pin: new T.Vector3(...pin),
-  focus,
-}))
-export const landmarks = stops
-const ease = (t) => T.MathUtils.smootherstep(t, 0, 1)
-export function section(s) {
-  const stop = stops.find((p) => s >= p.start && s < p.end)
-  if (!stop) return null
-  const margin = (stop.end - stop.start) * 0.43
-  const weight = ease((s - stop.start) / margin) * ease((stop.end - s) / margin)
-  return { stop, weight, progress: (s - stop.start) / (stop.end - stop.start) }
+
+function createRoute(id, name, knots, cruise) {
+  const curve = new T.CatmullRomCurve3(
+    knots.map(([x, y, z]) => new T.Vector3(x, y, z)),
+    true,
+  )
+  curve.arcLengthDivisions = knots.length * 256
+  const lengths = curve.getLengths()
+  const length = curve.getLength()
+  const at = (s) => curve.getPointAt(T.MathUtils.euclideanModulo(s, length) / length)
+  const stops = []
+  for (const [i, knot] of knots.entries()) {
+    if (!knot[3]) continue
+    const [id, name, subtitle, before, after, aim, focus, pin = aim] = sections.find(
+      ([key]) => key === knot[3],
+    )
+    const center = lengths[i * 256]
+    const start = center - before
+    const previous = stops.at(-1)
+    // Split overlapping pans on shorter lines so both ease to zero at the join.
+    if (previous && previous.end > start) previous.end = (previous.end + start) / 2
+    stops.push({
+      id,
+      name,
+      subtitle,
+      center,
+      focus,
+      area: areas.has(id),
+      start: Math.max(start, previous?.end ?? 0),
+      end: center + after,
+      aim: new T.Vector3(...aim),
+      pin: new T.Vector3(...pin),
+    })
+  }
+
+  const ease = (t) => T.MathUtils.smootherstep(t, 0, 1)
+  function section(s) {
+    const stop = stops.find((p) => s >= p.start && s < p.end)
+    if (!stop) return null
+    const margin = (stop.end - stop.start) * 0.43
+    const weight = ease((s - stop.start) / margin) * ease((stop.end - s) / margin)
+    return { stop, weight, progress: (s - stop.start) / (stop.end - stop.start) }
+  }
+
+  function basis(s) {
+    const p = at(s)
+    const forward = at(s + 1)
+      .sub(at(s - 1))
+      .normalize()
+    const right = forward.clone().cross(up).normalize()
+    const turn = at(s + 15)
+      .add(at(s - 15))
+      .addScaledVector(p, -2)
+      .dot(right)
+    right.applyAxisAngle(forward, 0.58 * Math.tanh(turn * 0.24))
+    const normal = right.clone().cross(forward)
+    return {
+      p,
+      forward,
+      right,
+      normal,
+      rot: new T.Quaternion().setFromRotationMatrix(
+        new T.Matrix4().makeBasis(right, normal, forward.clone().negate()),
+      ),
+    }
+  }
+
+  // Map coordinates are horizontal. Sample the closed rail, including the
+  // final bend, to within one metre of the requested position along it.
+  function nearestDistance(x, z) {
+    let nearest = 0
+    let best = Infinity
+    for (let s = 0; s < length; s += 2) {
+      const p = at(s)
+      const distance = (p.x - x) ** 2 + (p.z - z) ** 2
+      if (distance < best) {
+        best = distance
+        nearest = s
+      }
+    }
+    return nearest
+  }
+  return { id, name, length, stops, cruise, at, basis, section, nearestDistance }
 }
 
-export function basis(s) {
-  const p = at(s)
-  const forward = at(s + 1)
-    .sub(at(s - 1))
-    .normalize()
-  const right = forward.clone().cross(up).normalize()
-  const turn = at(s + 15)
-    .add(at(s - 15))
-    .addScaledVector(p, -2)
-    .dot(right)
-  right.applyAxisAngle(forward, 0.58 * Math.tanh(turn * 0.24))
-  const normal = right.clone().cross(forward)
-  return {
-    p,
-    forward,
-    right,
-    normal,
-    rot: new T.Quaternion().setFromRotationMatrix(
-      new T.Matrix4().makeBasis(right, normal, forward.clone().negate()),
-    ),
-  }
-}
+export const routes = [
+  createRoute('campus', '全校环线', campus),
+  createRoute('academic', '学术环线', academic, 29),
+  createRoute('west', '西区水岸', west, 34),
+  createRoute('east', '东区飞驰', east, 43),
+]

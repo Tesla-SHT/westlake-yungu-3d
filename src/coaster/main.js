@@ -64,7 +64,12 @@ async function launch() {
   sun.position.set(140, 220, 95)
   world.scene.add(light, sun)
   const camera = new T.PerspectiveCamera()
-  const music = rideMusic()
+  const music = rideMusic(() => {
+    audible = false
+    audio?.(0)
+    el('sound').setAttribute('aria-pressed', 'false')
+    el('sound').textContent = '重试声音'
+  })
   const seasons = seasonalLight(world, sun, light)
   const group = new T.Group()
   world.scene.add(group)
@@ -84,6 +89,14 @@ async function launch() {
     sun.intensity = key === 'day' ? 2.05 : 0.9
     el('light').textContent = { seasons: '四季', day: '晴天', dusk: '蓝调', snow: '落雪' }[key]
   }
+  function updateAudio() {
+    if (audible && !paused) {
+      music.play(active.time())
+    } else {
+      audio?.(0)
+      music.pause()
+    }
+  }
   function pause(value) {
     paused = value
     keys.clear()
@@ -91,28 +104,26 @@ async function launch() {
     el('pause').setAttribute('aria-pressed', String(paused))
     el('forward').setAttribute('aria-pressed', String(!paused && direction === 1))
     el('reverse').setAttribute('aria-pressed', String(!paused && direction === -1))
-    if (paused) {
-      audio?.(0)
-      music.follow(null)
-    }
+    updateAudio()
   }
   function move(sign) {
     direction = sign
     pause(false)
   }
-  function reset() {
-    active.route.jump(0)
-    elapsed = 0
+  function depart(line, metres) {
+    if (active.route.id !== line.id) {
+      active.selectRoute(line)
+      seasons.refreshShadows()
+    }
+    active.route.jump(metres)
+    if (metres === 0) elapsed = 0
+    music.seek(active.time())
     move(1)
   }
-  const route = {
-    ...active.route,
-    jump(metres) {
-      active.route.jump(metres)
-      direction = 1
-    },
+  function reset() {
+    depart(active.route, 0)
   }
-  el('route').onclick = itinerary(route, floor, pause, () => paused, atlas)
+  el('route').onclick = itinerary(active, floor, atlas, { pause, isPaused: () => paused, depart })
   el('forward').onclick = () => move(1)
   el('reverse').onclick = () => move(-1)
   reset()
@@ -128,13 +139,7 @@ async function launch() {
   el('sound').onclick = () => {
     audio ??= effects()
     audible = !audible
-    if (!audible) {
-      audio(0)
-      music.follow(null)
-    } else {
-      music.unlock()
-      if (!paused && direction > 0) music.follow(active.time())
-    }
+    updateAudio()
     el('sound').setAttribute('aria-pressed', String(audible))
     el('sound').textContent = audible ? '静音' : '开声音'
   }
@@ -213,10 +218,7 @@ async function launch() {
       small,
       !paused,
     )
-    if (audible && !paused) {
-      audio(active.speed(), shower)
-      music.follow(direction > 0 ? active.time() : null)
-    }
+    if (audible && !paused) audio(active.speed(), shower)
     const scale = Math.min(hud.width / 780, hud.height / 540)
     const w = hud.width / scale,
       h = hud.height / scale
@@ -227,7 +229,7 @@ async function launch() {
     ctx.shadowBlur = 5
     ctx.fillStyle = 'white'
     const touch = matchMedia('(pointer:coarse),(max-width:950px)').matches
-    const bottom = touch && innerWidth < 650 ? h - (100 * h) / innerHeight : h - 40
+    const bottom = touch && innerWidth < innerHeight ? h - (100 * h) / innerHeight : h - 40
     const top =
       ((document.querySelector('header').getBoundingClientRect().bottom + 24) * h) / innerHeight
     const gaugeScale = h > w ? 1.55 : 1
@@ -248,6 +250,7 @@ async function launch() {
     )
   }
   document.querySelector('header').hidden = false
+  el('route').hidden = false
   el('motion').hidden = false
   render(0)
   el('load').hidden = true

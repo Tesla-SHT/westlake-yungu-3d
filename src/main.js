@@ -144,7 +144,13 @@ async function launch() {
       for (const button of $$(".spot")) {
         const match=button.dataset.place===marker.id;
         button.setAttribute("aria-current",String(match));
-        if (center && match) button.scrollIntoView({block:"nearest",inline:"center",behavior:lowMotion.matches?"auto":"smooth"});
+        if (center && match) {
+          // Only pan the strip. Scrolling the collapsed strip into view also
+          // scrolls the entire scene, clipping the toolbar after rotation.
+          const strip=$("#spots");
+          const left=button.offsetLeft+(button.offsetWidth-strip.clientWidth)/2;
+          strip.scrollTo({left,behavior:lowMotion.matches?"auto":"smooth"});
+        }
       }
     }
     const spherical=world.pano.dome.visible;
@@ -230,7 +236,7 @@ async function launch() {
     } else say("这里没有落脚处，请选择附近的空地");
   }
 
-  function visit(place) {
+  function visit(place, fromMap=false) {
     recorder.stop();
     tour.exit(false);
     release();
@@ -245,7 +251,8 @@ async function launch() {
       say("附近没有合适的地面，请重新选择");
       return;
     }
-    anchor=places.find(p=>p.id===place.id)??null;
+    // Map arrivals stay in the live scene, ready to walk or fly.
+    anchor=fromMap ? null : places.find(p=>p.id===place.id)??null;
     if (anchor && hasPanoramas && preferSphere) showSphere(anchor);
     if (place.y && !activeSphere) say(touch.matches?"右侧箭头升降":"全景机位 · E 上升，Q 下降");
     updateUI(true);
@@ -310,7 +317,7 @@ async function launch() {
     return Math.hypot(a.x-b.x,a.y-b.y);
   }
 
-  const drawMap=campusMap(chart,walker.floor,walker,visit);
+  const drawMap=campusMap(chart,walker.floor,walker,place=>visit(place,true));
   const tour=guidedTour(flight,walker,{
     enter() {
       recorder.stop();
@@ -502,7 +509,13 @@ async function launch() {
     anchor=null;
   }
   addEventListener("keydown",e=>{
-    if (e.altKey || e.ctrlKey || e.metaKey || dialogOpen()) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (dialogOpen()) {
+      if ($("#map-dialog").open && e.code==="KeyM" && !e.repeat && e.target!==$("#map-search")) {
+        $("#map-dialog").close();
+      }
+      return;
+    }
     if (flight.active && e.target===$("#tour-time") && ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","PageUp","PageDown","Home","End"].includes(e.code)) return;
     if (flight.active && e.code==="Space") {
       e.preventDefault();
