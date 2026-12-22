@@ -6,11 +6,34 @@
 
 **手机、电脑打开就能逛，无需安装。** 从[南门广场](https://tesla-sht.github.io/westlake-yungu-3d/#gate)出发，拖动画面环视，点「跟随航拍」看一分钟的云谷日夜。点左下角「地图」，可以在地图上点选位置，也可以搜索 22 个地标和机位，直接传送。
 
-[校园画廊](#校园画廊) · [操作指南](docs/walk.md) · [下载离线版和 Blender 工程](#选择下载内容) · [建模流程](models/yungu-campus-film/)
+[四季过山车](#云谷四季过山车) · [校园画廊](#校园画廊) · [操作指南](docs/walk.md) · [下载离线版和 Blender 工程](#选择下载内容) · [建模流程](models/yungu-campus-film/)
 
-## [坐过山车，穿越云谷四季 →](https://tesla-sht.github.io/westlake-yungu-3d/coaster/)
+## 云谷四季过山车
 
-从南门第一排出发，沿途光照和天气随位置变化。点左下角「地图与路线」预览轨道，选中后点「从南门发车」。也可以直接点地标或列表跳站，点地图其他位置会传送到所选线路上最近的轨道。
+**[坐上第一排，在线体验 →](https://tesla-sht.github.io/westlake-yungu-3d/coaster/)**　·　[在 B 站看《两分钟，带你乘过山车穿越西湖大学的一年四季》](https://www.bilibili.com/video/BV1PgSKzeE5V/)
+
+第一次乘坐，建议保留默认的 **全校环线**，点「开声音」听配乐《云谷生长》。列车从南门爬升到学术环上空，向春花环绕的中心草坪俯冲，在西区遇上一场夏雨。转过北门，夕阳照亮水边的红叶。等你绕回南门，广场已经落满了雪。
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/coaster-spring.jpg" alt="从第一排越过学术环，前方是开满粉色花朵的树木和图书中心标志塔"><br>春 · 俯瞰学术环
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/coaster-summer.jpg" alt="从车尾看红色列车在雨中沿西区公寓旁的轨道爬升"><br>夏 · 雨中的西区公寓
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/coaster-autumn.jpg" alt="夕阳下，列车从北门附近的水道与红叶上方驶过"><br>秋 · 掠过北门水岸
+    </td>
+    <td align="center">
+      <img src="docs/coaster-winter.jpg" alt="雪夜的南门广场亮起暖灯，轨道从门楼上方穿过"><br>冬 · 雪夜回到南门
+    </td>
+  </tr>
+</table>
+
+点左下角 **「地图与路线」** 预览四条轨道。选好路线后，点「从南门发车」坐完全程，或点地图上的地标、列表里的站名直接跳站。点地图其他位置，列车会移到所选线路上最近的轨道。
 
 | 路线 | 里程 | 沿途地标 |
 | --- | --- | --- |
@@ -19,7 +42,18 @@
 | 西区水岸 | 2.30 公里 | C 区食堂、研究生宿舍、讲席教授公寓和西侧水环 |
 | 东区飞驰 | 2.86 公里 | 北门、实训楼、本科生书院、体育馆和操场 |
 
-点「前进」「后退」切换方向，点「暂停」停车看风景。拖动画面环视，双击回正，点「视角」切换镜头。页面默认静音，点「开声音」后音乐正常循环播放，倒车和换向时配乐不中断。手机建议横屏，首次载入需要下载校园模型。这是非官方的虚拟体验。
+<details>
+<summary>查看路线图，试试从「东区飞驰」直达操场</summary>
+
+在「地图与路线」里选「东区飞驰」，点右侧列表里的「操场」（2.14 公里）。手机竖屏时，列表在地图下方。到站后点「暂停」，拖动画面环视操场。点「视角」切到车尾，再点「继续」看列车过弯。
+
+![东区飞驰路线图，标出从南门到学术交流中心的 12 个沿途地标和各站里程](docs/coaster-east-map.jpg)
+
+地图 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+
+</details>
+
+点「前进」「后退」切换方向，拖动画面环视，双击回正。页面默认静音，开声音后配乐会循环播放，倒车和换向都不会中断。手机建议横屏，首次载入需要下载校园模型。这是非官方的虚拟体验。
 
 键盘可用 W / S 或 ↑ / ↓ 前进、后退，A / D 或 ← / → 转头，P 暂停或继续，C 切换镜头，M 打开地图，R 在当前线路重新发车。
 
@@ -124,4 +158,4 @@ npm run offline
 
 ## English
 
-[Explore Yungu Campus](https://tesla-sht.github.io/westlake-yungu-3d/) in a browser, or [download the offline viewer and editable Blender scenes](https://github.com/Tesla-SHT/westlake-yungu-3d/releases/latest). Drag to look around, use WASD to move, press F to fly, T for a guided flight and K to record a camera path. This independent reconstruction of Westlake University includes estimated geometry, simulated weather and fictional interiors. It is intended for creative use.
+[Explore Yungu Campus](https://tesla-sht.github.io/westlake-yungu-3d/) in a browser, [ride the four-season roller coaster](https://tesla-sht.github.io/westlake-yungu-3d/coaster/), or [download the offline viewer and editable Blender scenes](https://github.com/Tesla-SHT/westlake-yungu-3d/releases/latest). Drag to look around, use WASD to move, press F to fly, T for a guided flight and K to record a camera path. This independent reconstruction of Westlake University includes estimated geometry, simulated weather and fictional interiors. It is intended for creative use.
