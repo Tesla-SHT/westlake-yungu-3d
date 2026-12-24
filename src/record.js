@@ -59,7 +59,7 @@ export function cameraRecorder(world, walker, flight, notify, redraw) {
     message.textContent="准备三维场景…";
     try {
       await new Promise(resolve=>setTimeout(resolve,85));
-      while (document.getElementById("detail").disabled) {
+      while (document.querySelector("#detail:disabled, #horizon:disabled")) {
         controller.signal.throwIfAborted();
         await new Promise(resolve=>setTimeout(resolve,80));
       }

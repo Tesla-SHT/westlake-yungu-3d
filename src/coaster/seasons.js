@@ -62,7 +62,7 @@ export function seasonalLight(world, sun, fill) {
     plantDistrict(scene)
     // Keep a second light direction for the long shadows at either end of
     // the day. Small devices retain the original baked sunlight.
-    if (!matchMedia('(pointer:coarse)').matches && renderer.capabilities.maxTextures >= 16) {
+    if (!matchMedia('(pointer:coarse)').matches && renderer.capabilities.maxTextures >= 17) {
       shadows = sunAtlas(world, east, west, 2048)
       Object.assign(state, shadows.uniforms)
     }
@@ -71,6 +71,7 @@ export function seasonalLight(world, sun, fill) {
   }
   function enable(active) {
     if (active && !particles) prepare()
+    kit.seasons = active ? state : null
     state.touring.value = active
     kit.atmosphereAt = active ? apply : baseAtmosphere
     if (!active) {

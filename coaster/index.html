@@ -11,8 +11,8 @@
     <meta property="og:description" content="从南门直接上车，任选四条虚拟轨道之一环游云谷。可前进、后退，拖动环视。非官方 3D 创作。">
     <meta property="og:image" content="https://tesla-sht.github.io/westlake-yungu-3d/coaster/preview.jpg">
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="coaster/app.css?v=routes-1">
-    <script src="coaster/app.js?v=routes-1" defer></script>
+    <link rel="stylesheet" href="coaster/app.css?v=2.1.0">
+    <script src="coaster/app.js?v=2.1.0" defer></script>
   </head>
   <body>
     <canvas id="view" aria-label="云谷过山车，拖动画面环视"></canvas>
@@ -21,6 +21,7 @@
       <a class="campus" href="./">返回校园漫游</a>
       <nav id="settings" aria-label="过山车控制">
         <button id="light">四季</button>
+        <button id="horizon" aria-pressed="false" aria-busy="false" aria-keyshortcuts="G" title="切换云影远景 · G · 首次加载约 24 MB">云影远景</button>
         <button id="camera">视角</button>
         <button id="sound" aria-pressed="false">开声音</button>
         <button id="reset">重来</button>

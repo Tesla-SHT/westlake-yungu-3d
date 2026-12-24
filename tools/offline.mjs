@@ -1,9 +1,11 @@
 /** Pack the static viewer as one double-clickable document. */
 import {readFileSync,readdirSync,writeFileSync,mkdirSync} from "node:fs";
-import {extname,dirname,resolve} from "node:path";
+import {basename,extname,dirname,resolve} from "node:path";
 import {gzipSync,gunzipSync} from "node:zlib";
 
-const target=resolve(process.argv[2] || "release/Westlake-Walk.html");
+const args=process.argv.slice(2);
+const pair=args.includes("--both");
+const target=resolve(args.find(arg=>arg!=="--both") || "release/Westlake-Walk.html");
 const types={
   ".webp":"image/webp",".mp3":"audio/mpeg",".glb":"model/gltf-binary",".gz":"application/gzip",
   ".json":"application/json",".bin":"application/octet-stream",".mp4":"video/mp4"
@@ -28,16 +30,37 @@ function include(dir) {
   }
 }
 include("assets");
-const bundle=readFileSync("app.js","utf8").replace(/<\/script/gi,"<\\/script");
-const style=readFileSync("app.css","utf8");
-const original=readFileSync("index.html","utf8");
-const output=original
-  .replace(/<link rel="stylesheet" href="app\.css(?:\?v=[\w.-]+)?">/,()=>"<style>"+style+"</style>")
-  .replace(/<script src="app\.js(?:\?v=[\w.-]+)?" defer><\/script>/,()=>"<script>globalThis.walkArchive="+JSON.stringify(contents)+";</script>\n<script>"+bundle+"</script>");
-if (output.includes('<script src="app.js') || output.includes('href="app.css') ||
-    !output.includes("globalThis.walkArchive=")) {
-  throw new Error("Offline export still requires external files");
-}
 mkdirSync(dirname(target),{recursive:true});
-writeFileSync(target,output,"utf8");
+
+function embed(original,style,bundle,archive) {
+  const scripts='<script>globalThis.walkArchive='+JSON.stringify(archive)+'</script>\n<script>'+
+    bundle.replace(/<\/script/gi,"<\\/script")+'</script>';
+  const html=original
+    .replace(/<link rel="stylesheet" href="(?:coaster\/)?app\.css(?:\?v=[\w.-]+)?">/,()=>"<style>"+style+"</style>")
+    .replace(/<script src="(?:coaster\/)?app\.js(?:\?v=[\w.-]+)?" defer><\/script>/,"")
+    .replace("</body>",()=>scripts+"\n</body>");
+  if (/<script src=|<link rel="stylesheet"|<base href=/.test(html) || !html.includes("globalThis.walkArchive="))
+    throw new Error("Offline export still requires external files");
+  return html;
+}
+
+const viewer=readFileSync("index.html","utf8");
+const walk=pair ? viewer.replace('href="coaster/"','href="Westlake-Coaster.html"') :
+  viewer.replace('href="coaster/"','href="https://tesla-sht.github.io/westlake-yungu-3d/coaster/"')
+    .replace('乘坐四季过山车','在线乘坐四季过山车');
+if (pair) {
+  const ridePath=resolve(dirname(target),"Westlake-Coaster.html");
+  if (ridePath===target) throw new Error("请为漫游和过山车使用不同的文件名");
+  const ride=readFileSync("coaster/index.html","utf8")
+    .replace('<base href="../">','')
+    .replace('href="./"','href="'+encodeURIComponent(basename(target))+'"');
+  const cover=readFileSync("coaster/preview.jpg").toString("base64");
+  const style=readFileSync("coaster/app.css","utf8").replace("./preview.jpg","data:image/jpeg;base64,"+cover);
+  const subset=Object.fromEntries(Object.entries(contents).filter(([key])=>
+    !/^(music|spots|flight)\/|^panorama\/.*\.webp$|^arrival\.webp$/.test(key)));
+  subset["coaster/score.mp3"]=["audio/mpeg",readFileSync("coaster/score.mp3").toString("base64")];
+  writeFileSync(ridePath,embed(ride,style,readFileSync("coaster/app.js","utf8"),subset));
+  console.log("Packed",Object.keys(subset).length,"files into",ridePath);
+}
+writeFileSync(target,embed(walk,readFileSync("app.css","utf8"),readFileSync("app.js","utf8"),contents));
 console.log("Packed",Object.keys(contents).length,"files into",target);

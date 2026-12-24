@@ -11,6 +11,7 @@ OpenStreetMap database extracts and derivatives retain ODbL 1.0.
 © OpenStreetMap contributors · https://www.openstreetmap.org/copyright
 Contains modified Copernicus Sentinel data 2026. Terrain from Mapzen / Tilezen.
 Three.js remains under its MIT license. See LICENSES/three-MIT.txt.
+The meshoptimizer decoder is MIT licensed. See LICENSES/meshoptimizer-MIT.md.
 Third-party samples, people, skies, textures, database rights, names and marks
 remain subject to the terms described in docs/SOURCES.md.
 

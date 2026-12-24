@@ -32,6 +32,10 @@
 - 建筑比例参考 [HENN](https://www.henn.com/en/project/westlake-university)、[UAD 一期项目](https://www.gooood.cn/westlake-university-yungu-campus-phase-i-by-uad.htm)、[校园建筑摄影](https://www.archiposition.com/items/114f1da559) 与 [西湖大学公开导览图](https://en.westlake.edu.cn/campus_life/visit_westlake/202309/W020230925509907989484.png)。南门立体铜字依据 [校方公开场景照片](https://medai.lab.westlake.edu.cn/__local/E/E6/21/C8B008A8822CEFE5F220D91F09A_5AF79BC2_1EF549.png) 重建。拍摄视角对照了 [校园航拍](https://youtu.be/1m0MSogWywU)。站内缩略图与环视素材由本项目的 Blender 场景生成。
 - 项目方法参考 [西湖校园项目](https://github.com/Westlake-AGI-Lab/westlake-campus-game)、[Shuimu-Tsinghua](https://github.com/FangWHao/Shuimu-Tsinghua)、[DUT-Modeling](https://github.com/ruihong1109-ctrl/DUT-Modeling)。未收录上述项目的源码或游戏资源，也没有放入参考片音画或原始建筑摄影。
 
+## 云影远景
+
+「西站远眺」机位朝向杭州西站。高铁沿场景内的两条轨道运行，时刻为模拟。站区和周围街区包含规划方案与估算楼群。地形、线路与楼宇的资料见[远景来源与建模说明](horizon.md)。分区地形使用 Three.js 随附的 meshoptimizer 解码器，见 [MIT 许可](../LICENSES/meshoptimizer-MIT.md)。
+
 ## 实时素材
 
 - 三维加载、动画和渲染使用 [Three.js](https://threejs.org/) r180，MIT 许可，许可文本见 [three-MIT.txt](../LICENSES/three-MIT.txt)。编译使用 esbuild，页面运行时无 CDN 依赖。

@@ -10,6 +10,7 @@ export const places = [
 ];
 export const mapPlaces = [
   ...places.slice(0,-1),
+  { id:"skyline",name:"西站远眺",x:260,z:-210,y:121,bearing:230.7,pitch:-9,fov:41 },
   { id:"north",name:"北门",x:-5.65,z:-542,pin:[-5.65,-464],bearing:180,pitch:6, fov:53 },
   { id:"bridge",name:"西桥",x:-70.25,z:323,bearing:2,pitch:3,fov:54 },
   { id:"east-bridge",name:"东桥",x:39.5,z:303.2,y:-1.25,pin:[60.7,303.2],bearing:91,pitch:3.5,fov:54 },

@@ -1,4 +1,5 @@
 import { asset, readGrid } from "./media.js";
+import { bindHorizon, preferHorizon } from "./horizon/controls.js";
 import { setupWorld } from "./engine.js";
 import { loadFlight } from "./flight.js";
 import { guidedTour } from "./guided.js";
@@ -107,7 +108,7 @@ async function launch() {
   }
   detailButton.addEventListener("click",()=>toggleDetail());
   let previously="",lastMap=0;
-  let anchor=null,activeSphere=null,preferSphere=true;
+  let anchor=null,activeSphere=null,preferSphere=!preferHorizon();
   let sphereRequest=0;
   const hasPanoramas=Object.keys(world.pano.available).length>0;
   $("#panorama").hidden=!hasPanoramas;
@@ -265,6 +266,14 @@ async function launch() {
       catch { /* A local document can have an opaque origin. */ }
     }
   }
+
+  const horizon=bindHorizon(world,(active,manual)=>{
+    if (active && manual && activeSphere) {
+      preferSphere=false;
+      leaveSphere();
+    }
+    frameNeeded=true;
+  });
 
   function soundControl(value) {
     if (value && !player.src) player.src=songs[currentSong];
@@ -541,6 +550,7 @@ async function launch() {
     if (e.code==="KeyP") photograph();
     if (e.code==="KeyK") recorder.toggle();
     if (e.code==="KeyL") toggleDetail();
+    if (e.code==="KeyG") horizon.click();
     if (e.code==="Escape") clean(false);
     if (/^Digit[1-7]$/.test(e.code)) visit(places[Number(e.code.at(-1))-1]);
   });
@@ -571,7 +581,7 @@ async function launch() {
       else settling=walker.update(dt,!lowMotion.matches);
       recorder.tick(now);
       const moving=flight.playing || walker.active || capturedDrag || now<activeUntil;
-      const animate=(weather==="snow" || world.actors()) && !lowMotion.matches;
+      const animate=!world.pano.dome.visible && (weather==="snow" || world.actors() || world.kit.shared.enhanced.value);
       const interval=animate ? 1000/30 : world.pano.dome.visible ? Infinity : 530;
       if (moving || settling || previousMove!==moving || frameNeeded || (!lowMotion.matches && now-lastDraw>=interval)) {
         world.draw(walker,now/1000,moving,!lowMotion.matches);
@@ -597,6 +607,7 @@ async function launch() {
     loading.hidden=true;
     const constrained=touch.matches || innerWidth<=840 || navigator.deviceMemory<6 || navigator.connection?.saveData;
     if (!requested && !constrained) toggleDetail(false);
+    horizon.start();
     if (activeSphere) world.prepareWalkingView().catch(error=>console.warn("迟后编译场景",error));
   },620);
   requestAnimationFrame(frame);

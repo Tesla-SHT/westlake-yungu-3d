@@ -206,7 +206,7 @@ function polish(shader, state) {
         'float horizon=1.',
         'if(touring) color=seasonalSky(d,uv,dx,dy,color);\n  float horizon=1.',
       )
-      .replace('vec3 diffuseLight=mix(', horizon + indirect + '\n  vec3 diffuseLight=mix(')
+      .replace('if (enhanced) {', horizon + indirect + '\n  if (enhanced) {')
       .replace('float amount=1.-exp(', gloss + '\n  float amount=1.-exp(')
     if (updated === source) throw Error('Unexpected campus shader')
     shader.fragmentShader = updated

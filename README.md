@@ -4,7 +4,9 @@
 
 [![点击进入网页版西湖大学，在线漫游云谷校区](docs/enter-campus.jpg)](https://tesla-sht.github.io/westlake-yungu-3d/)
 
-**手机、电脑打开就能逛，无需安装。** 从[南门广场](https://tesla-sht.github.io/westlake-yungu-3d/#gate)出发，拖动画面环视，点「跟随航拍」看一分钟的云谷日夜。点左下角「地图」，可以在地图上点选位置，也可以搜索 22 个地标和机位，直接传送。
+**手机、电脑打开就能逛，无需安装。** 从[南门广场](https://tesla-sht.github.io/westlake-yungu-3d/#gate)出发，拖动画面环视，点「跟随航拍」看一分钟的云谷日夜。点左下角「地图」，可以在地图上点选位置，也可以搜索 23 个地标和机位，直接传送。
+
+**v2.1.0 · 云影远景**　从[西站远眺](https://tesla-sht.github.io/westlake-yungu-3d/#skyline)看学术环、杭州西站和远山，切到「蓝调」看街区亮灯。漫游和过山车都可以按 G 切换云影远景。手机默认使用标准画面，可在漫游指南或过山车顶栏手动开启，首次加载约 24 MB。站区包含规划建筑，列车按模拟时刻运行。
 
 [四季过山车](#云谷四季过山车) · [校园画廊](#校园画廊) · [操作指南](docs/walk.md) · [下载离线版和 Blender 工程](#选择下载内容) · [建模流程](models/yungu-campus-film/)
 
@@ -119,7 +121,7 @@
 
 | 文件 | 适合谁 | 怎么用 |
 |---|---|---|
-| [Westlake-Walk.zip](https://github.com/Tesla-SHT/westlake-yungu-3d/releases/download/v2.0.0/Westlake-Walk.zip) · 77 MB | 想离线逛校园 | 解压后双击 Westlake-Walk.html |
+| [Westlake-Walk.zip](https://github.com/Tesla-SHT/westlake-yungu-3d/releases/latest/download/Westlake-Walk.zip) · 最新已发布版 | 想离线逛校园 | 解压后打开 Westlake-Walk.html。自 v2.1.0 起可打开同目录的 Westlake-Coaster.html 乘坐过山车 |
 | [campus.glb](https://github.com/Tesla-SHT/westlake-yungu-3d/raw/refs/heads/main/assets/campus.glb) · 37 MB | 在其他三维软件里查看布局 | 导入 glTF 2.0 模型，单位为米 |
 | [Yungu-Blender.zip](https://github.com/Tesla-SHT/westlake-yungu-3d/releases/download/v2.0.0/Yungu-Blender.zip) · 1.90 GB | 需要改模型、灯光或相机 | 含五套贴图内嵌的场景、相机表和录制样例。先打开 Yungu-Campus.blend |
 | [Yungu-Assets.zip](https://github.com/Tesla-SHT/westlake-yungu-3d/releases/download/v2.0.0/Yungu-Assets.zip) · 340 MB | 要从脚本重新建模或制作配乐 | 把解压后的 assets 和 sound 放到 models/yungu-campus-film/，保留根目录下的网站资源 |
@@ -139,14 +141,16 @@ cd westlake-yungu-3d
 npm start
 ```
 
-建议使用支持 WebGL 2 的浏览器并开启硬件加速。开发时修改 [src/](src/) 的源代码，提交时同步更新 app.js。下列命令会运行测试、重新构建网页并生成单文件离线版。
+建议使用支持 WebGL 2 的浏览器并开启硬件加速。开发时修改 [src/](src/) 的源代码，提交时同步更新 `app.js` 和 `coaster/app.js`。下列命令会运行测试、重新构建网页并生成新版离线漫游和过山车。
 
 ```sh
 npm ci
 npm test
 npm run build
-npm run offline
+npm run offline -- --both
 ```
+
+打开 `release/` 目录，双击 `Westlake-Walk.html` 进入漫游，或双击 `Westlake-Coaster.html` 乘坐过山车。将两份文件保存在同一目录即可离线互相跳转。
 
 欢迎通过 [Issues](https://github.com/Tesla-SHT/westlake-yungu-3d/issues) 反馈问题。建筑位置或外观有偏差时，请附上地标、观察方向和有权分享的参考资料。请勿提交非公开图纸、个人信息或无权分发的图片。
 

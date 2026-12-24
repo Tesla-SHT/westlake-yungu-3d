@@ -7,7 +7,7 @@
   <meta name="description" content="第一人称漫游西湖大学云谷校区，走过学术环和水环，切换晴天、蓝调与雪景。非官方三维重建。">
   <title>西湖大学 · 云谷漫游</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="app.css?v=routes-1">
+  <link rel="stylesheet" href="app.css?v=2.1.0">
 </head>
 <body>
 <main id="app" aria-label="校园三维漫游">
@@ -127,6 +127,7 @@
     <dt>飞行</dt><dd>按 F 切换，E 上升，Q 下降。触屏可使用右侧箭头</dd>
     <dt>航拍</dt><dd>按 T 跟随一分钟航线，空格暂停。拖动画面或选择自由飞行可离开航线。选好落雪再出发，全程保持雪景</dd>
     <dt>画质</dt><dd><button id="detail" type="button" aria-pressed="false" aria-busy="false">精细建筑</button><span id="detail-status" role="status">标准</span> · 按 L 切换，仅影响实时漫游</dd>
+    <dt>光影</dt><dd><button id="horizon" type="button" aria-pressed="false" aria-busy="false" aria-keyshortcuts="G">云影远景</button><span id="horizon-status" role="status">标准</span> · 按 G 切换，首次加载约 24 MB</dd>
     <dt>取景</dt><dd>滚轮或双指缩放，H 隐藏界面，P 保存画面</dd>
     <dt>运镜</dt><dd>先选择步行或飞行，按 K 开始或结束。最长 15 秒，可导入 Blender。支持的浏览器可生成视频</dd>
     <dt>定位</dt><dd>点左下角地图或按 M，点地图或搜索地标传送。R 回到南门，数字 1 到 7 选择地标</dd>
@@ -137,9 +138,10 @@
     <button id="guide-record">记录运镜</button>
   </div>
   <div class="credits">
-    <h3>关于这座校园</h3>
+    <h3>关于这座校园 · v2.1.0</h3>
+    <p><a id="coaster-link" href="coaster/">乘坐四季过山车</a> · 全校环线、学术环线、西区水岸、东区飞驰</p>
     <p><a href="https://github.com/Tesla-SHT/westlake-yungu-3d" target="_blank" rel="noopener noreferrer">GitHub 源码</a> · <a href="https://github.com/Tesla-SHT/westlake-yungu-3d/releases/latest" target="_blank" rel="noopener noreferrer">下载模型与离线版</a></p>
-    <p>云谷校区外景的独立三维重建。建筑尺寸、远景和天气含艺术推估。仅供游览与创作，无实地导航功能。配乐《雪落云谷》《门前初雪》《环上的光》为本项目原创。</p>
+    <p>云谷校区外景的独立三维重建。建筑尺寸、远景和天气含艺术推估。杭州西站周边含规划建筑，列车时刻为模拟。仅供游览与创作，无实地导航功能。配乐《雪落云谷》《门前初雪》《环上的光》为本项目原创。</p>
     <p>桥梁、图书中心、院楼、书院前坪和滨水空间参考 <a href="https://github.com/westlakehive/open-campus-3d/pull/1" target="_blank" rel="noopener noreferrer">SH0526313 / WestlakeHive 云谷模型</a>及 <a href="https://github.com/woxing2023/westlake-yungu/commit/c3b0672c824769abfa2e5c8dc9f32a1828d6ef5b" target="_blank" rel="noopener noreferrer">woxing2023 / westlake-yungu</a>，按本地路网与实景重新建模。</p>
     <p>Open Campus 3D · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · 地图 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · 天空与材质来自 <a href="https://polyhaven.com/" target="_blank" rel="noopener noreferrer">Poly Haven</a>。Contains modified Copernicus Sentinel data 2026. Terrain from Mapzen / Tilezen.</p>
   </div>
@@ -163,8 +165,8 @@
     </div>
   </div>
   <p>在 Blender 中打开 <b id="record-scene"></b>。从「脚本」工作区打开并运行 import_camera.py，再选择刚保存的 JSON。新场景中会出现可编辑的相机关键帧。</p>
-  <small>轨迹包含位置、方向和视角。<a href="https://github.com/Tesla-SHT/westlake-yungu-3d/releases/latest" target="_blank" rel="noopener noreferrer">下载 Blender 工程</a>后可在本机渲染，画面细节会与网页略有差别。</small>
+  <small>轨迹包含位置、方向和视角。<a href="https://github.com/Tesla-SHT/westlake-yungu-3d/releases/download/v2.0.0/Yungu-Blender.zip" target="_blank" rel="noopener noreferrer">下载 Blender 工程</a>后可在本机渲染，画面细节会与网页略有差别。</small>
 </dialog>
-<script src="app.js?v=routes-1" defer></script>
+<script src="app.js?v=2.1.0" defer></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { bindHorizon } from '../horizon/controls.js'
 import coaster from './coaster.js'
 import { rideMusic } from './ride-music.js'
 import { seasonalLight } from './seasons.js'
@@ -74,6 +75,7 @@ async function launch() {
   const group = new T.Group()
   world.scene.add(group)
   const active = coaster(group, camera)
+  const horizon = bindHorizon(world)
   const small = matchMedia('(pointer:coarse),(max-width:840px)').matches
   let direction = 1
   let paused = false,
@@ -162,6 +164,8 @@ async function launch() {
       case 'KeyS':
       case 'ArrowDown':
         return move(-1)
+      case 'KeyG':
+        return horizon.click()
       case 'KeyM':
         return el('route').click()
       case 'KeyR':
@@ -254,6 +258,7 @@ async function launch() {
   el('motion').hidden = false
   render(0)
   el('load').hidden = true
+  horizon.start()
   let last = performance.now()
   function loop(now) {
     render(T.MathUtils.clamp((now - last) / 1000, 0, 0.08))

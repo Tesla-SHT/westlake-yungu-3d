@@ -76,7 +76,7 @@ export function campusMap(bytes,floor,walker,visit) {
   const destinations=[...mapPlaces, places.at(-1)];
   // Where entrances share one footprint, keep a single label on the map.
   // The list retains each landing, including the upper library terrace.
-  const listOnly=new Set(["bridge","beacon","south","lawn","library-north","library-terrace","college","overview"]);
+  const listOnly=new Set(["bridge","beacon","south","lawn","library-north","library-terrace","college","overview","skyline"]);
 
   function go(spot) {
     sheet.close();

@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { loadModel } from "./media.js";
+import { createHorizon } from "./horizon/world.js";
 import { grove } from "./grove.js";
 import { addBeds } from "./planting.js";
 import { addDistrict } from "./district.js";
@@ -134,6 +135,15 @@ export async function setupWorld(canvas, progress) {
     if (lighting) lighting(active);
     enableDetail=active;
   }
+  let horizon=null;
+  async function enhance(active) {
+    if (active && !horizon) horizon=await createHorizon(renderer,root,kit,small);
+    horizon?.enable(active);
+  }
+  function renderScene(eye) {
+    if (root.visible && kit.shared.enhanced.value) horizon.render(scene,eye);
+    else renderer.render(scene,eye);
+  }
   let medium="day";
   let moving=false;
   let screenWidth=0, screenHeight=0;
@@ -182,8 +192,11 @@ export async function setupWorld(canvas, progress) {
     hasActors=root.visible && activity(camera,Math.max(0,t-prior),animate);
     prior=t;
     if (root.visible && geometry) geometry(camera,enableDetail,small);
-    if (root.visible) reflections(renderer,scene,camera,enableDetail && !small,t,medium,flakes);
-    renderer.render(scene,camera);
+    if (root.visible) {
+      if (kit.shared.enhanced.value) horizon.prepare(camera,t);
+      reflections(renderer,scene,camera,enableDetail && !small,t,medium,flakes);
+    }
+    renderScene(camera);
   }
   function setWeather(key) {
     medium=key;
@@ -235,7 +248,7 @@ export async function setupWorld(canvas, progress) {
       setWeather(data.weather);
       pano.dome.visible=false;
       kit.sky.visible=root.visible=true;
-      return await exportPair(data,renderer,scene,(shot,t,h)=>{
+      return await exportPair(data,renderer,renderScene,(shot,t,h)=>{
         kit.shared.time.value=t;
         kit.atmosphereAt(data.weather,shot.position.y);
         flakes.material.uniforms.time.value=t;
@@ -244,6 +257,7 @@ export async function setupWorld(canvas, progress) {
         activity.setTime(t);
         activity(shot,0,false);
         if(geometry) geometry(shot,enableDetail,small);
+        if (kit.shared.enhanced.value) horizon.prepare(shot,t);
         reflections(renderer,scene,shot,enableDetail && !small,t,data.weather,flakes);
       },signal,progress);
     } finally {
@@ -271,5 +285,5 @@ export async function setupWorld(canvas, progress) {
   setWeather("day");
   progress(.94);
   return {scene,camera,renderer,kit,flakes,points,reflections,
-    draw,detail,exportTake,setWeather,resize,view,pose,photograph,pano,prepareWalkingView,actors:()=>hasActors};
+    draw,detail,enhance,exportTake,setWeather,resize,view,pose,photograph,pano,prepareWalkingView,actors:()=>hasActors};
 }

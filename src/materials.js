@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { cloudUniforms, shadeGLSL } from "./horizon/shade.js";
 import { asset, readGrid } from "./media.js";
 
 export const weather = {
@@ -53,7 +54,14 @@ void main(){
 }
 `;
 
-const fragment = atmosphere + /* glsl */`
+export const baseLighting = /* glsl */`
+  vec3 ambient=vec3(.405,.467,.583)*(.75+.25*up);
+  vec3 direct=vec3(.83,.756,.652)*diffuse;
+`;
+
+const fragment = atmosphere + shadeGLSL + /* glsl */`
+uniform bool enhanced;
+uniform sampler2D centralGarden;
 varying vec3 p;
 varying vec3 n;
 varying vec3 tint;
@@ -233,8 +241,23 @@ void main() {
     vec3 snow=vec3(.82,.879,.942)*(.68+.43*rough);
     base=mix(base,snow,winter*coat*snowFactor*mix(.76,1.,shadow));
   }
-  vec3 ambient=vec3(.405,.467,.583)*(.75+.25*up);
-  vec3 direct=vec3(.83,.756,.652)*diffuse;
+${baseLighting}
+  if (enhanced) {
+    float transmission=lightThroughCloud(p);
+    direct*=.17+.83*transmission;
+    ambient*=.87+.13*transmission;
+    if (lawn && !canopy && up>.7 && p.y<.47 && length(p.xz)<111.) {
+      vec2 ground=vec2(p.x,-p.z);
+      vec3 garden=texture2D(centralGarden,.5+ground/256.).rgb;
+      vec2 cut=garden.gb-vec2(128./255.);
+      float stripe=dot(cut,vec2(eye.x,-eye.z));
+      float wear=garden.r*(.17+.66*noise2(floor(ground*.61)));
+      vec3 turfColor=texture2D(turf,ground*.143).rgb;
+      float tufts=dot(turfColor,vec3(.27,.62,.11));
+      base*=vec3(.87,.97,.84)*(.91+.24*tufts+.16*stripe);
+      base=mix(base,vec3(.251,.188,.094),wear*.45*(1.-winter));
+    }
+  }
   vec3 diffuseLight=mix(ambient+direct*sunlight,vec3(.74,.79,.85)*(.79+.21*up),winter);
   diffuseLight=mix(diffuseLight,vec3(.42,.52,.68)*(.82+.18*up),sunset);
   vec3 result=base*diffuseLight*sunTint*mix(shadow,1.,max(winter*.52,sunset*.42));
@@ -285,6 +308,7 @@ export async function surfaceKit(renderer) {
     env[key]=skies[i];
   });
   const shared={
+    ...cloudUniforms(), enhanced:{value:false}, centralGarden:{value:null},
     panorama:{value:env.day}, skyRotation:{value:0}, sunset:{value:0},winter:{value:0},
     mist:{value:new THREE.Color()}, sightRange:{value:1}, sunTint:{value:new THREE.Vector3()},
     time:{value:0}, lightAtlas:{value:lightAtlas}, paving:{value:paving},granite:{value:granite}, turf:{value:turf},

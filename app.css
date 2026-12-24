@@ -352,10 +352,10 @@ dd { margin:0; color:#4e6473; }
   #guide .dialog-actions button {font-size:12px;padding:9px 10px}
 }
 
-#detail {border-radius:18px; padding:5px 13px; background:#e9eeeb; color:var(--ink); font-size:13px; margin-right:8px; vertical-align:baseline}
-#detail[aria-pressed="true"] {background:#1b3d52;color:#fff}
-#detail[aria-busy="true"] {cursor:progress;opacity:.75}
-#detail-status {font-size:13px;white-space:nowrap}
+#detail, #horizon {border-radius:18px; padding:5px 13px; background:#e9eeeb; color:var(--ink); font-size:13px; margin-right:8px; vertical-align:baseline}
+#detail[aria-pressed="true"], #horizon[aria-pressed="true"] {background:#1b3d52;color:#fff}
+#detail[aria-busy="true"], #horizon[aria-busy="true"] {cursor:progress;opacity:.75}
+#detail-status, #horizon-status {font-size:13px;white-space:nowrap}
 
 
 #preview-output {border-block:1px solid #dce4e3;padding:12px 0;margin:14px 0}

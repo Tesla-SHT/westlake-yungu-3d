@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import {baseLighting} from "./materials.js";
 import {readGrid} from "./media.js";
 
 // Key light is measured in 1/32 m. Sky probes use 1/2 m. The field covers
@@ -107,7 +108,7 @@ export async function localLight(root,reflectionMaterials) {
     const plain=shader.fragmentShader;
     if(!plain.includes("result*=occlusion;")) continue;
     const detailed=plain.replace("void main() {",functions+"\nvoid main() {")
-      .replace(/  vec3 ambient=vec3\([\s\S]+?(?=  vec3 diffuseLight=)/,illumination)
+      .replace(baseLighting,illumination)
       .replace("result*=occlusion;","result*=occlusion*mix(1.,contact,.78+sunset*.19);");
     if(!detailed.includes("float contact=")) throw new Error("场景材质与光照版本不符");
     library.push({shader,plain,detailed});

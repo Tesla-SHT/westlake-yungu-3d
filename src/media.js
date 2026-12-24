@@ -3,7 +3,11 @@
 const cache=new Map();
 export function asset(name) {
   const packed=globalThis.walkArchive;
-  if (!packed) return new URL("assets/"+name+"?v=2.0.0-c3b0672",document.baseURI).href;
+  if (!packed) {
+    // Keep already downloaded GLBs, panoramas and lighting in the browser cache.
+    const version=name.startsWith("horizon/") ? "2.1.0" : "2.0.0-c3b0672";
+    return new URL("assets/"+name+"?v="+version,document.baseURI).href;
+  }
   if (cache.has(name)) return cache.get(name);
   if (!Object.hasOwn(packed,name)) throw new Error("缺少漫游资源 "+name);
   const [type,source]=packed[name];

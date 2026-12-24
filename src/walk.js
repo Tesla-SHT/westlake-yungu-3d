@@ -37,6 +37,7 @@ export class Walker {
 
   get place() {
     const spot=this.lastSpot;
+    if (this.flying && spot?.y && Math.hypot(spot.x-this.position.x,spot.z-this.position.z,spot.y-this.y)<22) return spot;
     if (!this.flying && spot?.id && !spot.y && Math.hypot(spot.x-this.position.x,spot.z-this.position.z)<22) return spot;
     return nearestPlace({...this.position,y:this.y});
   }

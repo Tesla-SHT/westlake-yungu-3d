@@ -33,7 +33,7 @@ async function waitForFrame(gl,signal) {
 /** Export a colour/depth pair from the same WebGL pass at every keyframe.
  * The depth signal is log-encoded camera Z. Sky is black, foreground white.
  * Alpha-blended snowflakes decorate the colour frame only. */
-export async function exportPair(data,renderer,scene,renderPose,signal,progress) {
+export async function exportPair(data,renderer,renderScene,renderPose,signal,progress) {
   const shot=new THREE.PerspectiveCamera(55,1,.092,4700);
   const original=renderer.getRenderTarget();
   const before=renderer.getSize(new THREE.Vector2());
@@ -81,7 +81,7 @@ export async function exportPair(data,renderer,scene,renderPose,signal,progress)
         applyPose(shot,data.frames[i],data.size[0]/data.size[1]);
         renderPose(shot,i/data.fps,height);
         renderer.setRenderTarget(surface);
-        renderer.render(scene,shot);
+        renderScene(shot);
         renderer.setRenderTarget(null);
         for(let channel=1;channel>=0;channel--) {
           shader.uniforms.depthOnly.value=channel===1;
